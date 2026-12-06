@@ -60,7 +60,7 @@ Die Ätzvorlage zeigt die Unterseite von der Bauteilseite aus gesehen, also **ni
 | U1 | 74AHCT125 (DIP-14) | Kerbe nach rechts, Pin 1 oben rechts (eckiges Pad). IC-Fassung passt. |
 | C1 | 1000 µF / 10 V, Elko Ø 8,2 × 16,7 mm, Raster 3,5 | **liegend** links, Körper nach oben (Richtung LED-Anschluss). Plus ins eckige Pad. |
 | C2 | 100 nF Keramik, Raster 5,08 | neben U1 Pin 14 |
-| C3 | 100 nF Keramik, Raster 2,54 | neben R5 (Sensor-Glättung) |
+| C3 | 100 nF Keramik, Raster 5,08 | neben R5, steht auf der Platine, Körper ca. 3 mm über der Platine einlöten (Sensor-Glättung) |
 | R1 | 330 Ω | stehend über U1 |
 | R3 | 1 kΩ | stehend, nur für den ARGB-Eingang |
 | R4 | 2 kΩ | stehend, nur für den ARGB-Eingang |
@@ -105,9 +105,9 @@ Beim Einlöten auf die Beschriftung achten: GND am eckigen Pad, Beschriftung nac
 
 - Fertigungsdaten neu erzeugt: Gerber und Bohrdateien sind identisch mit denen im Repo, alle Abstands- und Verbindungsprüfungen ohne Probleme.
 - Gegen die Konstruktion (Sockel v9, Boden v5) abgeglichen: Außenmaß 64 × 52 mm und die vier Löcher sitzen mittig auf den Domen, das Mikrofon liegt genau unter dem Kragen (1 mm Luft für den Moosgummi-Ring). Unter der Sockeldecke (z 25,5) ist F1 stehend mit 2,0 mm Luft die engste Stelle, D2 hat 5 mm, der liegende Elko 8,8 mm. J7 hat freien Weg in den Display-Turm, J4 reicht bis zum ARGB-Schlitz.
+- Raster der Keramik-Kondensatoren gemessen (ca. 5,1 mm, wie die Sicherung F1). C2 passte schon, C3 war für 2,54 mm gezeichnet und steht jetzt senkrecht mit 5,08 mm, 0,5 mm weiter von R5 weg (oberes Loch auf der IO0-Bahn, unteres Loch an GND).
 - Der Rand des Mikrofonmoduls kommt J7 Pin 10 auf ca. 0,2 mm nahe. Mit einer 90°-Stiftleiste können sich beide berühren, mit direkt eingelöteter Litze ist es frei.
 
 ## Offen
 
-- Beinchen-Abstand der 100-nF-Kondensatoren (C2 ist für 5,08 mm vorgesehen) vor der Bestellung prüfen. Bei 2,54 mm C2 umlegen.
 - Firmware am echten Aufbau testen: Schwellen des FSR (`HP_ON_MV`/`HP_OFF_MV` in `config.h`) und Empfindlichkeit des Mikrofons, sobald die Platine bestückt ist.
