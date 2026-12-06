@@ -101,8 +101,13 @@ Rundes INMP441-Modul (Ø 14 mm), 2 Reihen zu 3 Pins im 2,54-Raster, Reihenabstan
 
 Beim Einlöten auf die Beschriftung achten: GND am eckigen Pad, Beschriftung nach oben lesbar.
 
+## Vor der Bestellung geprüft (06.12.2026)
+
+- Fertigungsdaten neu erzeugt: Gerber und Bohrdateien sind identisch mit denen im Repo, alle Abstands- und Verbindungsprüfungen ohne Probleme.
+- Gegen die Konstruktion (Sockel v9, Boden v5) abgeglichen: Außenmaß 64 × 52 mm und die vier Löcher sitzen mittig auf den Domen, das Mikrofon liegt genau unter dem Kragen (1 mm Luft für den Moosgummi-Ring). Unter der Sockeldecke (z 25,5) ist F1 stehend mit 2,0 mm Luft die engste Stelle, D2 hat 5 mm, der liegende Elko 8,8 mm. J7 hat freien Weg in den Display-Turm, J4 reicht bis zum ARGB-Schlitz.
+- Der Rand des Mikrofonmoduls kommt J7 Pin 10 auf ca. 0,2 mm nahe. Mit einer 90°-Stiftleiste können sich beide berühren, mit direkt eingelöteter Litze ist es frei.
+
 ## Offen
 
-- Dicke des INMP441-Moduls nachmessen, wenn es da ist (für die Höhe der Schallöffnung).
-- Dome, Schallöffnung über dem Mikrofon und Kabeldurchführungen im Sockel v2 an die neue Platine anpassen.
-- Firmware am echten Aufbau testen: Schwellen des FSR (`HP_ON_MV`/`HP_OFF_MV` in `config.h`) und Empfindlichkeit des Mikrofons.
+- Beinchen-Abstand der 100-nF-Kondensatoren (C2 ist für 5,08 mm vorgesehen) vor der Bestellung prüfen. Bei 2,54 mm C2 umlegen.
+- Firmware am echten Aufbau testen: Schwellen des FSR (`HP_ON_MV`/`HP_OFF_MV` in `config.h`) und Empfindlichkeit des Mikrofons, sobald die Platine bestückt ist.
