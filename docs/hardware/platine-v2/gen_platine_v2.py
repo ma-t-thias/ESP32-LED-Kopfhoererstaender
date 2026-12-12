@@ -75,13 +75,14 @@ pad("LED.DIN", -27.0 + 2 * P, 12.0, "DIN", d=1.9, drill=1.0)
 pad("D1.A", -16.0, 19.42, "+5V", d=2.0, drill=1.0)
 pad("D1.K", -16.0, 24.5, "VESP", d=2.0, drill=1.0, shape="square")
 
-# --- Kopfhoerer-Sensor: FSR-Folie zwischen 3V3 und IO0, R5 22k nach GND, C3 100 nF parallel
+# --- Kopfhoerer-Sensor: FSR-Folie zwischen 3V3 und IO0, R5 22k nach GND, C3 100 nF parallel (Raster 5,08: oberes Loch auf der IO0-Bahn)
 pad("J5.3V3", -12.0, 17.0, "3V3", shape="square")
 pad("J5.FSR", -12.0 + P, 17.0, "IO0")
 pad("R5.1", -12.0 + P, 17.0 - P, "IO0")
 pad("R5.2", -12.0 + P, 17.0 - 2 * P, "GND")
-pad("C3.1", -12.0 + 2 * P, 17.0 - P, "IO0")
-pad("C3.2", -12.0 + 2 * P, 17.0 - 2 * P, "GND")
+C3X = -12.0 + 2 * P + 0.5   # etwas weiter von R5 weg (Koerper von R5 und C3 beruehren sich sonst fast)
+pad("C3.1", C3X, 17.0, "IO0")
+pad("C3.2", C3X, 17.0 - 2 * P, "GND")
 
 # --- Anschluss ESP (J7, 1x10, vorne): ein Flachkabel / Dupont-Kabel zum ESP32-C6-Touch-LCD-1.9
 EY = 26.5
@@ -132,7 +133,6 @@ tracks = [
     ("IO3", W_SIG, [U1[5], (U1[5][0], 8.5), (J7X[4], 8.5), at("J7.5")]),
     ("3V3", W_SIG, [at("J7.3"), (J7X[2], 22.0), (at("J5.3V3")[0], 22.0), at("J5.3V3")]),
     ("IO0", W_SIG, [at("R5.1"), at("J5.FSR"), (J7X[3], 17.0), at("J7.4")]),
-    ("IO0", W_SIG, [at("R5.1"), at("C3.1")]),
     ("ARGB_D", W_SIG, [at("J4.D"), at("R3.1")]),
     ("IO23", W_SIG, [at("R3.2"), at("R4.1"), (at("R4.1")[0], 11.0), (J7X[5], 11.0), at("J7.6")]),
     ("IO21", W_SIG, [at("J6.SD"), (at("J6.SD")[0], 23.5), (J7X[8], 23.5), at("J7.9")]),
