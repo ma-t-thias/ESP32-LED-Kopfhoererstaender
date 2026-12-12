@@ -1,6 +1,6 @@
 # Platine v2 für den Ständer v2 (mit Kopfhörer-Sensor und Mikrofon)
 
-Status: **Entwurf, noch nicht bestellt und nicht getestet.** Die Firmware kennt Sensor und Mikrofon (Einstellungen → Kopfhörer, Effekt „Musik“), am echten Aufbau ist beides noch ungetestet.
+Status: **Bestellt bei AISLER am 12.12.2026, noch nicht bestückt und nicht getestet.** Die Firmware kennt Sensor und Mikrofon (Einstellungen → Kopfhörer, Effekt „Musik“), am echten Aufbau ist beides noch ungetestet.
 
 Die Platine v2 sitzt im neuen ovalen Sockel des Ständers v2 (siehe [`../gehaeuse/staender-v2/`](../gehaeuse/staender-v2/)). Dort ist deutlich mehr Platz als im alten Sockel, deshalb ist sie ein schlichtes Rechteck mit 4 Befestigungslöchern. Gegenüber der [Platine v1](../platine/) kommt Folgendes dazu:
 
