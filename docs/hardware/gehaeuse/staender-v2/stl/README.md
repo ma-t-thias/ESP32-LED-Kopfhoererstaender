@@ -1,8 +1,8 @@
-# Ständer v2 – Druckdateien (Stand Sockel v16 / Gesamtansicht v19, 13.12.2026)
+# Ständer v2 – Druckdateien (Stand Sockel v16 / Boden v7 / Gesamtansicht v21, 14.12.2026)
 
-Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugruppen `Staender_v19_Gesamt_A` und `Staender_v19_Gesamt_B`. Die SolidCraft-Quellen (`.sc`) und die ausführliche `DRUCKLISTE.txt` liegen auf Matthias' PC unter `ESP32-Umbau\Passprobe\Sensoren\`.
+Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugruppen `Staender_v21_Gesamt_A` und `Staender_v21_Gesamt_B`. Die SolidCraft-Quellen (`.sc`) und die ausführliche `DRUCKLISTE.txt` liegen auf Matthias' PC unter `ESP32-Umbau\Passprobe\Sensoren\`.
 
-> **Nicht probegedruckt:** Sockel v16, Leuchtring v4, Augen v4, Turm-Inlay v2, Deckel v2, Säule v4 und die ARGB-Blende sind noch ungedruckt.
+> **Nicht probegedruckt:** Sockel v16, Leuchtring v4, Augen v4, Turm-Inlay v2, Deckel v2, Säule v4, Boden v7 und die ARGB-Blende sind noch ungedruckt.
 
 **Druckeinstellungen:** PLA 0,2 mm Schicht, 3 Wände, 20 % Füllung · Fluor-PLA 100 % konzentrisch, 0,4-mm-Düse · TPU (Shore 95A) 100 %
 
@@ -11,7 +11,7 @@ Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugr
 | Datei | Teil | Material | Stück | Hinweis |
 |---|---|---|---|---|
 | `Sockel_oval_v16.stl` | Sockel-Schale | PLA schwarz | 1 | Oberseite nach unten aufs Bett. Der ARGB-Buchsenhalter hängt am Deck und wächst dabei nach oben, ohne Stützen. Änderungen ab v9 siehe unten |
-| `Boden_v5.stl` | Bodenplatte | PLA schwarz | 1 | flach; 4 Dome für Platine v2 (M2,5 selbstschneidend). Passt weiter zu v16 |
+| `Boden_v7.stl` | Bodenplatte | PLA schwarz | 1 | flach; 4 Dome für Platine v2 (M2,5 selbstschneidend). Ring-Anschlag innen 1,3 mm hoch mit 0,4-mm-Fase (bisher 0,6 mm), damit der Leuchtring leichter einzusetzen ist |
 | `Auflage_v7.stl` | Kopfhörer-Auflage | PLA schwarz | 1 | auf der Rückseite liegend, ohne Stützen. Bajonett mit Endanschlag und Rastung, Außenkanten R 2, Sattel innen R 2, FSR-Kanal mit Bogen (R 4 / R 7) statt 90°-Knick |
 | `Druckplatte_FSR_v2.stl` | Druckplatte für den FSR | PLA schwarz | 1 | flach, Noppe nach oben. Dreh-Schlitz 12 × 2 × 1 mm oben. Quer einsetzen (Nasen in die Schlitze vorn/hinten), mit Münze im Uhrzeigersinn bis zum Klick drehen, dann passt die Wölbung zur Auflage |
 | `ESP32_Lid_hochkant_v2.stl` | Deckel Display-Gehäuse | PLA schwarz | 1 | hochkant-Variante **ohne** Mikro-Rahmen, USB-Öffnung 12,5 × 7,5 ganz durch. Die STL liegt in Einbaulage (20° geneigt): im Slicer flach auf die Oberseite legen |
@@ -49,14 +49,9 @@ Die Seiten-Inlays passen unverändert zur Säule v4.
 - **Deck unter der Säule (v12):** Das Deck hat zwei Schlitze mit Ecken R 1,5. Der Schlitz für den LED-Streifen misst 14,6 × 7,8 mm, der für das FSR-Kabel 10 × 5,6 mm.
 - **Display-Turm 3 mm höher (v13):** Display und Deckel sitzen 3 mm höher, die Front vor dem Display reicht bis z 16,28. Es bleibt kein Spalt, und das Displayglas ist ganz frei.
 - **ARGB-Öffnung (v15/v16):** Die Öffnung liegt jetzt über dem Leuchtring. Innen hält ein eingedruckter Halter die Buchse eines normalen 3-poligen ARGB-Verlängerungskabels. Man klipst sie von unten ein, bevor der Boden kommt. Eine Lippe von 0,6 mm hält sie beim Abziehen. Die Buchsenmaße 10,2 × 5 × 14 sind nur angenommen und müssen nachgemessen werden.
+- **Boden v7:** Der Absatz innen am Leuchtring ist 1,3 mm statt 0,6 mm hoch und hat eine 0,4-mm-Fase. Der Ring schlägt so beim Einsetzen besser an. Der Leuchtring selbst bleibt v4.
 - **Säule v4:** Die Haltestege des Diffusors sitzen 0,2 mm weiter innen, weil er beim Probedruck klemmte. Der Kabelbogen oben hat R 5.
 
 Zusätzlich nötig: Moosgummi-Ring Ø10/Ø7 × 1,5 mm zwischen Mikrofon und Kragen. Schrauben und Elektronik stehen in `DRUCKLISTE.txt` auf Matthias' PC.
-
-## Noch im Ordner, aber veraltet
-
-Diese Dateien sind durch die Teile oben ersetzt und werden nach Matthias' OK entfernt. Bitte nicht drucken.
-
-`Sockel_oval_v9.stl`, `ESP32_Lid_Mikro_hochkant.stl` (der Mikro-Rahmen verdeckt die USB-C-Buchse), `Inlay_Leuchtring_v3.stl`, `Inlay_Augen_links_v3.stl`, `Inlay_Augen_rechts_v3.stl`, `Inlay_Turm_hinten.stl`, `Saeule_v2_A_Glatt.stl`, `Saeule_v2_B_Rauten.stl`
 
 Die STLs für die Blender-Simulation (Montagelage) liegen getrennt in `tools/blender/stl/`. Sie zeigen noch den alten Stand.

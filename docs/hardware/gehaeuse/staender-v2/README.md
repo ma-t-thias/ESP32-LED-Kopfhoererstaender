@@ -1,6 +1,6 @@
 # Ständer v2: Aufbau- und Zusammenbauanleitung
 
-Stand Sockel v16 / Gesamtansicht v19 (13.12.2026). Eigene Neukonstruktion (CC BY-NC-SA 4.0, © 2026 Matthias Steis), ohne Teile aus dem Thingiverse-Original.
+Stand Sockel v16 / Boden v7 / Gesamtansicht v21 (14.12.2026). Eigene Neukonstruktion (CC BY-NC-SA 4.0, © 2026 Matthias Steis), ohne Teile aus dem Thingiverse-Original.
 
 > **Hinweis:** Der Ständer ist noch nicht komplett probegedruckt. Maße wie die Schraublöcher der USB-C-Platine sind teils Annahmen und müssen beim ersten Aufbau nachgemessen werden. Aktuelle Druckdateien: [`stl/`](stl/README.md).
 
@@ -32,7 +32,7 @@ Weitere Unterlagen:
 | 14 | Leuchtring 12 mm | `Inlay_Leuchtring_v4.stl` |
 | 15 | USB-C-Platine 20 × 14 | Kaufteil |
 | 16 | Platine v2 (64 × 52) | [`platine-v2/`](../../platine-v2/), mit INMP441 und ARGB-Stecker |
-| 17 | Bodenplatte | `Boden_v5.stl` |
+| 17 | Bodenplatte | `Boden_v7.stl` |
 | 18 | TPU-Fuß (4×) | `TPU_Fuss_4x.stl` |
 | 19 | Blende für die ARGB-Öffnung (optional) | `ARGB_Blende_v1.stl` |
 
