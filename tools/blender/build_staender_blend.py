@@ -1,5 +1,5 @@
 """
-build_staender_blend.py - baut die Blender-Szene des LED-Kopfhoererstaenders (Stand Sockel v9 / Auflage v7)
+build_staender_blend.py - baut die Blender-Szene des LED-Kopfhoererstaenders (Stand Sockel v16 / Boden v7 / Gesamtansicht v21)
 
 Aufruf (Blender 4.2+ / 5.x):
     blender --background --python build_staender_blend.py -- [--stl-dir DIR] [--out FILE.blend] [--render FILE.png] [--demo]
@@ -13,13 +13,13 @@ Aufruf (Blender 4.2+ / 5.x):
                Erzeugen mit der PC-Simulation (gleicher Code wie die Firmware):
                .pio/build/sim/program logo Display_Grundbild.png 0 "V1.0.0"
 
-Die STL-Dateien (Export aus SolidCraft in Montageposition) und die .blend sind nicht im Repo.
+Die STL-Dateien (Export aus SolidCraft in Montageposition) liegen unter stl/, die .blend ist nicht im Repo.
 
 Einheiten: 1 Blender-Einheit = 1 mm (unit_settings.scale_length = 0.001).
 Koordinaten wie im CAD: Ursprung Sockelmitte unten, +Y Richtung Display (vorne), +Z oben.
 
 Collections:
-    Tragteile  - PLA-Teile (Sockel, Boden, Saeule, Auflage, Druckplatte, Display-Gehaeuse, Deckel, TPU-Fuesse)
+    Tragteile  - PLA-Teile (Sockel, Boden, Saeule, Auflage, Druckplatte, Display-Gehaeuse, Deckel, ARGB-Blende, TPU-Fuesse)
     Inlays     - Fluor-PLA-Lichtteile (Leuchtring, Augen, Saeulen-Inlays, Turm-Inlay)
     Elektronik - Platine v2 mit Bauteil-Bloecken, ESP32-Modul, LCD, USB-C
     LEDs       - LED_000 ... LED_143 in Datenreihenfolge (LED_COUNT 144, include/config.h)
@@ -34,7 +34,7 @@ LED-Zuordnung (Datenreihenfolge).  ANNAHMEN sind mit * markiert - bitte mit dem 
 
     | Index       | Anzahl | Ort                                    | Lage / Richtung                                              |
     |-------------|--------|----------------------------------------|--------------------------------------------------------------|
-    | 000 - 068   | 69     | Sockel, LED-Rippe hinter Leuchtring    | Ellipse a 83,5 / b 69,5 um (0, 12), z 3,6; *Start hinten     |
+    | 000 - 068   | 69     | Sockel, LED-Rippe hinter Leuchtring    | Ellipse a 83,5 / b 69,5 um (0, 12), z 7,2; *Start hinten     |
     |             |        | (beleuchtet auch die Augen L/R vorne)  |  Mitte (y min), *Laufrichtung gegen Uhrzeigersinn von oben   |
     | 069 - 092   | 24     | Saeule, Lichtkammer hinter Front-Inlay | Bogen r 399 um (y -378,5, z 233) in x = 0, z 42 -> 199,      |
     |             |        |                                        |  *von unten nach oben, LEDs zeigen nach vorne/aussen         |
@@ -52,7 +52,7 @@ import sys
 # ----------------------------------------------------------------------------- Parameter
 LED_COUNT = 144                 # include/config.h
 LED_PITCH = 1000.0 / 144.0      # mm
-RING_A, RING_B, RING_CY, RING_Z = 83.5, 69.5, 12.0, 3.6
+RING_A, RING_B, RING_CY, RING_Z = 83.5, 69.5, 12.0, 7.2   # 12-mm-Streifen auf der Rippe ab z 1,2 (Leuchtring z 0,6-12,6)
 RING_COUNT = 69
 COL_CY, COL_CZ, COL_R = -378.5, 233.0, 399.0   # Saeulenbogen (Weltkoordinaten)
 COL_Z0, COL_Z1 = 42.0, 199.0
@@ -67,7 +67,8 @@ PARTS = [
     ("Auflage.stl", "Auflage", "Tragteile", "PLA_Schwarz"),
     ("Druckplatte.stl", "Druckplatte_FSR", "Tragteile", "PLA_Grau"),
     ("Display_Gehaeuse.stl", "Display_Gehaeuse", "Tragteile", "PLA_Schwarz"),
-    ("ESP32_Lid_Mikro_hochkant.stl", "Display_Deckel", "Tragteile", "PLA_Schwarz"),
+    ("ESP32_Lid_hochkant_v2.stl", "Display_Deckel", "Tragteile", "PLA_Schwarz"),
+    ("ARGB_Blende.stl", "ARGB_Blende", "Tragteile", "PLA_Schwarz"),
     ("TPU_Fuss.stl", "TPU_Fuss_1", "Tragteile", "TPU_Schwarz"),
     ("Inlay_Leuchtring.stl", "Inlay_Leuchtring", "Inlays", "Fluor_PLA"),
     ("Inlay_Augen_links.stl", "Inlay_Augen_links", "Inlays", "Fluor_PLA"),
@@ -276,7 +277,7 @@ def add_glow(led, coll, offset=2.5):
 
 
 # Aktive Flaeche des 1,9"-LCD (170 x 320) aus Display_LCD.stl: Mitte, Normale, Bildoberkante (Schraege)
-LCD_CENTER = (0.0, 73.74, 36.91)
+LCD_CENTER = (0.0, 73.74, 39.91)   # Turm v13: 3 mm hoeher
 LCD_NORMAL = (0.0, 0.94, 0.34)        # zeigt nach vorne/oben (zum Betrachter)
 LCD_UP = (0.0, -0.34, 0.94)           # Richtung Bildoberkante
 LCD_W, LCD_H = 23.1, 43.1             # mm

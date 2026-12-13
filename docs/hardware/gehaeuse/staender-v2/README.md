@@ -1,8 +1,10 @@
 # Ständer v2: Aufbau- und Zusammenbauanleitung
 
-Stand v10 (22.11.2026). Eigene Neukonstruktion (CC BY-NC-SA 4.0, © 2026 Matthias Steis), ohne Teile aus dem Thingiverse-Original.
+Stand Sockel v16 / Boden v7 / Gesamtansicht v21 (14.12.2026). Eigene Neukonstruktion (CC BY-NC-SA 4.0, © 2026 Matthias Steis), ohne Teile aus dem Thingiverse-Original.
 
 > **Hinweis:** Der Ständer ist noch nicht komplett probegedruckt. Maße wie die Schraublöcher der USB-C-Platine sind teils Annahmen und müssen beim ersten Aufbau nachgemessen werden. Aktuelle Druckdateien: [`stl/`](stl/README.md).
+
+> **Bilder und Maßzeichnung zeigen noch den alten Stand v10** (Sockel v9, Leuchtring 6 mm, alter Deckel). Text und Tabellen beschreiben den neuen Stand.
 
 Weitere Unterlagen:
 
@@ -20,18 +22,19 @@ Weitere Unterlagen:
 | 3 | Seiten-Inlay links (Rauten) | `Inlay_Seite_B_links.stl` |
 | 4 | Seiten-Inlay rechts (Rauten) | `Inlay_Seite_B_rechts.stl` |
 | 5 | Säulen-Streifen vorne | `Inlay_Saeule_v3.stl` |
-| 6 | Säule B (Rauten) | `Saeule_v2_B_Rauten.stl` |
-| 7 | Deckel Display-Gehäuse (hochkant) | `ESP32_Lid_Mikro_hochkant.stl` |
+| 6 | Säule B (Rauten) | `Saeule_v4_B_Rauten.stl` |
+| 7 | Deckel Display-Gehäuse (hochkant) | `ESP32_Lid_hochkant_v2.stl` (ohne Mikro-Rahmen) |
 | 8 | Display ESP32-C6-Touch-LCD-1.9 (Display mit ESP) | Kaufteil Waveshare |
 | 9 | ESP32-C6-Board | steckt im Displaymodul (Nr. 8) |
-| 10 | Inlay Lichtschlitz hinter dem Display-Turm | `Inlay_Turm_hinten.stl` |
-| 11 | Sockel-Schale v9 | `Sockel_oval_v9.stl` |
-| 12 / 13 | Augen-Inlay links / rechts | `Inlay_Augen_links_v3.stl`, `Inlay_Augen_rechts_v3.stl` |
-| 14 | Leuchtring | `Inlay_Leuchtring_v3.stl` |
+| 10 | Inlay Lichtschlitz hinter dem Display-Turm | `Inlay_Turm_hinten_v2.stl` |
+| 11 | Sockel-Schale v16 | `Sockel_oval_v16.stl` |
+| 12 / 13 | Augen-Inlay links / rechts | `Inlay_Augen_links_v4.stl`, `Inlay_Augen_rechts_v4.stl` |
+| 14 | Leuchtring 12 mm | `Inlay_Leuchtring_v4.stl` |
 | 15 | USB-C-Platine 20 × 14 | Kaufteil |
 | 16 | Platine v2 (64 × 52) | [`platine-v2/`](../../platine-v2/), mit INMP441 und ARGB-Stecker |
-| 17 | Bodenplatte | `Boden_v5.stl` |
+| 17 | Bodenplatte | `Boden_v7.stl` |
 | 18 | TPU-Fuß (4×) | `TPU_Fuss_4x.stl` |
+| 19 | Blende für die ARGB-Öffnung (optional) | `ARGB_Blende_v1.stl` |
 
 Der Sockel allein, auseinandergezogen:
 
@@ -48,7 +51,8 @@ Der Sockel allein, auseinandergezogen:
 | 1 | FSR402-LT, Ø 18,25 mm | Kopfhörer-Sensor in der Auflage |
 | 1 | INMP441 (Stiftleiste nach unten) | Mikrofon auf der Platine v2 |
 | 1 | Moosgummi-Ring Ø 10/7 × 1,5 | Schalldichtung am Mikrofon |
-| 1 | WS2812B-Streifen | auf die LED-Rippe, LEDs nach außen |
+| 1 | WS2812B-Streifen, 12 mm breit | auf die LED-Rippe, LEDs nach außen |
+| 1 | ARGB-Verlängerungskabel 5 V, 3-polig | Buchse im Halter an der Rückwand, zum ARGB-Header des Mainboards (optional) |
 | 1 | 10er-Dupont-Kabel | Platine zu ESP |
 | 1 | FSR-Verlängerung, ca. 30 cm | FSR zu J5 auf der Platine |
 
@@ -76,7 +80,7 @@ Platine v2 mit 4 × M2,5 × 6 auf die vier Dome im Boden schrauben. Das Mikrofon
 ### Schritt 2: ESP/Display und USB-C
 ![Schritt 2](bilder/schritt_2_esp_usb.png)
 
-Display mit ESP in den Turm setzen, den Deckel hochkant einrasten. Die USB-C-Platine von unten bis zu den Rastarmen schieben, bis sie klickt (die Lochmaße der USB-C-Platine sind eine Annahme, nachmessen).
+Display mit ESP in den Turm setzen, den Deckel `ESP32_Lid_hochkant_v2` einrasten. Die USB-C-Platine von unten bis zu den Rastarmen schieben, bis sie klickt (die Lochmaße der USB-C-Platine sind eine Annahme, nachmessen).
 
 ### Schritt 3: Sockel-Inlays
 ![Schritt 3](bilder/schritt_3_sockel_boden.png)
@@ -91,7 +95,7 @@ Augen-Inlays von innen einsetzen, ebenso das Turm-Inlay (hinten) und den Leuchtr
 Front-Streifen von unten in die Nut schieben (8 Klemmnoppen). Seiten-Inlays von innen einsetzen. Säule mit 2 × M3 × 8 **von innen** durch das Sockeldeck am Säulenfuß verschrauben.
 
 ### Schritt 5: Verkabeln
-10er-Dupont durch den Turm-Durchgang (32 × 10 mm) zum ESP. Das ARGB-Kabel geht durch den Schlitz 9 × 4,5 mm hinten rechts. Die FSR-Verlängerung (ca. 30 cm) wird jetzt an J5 auf der Platine gesteckt und durch die Säule nach oben geführt. Danach ist J5 nicht mehr erreichbar, also vorher testen. Verdrahtung: [Schaltplan](../../schaltung.html).
+10er-Dupont durch den Turm-Durchgang (32 × 10 mm) zum ESP. Für den PC-Sync klipst du die Buchse eines ARGB-Verlängerungskabels von unten in den Halter hinten rechts, bevor der Boden kommt. Die Buchsenmaße 10,2 × 5 × 14 mm sind angenommen, bitte vorher nachmessen. Innen geht das Kabel zu J4 auf der Platine v2. J4 ist eine Stiftleiste, belegt sind nur Daten und GND, 5 V bleibt frei. Ohne PC-Sync verschließt die `ARGB_Blende_v1` die Öffnung von außen. Die FSR-Verlängerung (ca. 30 cm) wird jetzt an J5 auf der Platine gesteckt und durch die Säule nach oben geführt. Danach ist J5 nicht mehr erreichbar, also vorher testen. Verdrahtung: [Schaltplan](../../schaltung.html).
 
 ### Schritt 6: Schale auf den Boden
 Schale auf den Boden setzen und mit 4 × M3 × 10 verschrauben. Kabel dabei nicht einklemmen, der Mikrofon-Kragen muss in den Moosgummi-Ring greifen.
@@ -125,19 +129,25 @@ Alle Maße in mm. Das vollständige Maßblatt mit Ansichten ist die [Maßzeichnu
 | Maß | Wert |
 |---|---|
 | Baugruppe (B × T × H) | 184 × 156 × 283 |
-| Sockel | 180 × 152, Höhe 63,9 (z 3 bis 66,9), Deck bei z = 28 |
+| Sockel v16 | 180 × 152, z 3 bis 69,9 (Display-Turm 3 mm höher als v9), Deck bei z = 28 |
+| Leuchtring | 12 hoch (z 0,6 bis 12,6), Ringnut in der Schale bis z 12,9 |
+| Augen-Fenster | 3 Schlitze je Seite, 7,5° Anstieg, z 14,8 bis 23,6 |
+| Schlitze im Deck | LED-Streifen 14,6 × 7,8, FSR-Kabel 10 × 5,6, Ecken R 1,5 |
+| ARGB-Öffnung | 10,6 × 5,4 außen, Lippe 0,6, Tasche 10,6 × 5,4 × 14 (bei x 25) |
 | Boden | 183 × 155 × 11,5 |
 | Säule B | 46 × 82,6 × 205 (z 28 bis 233) |
 | Auflage | 50 × 63 × 66 (z 213 bis 279), Radien 2 |
 | Platine v2 | 64 × 52 × 1,6, Dome M2,5 (Kernloch 2,2) |
 | Display-Glas | x ±14,4, y 61 bis 82 |
-| USB-C | x ±4,5, y −61,4 bis −54 (hinten) |
+| USB-C | x ±4,5, y −61,4 bis −54 (hinten); Platine z 14,0 bis 15,6, Durchbruch z 14,25 bis 21,45 |
 
 Koordinaten: z nach oben, vorne (Displayseite) = +Y, USB-C hinten.
 
 ## 7. Offene Punkte
 
-- Es gibt auch Variante A (glatt, `Saeule_v2_A_Glatt.stl` mit `Inlay_Seite_A_*`). Diese Anleitung beschreibt Variante B (Rauten).
-- Probedruck von Sockel v9, Säule A/B und Auflage v7 und Druckplatte v2 steht noch aus.
+- Es gibt auch Variante A (glatt, `Saeule_v4_A_Glatt.stl` mit `Inlay_Seite_A_*`). Diese Anleitung beschreibt Variante B (Rauten).
+- Probedruck von Sockel v16, Leuchtring v4, Augen v4, Turm-Inlay v2, Deckel v2, Säule v4, ARGB-Blende, Auflage v7 und Druckplatte v2 steht noch aus.
+- Echte Maße der ARGB-Buchse nachmessen, dann die Parameter `Buchse_*` anpassen.
+- Bilder, Explosionszeichnungen und Maßzeichnung (`blueprint.html`) auf den Stand v16 bringen.
 - Höhe des eingelöteten INMP441 messen, danach ggf. Mikro-Kragen anpassen.
 - Der Deckel enthält in der alten `entwurf-1/DRUCKLISTE.txt` noch den Vermerk „ICS-43434-Halter“. Das ist überholt: Das Mikrofon ist der INMP441 auf der Platine v2.
