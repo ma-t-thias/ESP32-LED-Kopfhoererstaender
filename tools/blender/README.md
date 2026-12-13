@@ -6,7 +6,7 @@ Der Ständer als 3D-Szene in Blender. Jede der 144 LEDs ist ein eigenes Leuchtob
 
 ## Szene bauen
 
-Die Teile werden in SolidCraft in Montageposition als STL exportiert, mit festen Dateinamen (siehe `PARTS` in `build_staender_blend.py`), in einen Ordner `stl/`. Die STL-Dateien (Stand Sockel v9 / Auflage v7, 23 Teile, ca. 20 MB) liegen im Repo unter `tools/blender/stl/`, damit die Szene auf jedem PC ohne SolidCraft gebaut werden kann. Die `.blend` wird lokal erzeugt und nicht eingecheckt.
+Die Teile werden in SolidCraft in Montageposition als STL exportiert, mit festen Dateinamen (siehe `PARTS` in `build_staender_blend.py`), in einen Ordner `stl/`. Die STL-Dateien (Stand Sockel v16 / Boden v7 / Gesamtansicht v21 B „Rauten“, 23 Teile + ARGB-Blende) liegen im Repo unter `tools/blender/stl/`, damit die Szene auf jedem PC ohne SolidCraft gebaut werden kann. Die `.blend` wird lokal erzeugt und nicht eingecheckt.
 
 ```
 blender --background --python tools/blender/build_staender_blend.py -- --stl-dir <Ordner mit STLs> --out Staender_v8.blend [--render Vorschau.png] [--demo]
@@ -24,7 +24,7 @@ Das Skript baut die Szene jedes Mal komplett neu. Bei einem neuen CAD-Stand also
 
 | Collection | Inhalt |
 |---|---|
-| Tragteile | Sockel, Boden, Säule, Auflage, Druckplatte, Display-Gehäuse, TPU-Füße |
+| Tragteile | Sockel, Boden, Säule, Auflage, Druckplatte, Display-Gehäuse, Deckel, ARGB-Blende, TPU-Füße |
 | Inlays | Leuchtring, Augen, Säulen-Inlays (Fluor-PLA, halbtransparent) |
 | Elektronik | Platine v2, ESP32-Modul, LCD mit Startbild, USB-C |
 | LEDs | `LED_000` … `LED_143` in der Reihenfolge am Datenausgang |
