@@ -94,8 +94,10 @@ Augen-Inlays von innen einsetzen, ebenso das Turm-Inlay (hinten). Den Leuchtring
 
 Front-Streifen von unten in die Nut schieben (8 Klemmnoppen). Seiten-Inlays von innen einsetzen. Säule mit 2 × M3 × 8 **von innen** durch das Sockeldeck am Säulenfuß verschrauben.
 
+**LED-Streifen in der Säule:** Auf der Rippe im Sockel steht der Streifen hochkant (LEDs nach außen), in der Säule liegt er quer mit den LEDs nach vorne zum Frontfenster. Ein durchgehender Streifen lässt sich nicht um diese Drehung biegen. Trenne ihn deshalb am Rippenende hinten, klebe ein zweites Stück in die Lichtkammer der Säule und verbinde beide mit drei Litzen (5 V, Daten, GND) durch den Schlitz im Sockeldeck (14,6 × 7,8 mm). Die Daten laufen in Pfeilrichtung des Streifens, zuerst durch den Ring, dann nach oben in die Säule. Das ist aus den CAD-Maßen abgeleitet und noch nicht am Aufbau erprobt.
+
 ### Schritt 5: Verkabeln
-10er-Dupont durch den Turm-Durchgang (32 × 10 mm) zum ESP. Für den PC-Sync klipst du die Buchse eines ARGB-Verlängerungskabels von unten in den Halter hinten rechts, bevor der Boden kommt. Die Buchsenmaße 10,2 × 5 × 14 mm sind angenommen, bitte vorher nachmessen. Innen geht das Kabel zu J4 auf der Platine v2. J4 ist eine Stiftleiste, belegt sind nur Daten und GND, 5 V bleibt frei. Ohne PC-Sync verschließt die `ARGB_Blende_v1` die Öffnung von außen. Die FSR-Verlängerung (ca. 30 cm) wird jetzt an J5 auf der Platine gesteckt und durch die Säule nach oben geführt. Danach ist J5 nicht mehr erreichbar, also vorher testen. Verdrahtung: [Schaltplan](../../schaltung.html).
+10er-Dupont durch den Turm-Durchgang (32 × 10 mm) zum ESP. Für den PC-Sync klipst du die Buchse eines ARGB-Verlängerungskabels von unten in den Halter hinten rechts, bevor der Boden kommt. Die Buchsenmaße 10,2 × 5 × 14 mm sind angenommen, bitte vorher nachmessen. Innen geht das Kabel zu J4 auf der Platine v2. J4 ist eine Stiftleiste, belegt sind nur Daten und GND, 5 V bleibt frei. Ohne PC-Sync verschließt die `ARGB_Blende_v1` die Öffnung von außen. Die FSR-Verlängerung (ca. 30 cm) wird jetzt an J5 auf der Platine gesteckt und durch die Säule nach oben geführt. Fädle sie **von unten nach oben** durch den Schlitz im Deck (10 × 5,6 mm) und die Kabelkammer, mit dem freien Ende voraus. Der Tunnel in der Säule oben ist nur 8 × 2,5 mm hoch und der Kanal in der Auflage 3 mm breit, eine Dupont-Buchse passt dort nicht durch. Setze die Buchse für den FSR deshalb erst oben auf (Litzen crimpen oder Buchse aufstecken und mit Schrumpfschlauch sichern). Danach ist J5 nicht mehr erreichbar, also vorher testen. Verdrahtung: [Schaltplan](../../schaltung.html).
 
 ### Schritt 6: Schale auf den Boden
 Schale auf den Boden setzen und mit 4 × M3 × 10 verschrauben. Kabel dabei nicht einklemmen, der Mikrofon-Kragen muss in den Moosgummi-Ring greifen.
@@ -149,7 +151,7 @@ Koordinaten: z nach oben, vorne (Displayseite) = +Y, USB-C hinten.
 - Es gibt auch Variante A (glatt, `Saeule_v4_A_Glatt.stl` mit `Inlay_Seite_A_*`). Diese Anleitung beschreibt Variante B (Rauten).
 - Probedruck von Sockel v22, Leuchtring v7, Boden v10, Augen v4, Turm-Inlay v2, Deckel v2, Säule v4, ARGB-Blende, Auflage v7 und Druckplatte v2 steht noch aus.
 - Echte Maße der ARGB-Buchse nachmessen, dann die Parameter `Buchse_*` anpassen.
-- Bilder, Explosionszeichnungen und Maßzeichnung (`blueprint.html`) auf den Stand v29 bringen.
-- Der Abstand zwischen Leuchtring-Oberkante und Augenfenstern ist mit dem 10-mm-Ring etwa 3 mm statt 1,7 mm. Nach dem Probedruck entscheiden, ob die Augen tiefer sollen.
+- Das Einfädeln des FSR-Kabels von unten und das Trennen des LED-Streifens am Rippenende sind aus den CAD-Maßen abgeleitet und beim ersten Aufbau zu prüfen.
+- Bilder, Explosionszeichnungen und Maßzeichnung (`blueprint.html`) auf den Stand v16 bringen.
 - Höhe des eingelöteten INMP441 messen, danach ggf. Mikro-Kragen anpassen.
 - Der Deckel enthält in der alten `entwurf-1/DRUCKLISTE.txt` noch den Vermerk „ICS-43434-Halter“. Das ist überholt: Das Mikrofon ist der INMP441 auf der Platine v2.
