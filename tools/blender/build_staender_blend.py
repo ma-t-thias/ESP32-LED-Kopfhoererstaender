@@ -1,5 +1,5 @@
 """
-build_staender_blend.py - baut die Blender-Szene des LED-Kopfhoererstaenders (Stand Sockel v16 / Boden v7 / Gesamtansicht v21)
+build_staender_blend.py - baut die Blender-Szene des LED-Kopfhoererstaenders (Stand Sockel v22 / Boden v10 / Gesamtansicht v29)
 
 Aufruf (Blender 4.2+ / 5.x):
     blender --background --python build_staender_blend.py -- [--stl-dir DIR] [--out FILE.blend] [--render FILE.png] [--demo]
@@ -34,7 +34,7 @@ LED-Zuordnung (Datenreihenfolge).  ANNAHMEN sind mit * markiert - bitte mit dem 
 
     | Index       | Anzahl | Ort                                    | Lage / Richtung                                              |
     |-------------|--------|----------------------------------------|--------------------------------------------------------------|
-    | 000 - 068   | 69     | Sockel, LED-Rippe hinter Leuchtring    | Ellipse a 83,5 / b 69,5 um (0, 12), z 7,2; *Start hinten     |
+    | 000 - 068   | 69     | Sockel, LED-Rippe hinter Leuchtring    | Ellipse a 84,55 / b 70,55 um (0, 12), z 6,7; *Start hinten |
     |             |        | (beleuchtet auch die Augen L/R vorne)  |  Mitte (y min), *Laufrichtung gegen Uhrzeigersinn von oben   |
     | 069 - 092   | 24     | Saeule, Lichtkammer hinter Front-Inlay | Bogen r 399 um (y -378,5, z 233) in x = 0, z 42 -> 199,      |
     |             |        |                                        |  *von unten nach oben, LEDs zeigen nach vorne/aussen         |
@@ -52,7 +52,8 @@ import sys
 # ----------------------------------------------------------------------------- Parameter
 LED_COUNT = 144                 # include/config.h
 LED_PITCH = 1000.0 / 144.0      # mm
-RING_A, RING_B, RING_CY, RING_Z = 83.5, 69.5, 12.0, 7.2   # 12-mm-Streifen auf der Rippe ab z 1,2 (Leuchtring z 0,6-12,6)
+# LED-Mitte: Rippe a 82,5 / b 68,5 + Klebeband 0,3 + Platine 1,0 + halbe LED 0,75; 12-mm-Streifen ab z 0,7 (Leuchtring z 1,7-11,7)
+RING_A, RING_B, RING_CY, RING_Z = 84.55, 70.55, 12.0, 6.7
 RING_COUNT = 69
 COL_CY, COL_CZ, COL_R = -378.5, 233.0, 399.0   # Saeulenbogen (Weltkoordinaten)
 COL_Z0, COL_Z1 = 42.0, 199.0
