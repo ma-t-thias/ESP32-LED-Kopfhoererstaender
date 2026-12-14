@@ -1,10 +1,10 @@
 # Ständer v2: Aufbau- und Zusammenbauanleitung
 
-Stand Sockel v16 / Boden v7 / Gesamtansicht v21 (14.12.2026). Eigene Neukonstruktion (CC BY-NC-SA 4.0, © 2026 Matthias Steis), ohne Teile aus dem Thingiverse-Original.
+Stand Sockel v20 / Boden v9 / Leuchtring v7 / Gesamtansicht v26 (14.12.2026). Eigene Neukonstruktion (CC BY-NC-SA 4.0, © 2026 Matthias Steis), ohne Teile aus dem Thingiverse-Original.
 
 > **Hinweis:** Der Ständer ist noch nicht komplett probegedruckt. Maße wie die Schraublöcher der USB-C-Platine sind teils Annahmen und müssen beim ersten Aufbau nachgemessen werden. Aktuelle Druckdateien: [`stl/`](stl/README.md).
 
-> **Bilder und Maßzeichnung zeigen noch den alten Stand v10** (Sockel v9, Leuchtring 6 mm, alter Deckel). Text und Tabellen beschreiben den neuen Stand.
+> **Bilder und Maßzeichnung zeigen noch den alten Stand v10** (Sockel v9, Leuchtring 6 mm, alter Deckel). Text und Tabellen beschreiben den neuen Stand v26 (Leuchtring 10 mm mit Lichtfalz).
 
 Weitere Unterlagen:
 
@@ -27,12 +27,12 @@ Weitere Unterlagen:
 | 8 | Display ESP32-C6-Touch-LCD-1.9 (Display mit ESP) | Kaufteil Waveshare |
 | 9 | ESP32-C6-Board | steckt im Displaymodul (Nr. 8) |
 | 10 | Inlay Lichtschlitz hinter dem Display-Turm | `Inlay_Turm_hinten_v2.stl` |
-| 11 | Sockel-Schale v16 | `Sockel_oval_v16.stl` |
+| 11 | Sockel-Schale v20 | `Sockel_oval_v20.stl` |
 | 12 / 13 | Augen-Inlay links / rechts | `Inlay_Augen_links_v4.stl`, `Inlay_Augen_rechts_v4.stl` |
-| 14 | Leuchtring 12 mm | `Inlay_Leuchtring_v4.stl` |
+| 14 | Leuchtring 10 mm mit Lichtfalz-Lippe | `Inlay_Leuchtring_v7.stl` |
 | 15 | USB-C-Platine 20 × 14 | Kaufteil |
 | 16 | Platine v2 (64 × 52) | [`platine-v2/`](../../platine-v2/), mit INMP441 und ARGB-Stecker |
-| 17 | Bodenplatte | `Boden_v7.stl` |
+| 17 | Bodenplatte | `Boden_v9.stl` |
 | 18 | TPU-Fuß (4×) | `TPU_Fuss_4x.stl` |
 | 19 | Blende für die ARGB-Öffnung (optional) | `ARGB_Blende_v1.stl` |
 
@@ -51,7 +51,7 @@ Der Sockel allein, auseinandergezogen:
 | 1 | FSR402-LT, Ø 18,25 mm | Kopfhörer-Sensor in der Auflage |
 | 1 | INMP441 (Stiftleiste nach unten) | Mikrofon auf der Platine v2 |
 | 1 | Moosgummi-Ring Ø 10/7 × 1,5 | Schalldichtung am Mikrofon |
-| 1 | WS2812B-Streifen, 12 mm breit | auf die LED-Rippe, LEDs nach außen |
+| 1 | WS2812B-Streifen 144 LED/m, 12 mm breit | auf die LED-Rippe, LEDs nach außen (Raster 6,94 mm) |
 | 1 | ARGB-Verlängerungskabel 5 V, 3-polig | Buchse im Halter an der Rückwand, zum ARGB-Header des Mainboards (optional) |
 | 1 | 10er-Dupont-Kabel | Platine zu ESP |
 | 1 | FSR-Verlängerung, ca. 30 cm | FSR zu J5 auf der Platine |
@@ -75,7 +75,7 @@ Je 4 Muttern M3 in den Sockel für den Boden und 2 Muttern für den Säulenfuß 
 ### Schritt 1: Boden und Platine
 ![Schritt 1](bilder/schritt_1_boden_platine.png)
 
-Platine v2 mit 4 × M2,5 × 6 auf die vier Dome im Boden schrauben. Das Mikrofon INMP441 kommt auf die Platine (Schallloch nach oben), der Moosgummi-Ring wird auf das Mikrofon gelegt. Der Kragen der Schale greift in Schritt 6 in den Ring. Der LED-Streifen klebt selbst auf der LED-Rippe, LEDs nach außen.
+Platine v2 mit 4 × M2,5 × 6 auf die vier Dome im Boden schrauben. Das Mikrofon INMP441 kommt auf die Platine (Schallloch nach oben), der Moosgummi-Ring wird auf das Mikrofon gelegt. Der Kragen der Schale greift in Schritt 6 in den Ring. Der LED-Streifen klebt mit seinem eigenen Klebeband außen auf der LED-Rippe, LEDs nach außen. Er steht unten auf dem Kanalboden (z 0,7), die Klebefläche ist 12,3 mm hoch, die LED-Mitte liegt damit bei z 6,7 und genau auf der Mitte des Leuchtrings. Die Rippe hat hinten an der USB-Buchse (|x| < 14 mm) und vorne am Display-Turm (|x| < 21 mm) eine Lücke: Dort den Streifen frei überbrücken oder trennen und mit Litzen verbinden.
 
 ### Schritt 2: ESP/Display und USB-C
 ![Schritt 2](bilder/schritt_2_esp_usb.png)
@@ -87,7 +87,7 @@ Display mit ESP in den Turm setzen, den Deckel `ESP32_Lid_hochkant_v2` einrasten
 
 ![Inlays](bilder/schritt_5_inlays.png)
 
-Augen-Inlays von innen einsetzen, ebenso das Turm-Inlay (hinten) und den Leuchtring. Die Inlays klemmen und werden nicht geklebt.
+Augen-Inlays von innen einsetzen, ebenso das Turm-Inlay (hinten). Den Leuchtring legst du mit der Lippe nach oben auf die Ringauflage im Boden, innen hält ihn der 1,3 mm hohe Anschlag. Beim Aufsetzen der Schale (Schritt 6) greift der Falz unten an der Schalenwand über die Lippe, beide sind 0,5 mm gefast und führen sich so selbst. Die Inlays klemmen und werden nicht geklebt.
 
 ### Schritt 4: Säule
 ![Schritt 4](bilder/schritt_4_saeule.png)
@@ -129,12 +129,13 @@ Alle Maße in mm. Das vollständige Maßblatt mit Ansichten ist die [Maßzeichnu
 | Maß | Wert |
 |---|---|
 | Baugruppe (B × T × H) | 184 × 156 × 283 |
-| Sockel v16 | 180 × 152, z 3 bis 69,9 (Display-Turm 3 mm höher als v9), Deck bei z = 28 |
-| Leuchtring | 12 hoch (z 0,6 bis 12,6), Ringnut in der Schale bis z 12,9 |
+| Sockel v20 | 180 × 152, z 3 bis 69,9 (Display-Turm 3 mm höher als v9), Deck bei z = 28 |
+| Leuchtring v7 | 10 hoch (z 1,7 bis 11,7), Lichtkanal innen 6,5, Wände oben/unten 1,75. Lippe oben innen 1,0 × 1,2 (bis z 12,9), Falz in der Schale 1,2 × 1,4, Spiel 0,2, Fasen 0,5. Ringnut bis z 12,0 |
+| LED-Rippe im Boden | Klebefläche z 0,7 bis 13,0 (12,3 hoch), Kanalboden 0,7 dick, Ringauflage z 1,7, Anschlag 1,3 hoch mit 0,4-Fase |
 | Augen-Fenster | 3 Schlitze je Seite, 7,5° Anstieg, z 14,8 bis 23,6 |
 | Schlitze im Deck | LED-Streifen 14,6 × 7,8, FSR-Kabel 10 × 5,6, Ecken R 1,5 |
-| ARGB-Öffnung | 10,6 × 5,4 außen, Lippe 0,6, Tasche 10,6 × 5,4 × 14 (bei x 25) |
-| Boden | 183 × 155 × 11,5 |
+| ARGB-Öffnung | 10,6 × 5,4 außen, Lippe 0,6, Tasche 10,6 × 5,4 × 14 (bei x 25), Mitte z 17,85 auf der USB-Linie, Tasche z 15,15 bis 20,55 |
+| Boden | 183 × 155 × 13 |
 | Säule B | 46 × 82,6 × 205 (z 28 bis 233) |
 | Auflage | 50 × 63 × 66 (z 213 bis 279), Radien 2 |
 | Platine v2 | 64 × 52 × 1,6, Dome M2,5 (Kernloch 2,2) |
@@ -146,8 +147,9 @@ Koordinaten: z nach oben, vorne (Displayseite) = +Y, USB-C hinten.
 ## 7. Offene Punkte
 
 - Es gibt auch Variante A (glatt, `Saeule_v4_A_Glatt.stl` mit `Inlay_Seite_A_*`). Diese Anleitung beschreibt Variante B (Rauten).
-- Probedruck von Sockel v16, Leuchtring v4, Augen v4, Turm-Inlay v2, Deckel v2, Säule v4, ARGB-Blende, Auflage v7 und Druckplatte v2 steht noch aus.
+- Probedruck von Sockel v20, Leuchtring v7, Boden v9, Augen v4, Turm-Inlay v2, Deckel v2, Säule v4, ARGB-Blende, Auflage v7 und Druckplatte v2 steht noch aus.
 - Echte Maße der ARGB-Buchse nachmessen, dann die Parameter `Buchse_*` anpassen.
-- Bilder, Explosionszeichnungen und Maßzeichnung (`blueprint.html`) auf den Stand v16 bringen.
+- Bilder, Explosionszeichnungen und Maßzeichnung (`blueprint.html`) auf den Stand v26 bringen.
+- Der Abstand zwischen Leuchtring-Oberkante und Augenfenstern ist mit dem 10-mm-Ring etwa 3 mm statt 1,7 mm. Nach dem Probedruck entscheiden, ob die Augen tiefer sollen.
 - Höhe des eingelöteten INMP441 messen, danach ggf. Mikro-Kragen anpassen.
 - Der Deckel enthält in der alten `entwurf-1/DRUCKLISTE.txt` noch den Vermerk „ICS-43434-Halter“. Das ist überholt: Das Mikrofon ist der INMP441 auf der Platine v2.
