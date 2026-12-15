@@ -67,7 +67,7 @@ Teile bestellst du selbst. Preise und Bezugsquellen stehen bewusst nicht hier.
 
 ## 4. Zusammenbau (Vorbereitung plus 8 Schritte)
 
-Die Reihenfolge ist wichtig: **Die Säule wird verschraubt, solange der Boden noch offen ist**, weil die Schrauben von innen kommen.
+Die Reihenfolge ist wichtig: **Die Säule wird verschraubt, solange der Boden noch offen ist**, weil die Schrauben von innen kommen. Das Montage-Video aus `tools/blender/video_montage.py` zeigt eine vereinfachte Reihenfolge, zum Bauen gilt diese Anleitung.
 
 ### Schritt 0: Einschmelzmuttern setzen
 Je 4 Muttern M3 in den Sockel für den Boden und 2 Muttern für den Säulenfuß mit dem Lötkolben einschmelzen. Gerade ansetzen, nicht kippen.

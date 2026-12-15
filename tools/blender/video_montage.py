@@ -4,6 +4,8 @@ Szene = build_staender_blend.py (STLs aus stl/) + lustiges Buero (Tisch, Monitor
 Aufruf (Blender 4.2+ / 5.x), Ausgabe = Ordner mit PNG-Einzelbildern (25 fps):
     blender --background --python video_montage.py -- --video OUTORDNER
     blender --background --python video_montage.py -- --still OUT.png FRAME      (Einzelbild zur Kontrolle)
+Die Reihenfolge ist fuers Video vereinfacht und keine Bauanleitung. Zum Bauen gilt
+docs/hardware/gehaeuse/staender-v2/README.md (Display, Inlays und Saeule kommen vor dem Boden in die Schale).
 Danach Einzelbilder zum MP4 zusammensetzen: siehe encode_video.py
 """
 import bpy, sys, math, os, colorsys, importlib.util
@@ -21,6 +23,8 @@ import tempfile
 SCRATCH = tempfile.gettempdir()
 sys.argv = [sys.argv[0], "--", "--out", os.path.join(SCRATCH, "staender_video_scene.blend"), "--demo",
             "--stl-dir", os.path.join(REPO, "stl"), "--display-png", os.path.join(REPO, "Display_Grundbild.png")]
+if not os.path.exists(os.path.join(REPO, "Display_Grundbild.png")):
+    print("WARNUNG: Display_Grundbild.png fehlt, das Display bleibt schwarz (erzeugen: siehe README, Szene bauen)")
 bs.build(bs.args())
 
 sc = bpy.context.scene
@@ -150,7 +154,7 @@ rim.data.energy = 1.5e6; rim.data.size = 500; rim.data.color = (0.6, 0.75, 1.0)
 rim.location = (500, -300, 500); rim.rotation_euler = (Vector((0, 0, 150)) - rim.location).to_track_quat("-Z", "Y").to_euler()
 mon = bpy.data.objects.new("Monitorlicht", bpy.data.lights.new("Mon", "AREA")); sc.collection.objects.link(mon)
 mon.data.energy = 8.0e5; mon.data.size = 600; mon.data.color = (0.5, 0.8, 1.0)
-mon.location = (-60, -380, 230); mon.rotation_euler = (math.radians(-90), 0, 0)  # strahlt nach +Y... siehe unten
+mon.location = (-60, -380, 230)
 mon.rotation_euler = (math.radians(90), 0, 0)
 
 # ------------------------------------------------------------------ Montage-Animation

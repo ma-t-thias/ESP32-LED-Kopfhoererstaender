@@ -304,7 +304,7 @@ Beispiel: `curl -X POST -H "X-Key: K7QM3RXA" -d "fx=11&bri=200" http://led-kopfh
 
 ## 3D-Vorschau in Blender und Effekt-Simulation
 
-Der Ständer lässt sich in Blender als 3D-Modell anzeigen, mit jeder der 144 LEDs als eigenem Leuchtpunkt und dem Startbild auf dem Display. Die Farben kommen live vom echten Ständer (`/api/live`) oder aus einer Simulation auf dem PC, die dieselbe `src/effects.cpp` wie die Firmware rechnet. So sieht man neue Effekte am Modell, ohne zu flashen. Start per Klick in VS Code (unten `env:sim` wählen, dann PlatformIO → Project Tasks → Custom → „Simulation in Blender starten“). Schritt-für-Schritt-Anleitung mit Bildern: [`docs/simulation.md`](docs/simulation.md). Technik: [`tools/blender/README.md`](tools/blender/README.md) und [`tools/sim/README.md`](tools/sim/README.md).
+Der Ständer lässt sich in Blender als 3D-Modell anzeigen, mit jeder der 144 LEDs als eigenem Leuchtpunkt und dem Startbild auf dem Display. Die Farben kommen live vom echten Ständer (`/api/live`) oder aus einer Simulation auf dem PC, die dieselbe `src/effects.cpp` wie die Firmware rechnet. So sieht man neue Effekte am Modell, ohne zu flashen. Start per Klick in VS Code (unten `env:sim` wählen, dann PlatformIO → Project Tasks → Custom → „Simulation in Blender starten“). Schritt-für-Schritt-Anleitung mit Bildern: [`docs/simulation.md`](docs/simulation.md). Technik: [`tools/blender/README.md`](tools/blender/README.md) und [`tools/sim/README.md`](tools/sim/README.md). Aus derselben Szene entstehen auch zwei kurze Videos (360°-Drehung und Montage), siehe [Videos rendern](tools/blender/README.md#videos-rendern-linkedin-serie-ki-als-projektpartner).
 
 ## Aufbau des Codes
 
@@ -331,7 +331,7 @@ Der Ständer lässt sich in Blender als 3D-Modell anzeigen, mit jeder der 144 LE
 | `src/settings.cpp` | Speichern der Einstellungen und WLAN-Daten im Flash, Seriennummer im Bereich `fctry` |
 | `src/selftest.cpp` | Selbsttest für die Fertigung (LEDs, Touch, Taste, Lagesensor) |
 | `tools/sim/` | PC-Simulation der Effekte (`env:sim`), rechnet mit derselben `src/effects.cpp` |
-| `tools/blender/` | Ständer als 3D-Szene in Blender, LEDs live vom Ständer oder aus der Simulation |
+| `tools/blender/` | Ständer als 3D-Szene in Blender, LEDs live vom Ständer oder aus der Simulation, Video-Skripte |
 | `CLAUDE.md` | Regeln und Kurzüberblick für KI-Sitzungen (Claude Code): Zusammenarbeit, harte Regeln, Aufbau, Bauen |
 
 ## Lizenz
