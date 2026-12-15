@@ -87,8 +87,8 @@ PARTS = [
     ("USB_C_Platine_v2.stl", "USB_C_Platine", "Elektronik", "PCB_Blau"),
     ("USB_C_Buchse_v2.stl", "USB_C_Buchse", "Elektronik", "Metall"),
 ]
-# *Annahme: 4 TPU-Fuesse symmetrisch (nur einer ist im CAD platziert, bei x 55 / y 48; Spiegelachse y = 12)
-FOOT_COPIES = [(True, False), (False, True), (True, True)]   # (an x = 0 spiegeln, an y = 12 spiegeln)
+# *Annahme: 4 TPU-Fuesse symmetrisch (nur einer ist im CAD platziert, bei x 55 / y 48; die Loecher im Boden liegen bei y 48 / -28, also Spiegelachse y = 10)
+FOOT_COPIES = [(True, False), (False, True), (True, True)]   # (an x = 0 spiegeln, an y = 10 spiegeln)
 
 
 # ----------------------------------------------------------------------------- Hilfen
@@ -389,7 +389,7 @@ def build(opt):
             for k, (mx, my) in enumerate(FOOT_COPIES, start=2):
                 c = o.copy(); c.name = f"TPU_Fuss_{k}"
                 c.scale = (-1.0 if mx else 1.0, -1.0 if my else 1.0, 1.0)
-                c.location = (0.0, 2 * RING_CY if my else 0.0, 0.0)   # Spiegelung an x = 0 bzw. y = 12
+                c.location = (0.0, 20.0 if my else 0.0, 0.0)   # Spiegelung an x = 0 bzw. y = 10
                 cols[cname].objects.link(c)
     add_display(opt["display_png"], cols["Elektronik"])
     reserve = make_leds(cols["LEDs"])

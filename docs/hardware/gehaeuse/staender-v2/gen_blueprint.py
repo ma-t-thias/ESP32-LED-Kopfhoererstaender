@@ -3,7 +3,7 @@
 
 Die Ansichten (bilder/ansicht_*.png) sind exakt orthografisch, 4,0 px/mm, Bildmitte = Welt (0, 12, 137,5).
 Das Skript legt Masslinien darueber. Aufruf (im Repo-Hauptordner): python3 docs/hardware/gehaeuse/staender-v2/gen_blueprint.py
-Die Masse stammen aus der Baugruppe Staender_v10_Gesamt_B (Stand 22.11.2026).
+Die Masse stammen aus der Baugruppe Staender_v29_Gesamt_B (Stand 15.12.2026); die Ansichten rendert gen_bilder.py.
 """
 import os
 
@@ -92,8 +92,9 @@ vorne.hdim(-25, 25, 279, "50", off=50, side=-1)
 vorne.hdim(-23, 23, 150, "46", off=0, side=1)
 vorne.vdim(28, 233, 23, "205 (Säule)", off=80, side=-1)
 vorne.vdim(213, 279, -25, "66 (Auflage)", off=90, side=1)
-vorne.vdim(0, 66.9, 92, "66,9 (Turm)", off=70, side=1)
-vorne.leader(-55, 14, 120, 110, "Augen-Fenster (3 je Seite)")
+vorne.vdim(0, 71.8, 92, "71,8 (Turm)", off=70, side=1)
+vorne.leader(-52, 20.5, 150, -110, "Augen-Fenster (3 je Seite)")
+vorne.leader(-90, 6.7, 90, 60, "Leuchtring 10 hoch")
 vorne.leader(0, 45, -330, -160, "Display-Turm")
 
 # --- Seite: Bild rechts = +y, oben = +z
@@ -104,7 +105,7 @@ seite.hdim(18.5, 81.5, 279, "63 (Auflage)", off=50, side=-1)
 seite.hdim(-49.1, 33.5, 233, "82,6 (Säule unten)", off=-60, side=-1)
 seite.vdim(0, 28, 90, "28 (Deck)", off=60, side=1)
 seite.vdim(213, 279, 81.5, "66", off=50, side=1)
-seite.leader(-58, 10, -60, 120, "USB-C (hinten)")
+seite.leader(-63, 17.85, -60, -130, "USB-C und ARGB (hinten)")
 seite.leader(76, 52, 150, -90, "Display, 20° nach hinten")
 
 # --- Oben: Bild rechts = +x, oben = +y
@@ -117,8 +118,8 @@ oben.rect(-32, 32, -22, 30)
 oben.label(0, -27, "Platine v2 64 × 52 (verdeckt)", anchor="middle")
 oben.circle(17.04, 22.69, 5)
 oben.leader(17.04, 22.69, 150, -90, "Mikrofon INMP441 (x 17,04 / y 22,69)")
-oben.rect(-14.4, 14.4, 61, 82)
-oben.leader(14.4, 78, 150, -60, "Display-Fenster 28,8 × 21")
+oben.rect(-14.4, 14.4, 61.4, 82.1)
+oben.leader(14.4, 78, 150, -60, "Display-Glas 28,8 breit")
 
 # --- Unten: Bild rechts = +x, oben = -y (also +y nach unten)
 unten = View("ansicht_unten.png", 1600, 1000, lambda x: (x - CX), lambda y: (y - CY), "Ansicht von unten")
@@ -132,6 +133,7 @@ unten.vdim(-19, 21, 29, "40", off=60, side=1)
 unten.leader(29, 21, 120, 60, "4 Dome M2,5, Kernloch Ø2,2")
 unten.rect(-4.5, 4.5, -61.4, -54)
 unten.leader(0, -58, -150, -70, "USB-C-Buchse")
+unten.leader(-55, 48, -150, 70, "4 TPU-Füße Ø12")
 
 VIEWS = [vorne, seite, oben, unten]
 TITLES = ["Vorderansicht (Blick auf das Display)", "Seitenansicht (von rechts)", "Draufsicht", "Untersicht (Blick auf den Boden)"]
@@ -174,7 +176,7 @@ th{{background:rgba(255,255,255,.1)}}
 <body>
 <main>
 <h1>Blueprint · Kopfhörerständer v2</h1>
-<p class="sub">Maßzeichnung der Baugruppe Staender_v10_Gesamt_B, Stand 22.11.2026 (Sockel v9, Auflage v4, Säule B „Rauten“). Alle Maße in mm. Gelb = Maße, gestrichelt = verdeckte Teile. Anleitung zum Aufbau: <a style="color:#ffe27a" href="README.md">README.md</a>.</p>
+<p class="sub">Maßzeichnung der Baugruppe Staender_v29_Gesamt_B, Stand 15.12.2026 (Sockel v22, Boden v10, Leuchtring v7, Auflage v7, Säule v4 B „Rauten“). Alle Maße in mm. Gelb = Maße, gestrichelt = verdeckte Teile. Anleitung zum Aufbau: <a style="color:#ffe27a" href="README.md">README.md</a>.</p>
 '''
 for v, t in zip(VIEWS, TITLES):
     html += f'''<section class="sheet">
@@ -187,16 +189,17 @@ html += '''<section class="block">
 <table>
 <tr><th>Teil</th><th>B × T × H (mm)</th><th>Hinweis</th></tr>
 <tr><td>Baugruppe</td><td>184 × 156 × 283</td><td>x −92…92, y −66…90, z −4…279 (z −4 = Unterkante TPU-Fuß, 0 = Unterseite Boden)</td></tr>
-<tr><td>Sockel-Schale v9</td><td>180 × 152 × 63,9</td><td>z 3…66,9, Deckoberseite z 28, Display-Turm bis z 66,9</td></tr>
-<tr><td>Boden v5</td><td>183 × 155 × 11,5</td><td>4 Dome M2,5 für die Platine v2</td></tr>
-<tr><td>Leuchtring v3</td><td>184 × 156 × 6</td><td>rundum, von unten sichtbar</td></tr>
-<tr><td>Säule B „Rauten“</td><td>46 × 82,6 × 205</td><td>gebogen, z 28…233, Front-Streifen 19 breit</td></tr>
-<tr><td>Auflage v4</td><td>50 × 63 × 66</td><td>z 213…279, Außenkanten R 2</td></tr>
-<tr><td>Druckplatte FSR</td><td>Ø19 × 4</td><td>plus 2 Nasen 3 × 0,9 × 0,4</td></tr>
+<tr><td>Sockel-Schale v22</td><td>180 × 152 × 66,9</td><td>z 3…69,9, Deckoberseite z 28, Display-Turm bis z 69,9 (mit Deckel 71,8), Tasche unter dem Turm 46 breit bis z 13,3</td></tr>
+<tr><td>Boden v10</td><td>183 × 155 × 13</td><td>4 Dome M2,5 für die Platine v2, LED-Rippe bis z 13,0 (Klebefläche 12,3), vorne durchgehend, Lücke nur hinten an der USB-Buchse</td></tr>
+<tr><td>Leuchtring v7</td><td>184 × 156 × 11,2</td><td>sichtbar 10 (z 1,7…11,7), dazu innen die Lichtfalz-Lippe 1,0 × 1,2 bis z 12,9</td></tr>
+<tr><td>Säule v4 B „Rauten“</td><td>46 × 82,6 × 205</td><td>gebogen, z 28…233, Front-Streifen 19 breit</td></tr>
+<tr><td>Auflage v7</td><td>50 × 63 × 66</td><td>z 213…279, Außenkanten R 2</td></tr>
+<tr><td>Druckplatte FSR v2</td><td>Ø19 × 2,85</td><td>über die 2 Nasen 20,6 breit, oben gewölbt, Dreh-Schlitz 12 × 2 × 1</td></tr>
 <tr><td>Platine v2</td><td>64 × 52 × 1,6</td><td>Oberseite z 8,5, Lochabstand 58 × 40</td></tr>
-<tr><td>ESP32-C6-Touch-LCD-1.9</td><td>x −15…14,5, y 48,6…76, z 10…62</td><td>hochkant im Turm, Display-Glas x ±14,4, y 61…82, z 14…63</td></tr>
+<tr><td>ESP32-C6-Touch-LCD-1.9</td><td>x −15,2…14,5, y 48,6…76, z 13…65,1</td><td>hochkant im Turm, Display-Glas x ±14,4, y 61,4…82,1, z 16,8…66,4</td></tr>
 <tr><td>Mikrofon INMP441</td><td>Ø14 (Modul)</td><td>Mitte x 17,04 / y 22,69, Oberkante z 12,2, 4 Schalllöcher Ø2,0 auf Lochkreis R 2,4</td></tr>
-<tr><td>USB-C-Buchse</td><td>x ±4,5, y −61,4…−54, z 10,25…13,45</td><td>Durchbruch in der Schale 13 × 7,2</td></tr>
+<tr><td>USB-C-Buchse</td><td>x ±4,5, y −61,4…−54, z 16,25…19,45</td><td>Durchbruch in der Schale 13 × 7,2, Mitte z 17,85</td></tr>
+<tr><td>ARGB-Öffnung</td><td>10,6 × 5,4</td><td>hinten bei x 25, Mitte z 17,85; ohne PC-Sync mit ARGB_Blende_v1 verschlossen</td></tr>
 <tr><td>FSR-Tasche (Auflage)</td><td>Ø19,4 × 5,25 tief</td><td>Mitte x 0 / y 49,0, Boden z 245,85</td></tr>
 </table>
 <p class="foot">Die Ansichten sind aus den STL-Teilen in Montagelage berechnet (Kanten, ohne Schatten). Die Maße gelten für die Konstruktion, nicht für Druck-Toleranzen.</p>
