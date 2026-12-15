@@ -4,7 +4,7 @@ Stand Sockel v22 / Boden v10 / Leuchtring v7 / Gesamtansicht v29 (15.12.2026). E
 
 > **Hinweis:** Der Ständer ist noch nicht komplett probegedruckt. Maße wie die Schraublöcher der USB-C-Platine sind teils Annahmen und müssen beim ersten Aufbau nachgemessen werden. Aktuelle Druckdateien: [`stl/`](stl/README.md).
 
-> **Bilder und Maßzeichnung zeigen noch den alten Stand v10** (Sockel v9, Leuchtring 6 mm, alter Deckel). Text und Tabellen beschreiben den neuen Stand v29 (Leuchtring 10 mm mit Lichtfalz, LED-Rippe vorne durchgehend).
+Bilder und Maßzeichnung zeigen den Stand v29. Nach einer CAD-Änderung lassen sie sich mit `gen_bilder.py` (Blender, aus `tools/blender/stl/`) und `gen_blueprint.py` neu erzeugen.
 
 Weitere Unterlagen:
 
@@ -80,12 +80,10 @@ Platine v2 mit 4 × M2,5 × 6 auf die vier Dome im Boden schrauben. Das Mikrofon
 ### Schritt 2: ESP/Display und USB-C
 ![Schritt 2](bilder/schritt_2_esp_usb.png)
 
-Display mit ESP in den Turm setzen, den Deckel `ESP32_Lid_hochkant_v2` einrasten. Die USB-C-Platine von unten bis zu den Rastarmen schieben, bis sie klickt (die Lochmaße der USB-C-Platine sind eine Annahme, nachmessen).
+Display mit ESP von oben in den Turm schieben, den Deckel `ESP32_Lid_hochkant_v2` einrasten. Die USB-C-Platine von unten bis zu den Rastarmen schieben, bis sie klickt (die Lochmaße der USB-C-Platine sind eine Annahme, nachmessen).
 
 ### Schritt 3: Sockel-Inlays
-![Schritt 3](bilder/schritt_3_sockel_boden.png)
-
-![Inlays](bilder/schritt_5_inlays.png)
+![Schritt 3](bilder/schritt_5_inlays.png)
 
 Augen-Inlays von innen einsetzen, ebenso das Turm-Inlay (hinten). Den Leuchtring legst du mit der Lippe nach oben auf die Ringauflage im Boden, innen hält ihn der 1,3 mm hohe Anschlag. Beim Aufsetzen der Schale (Schritt 6) greift der Falz unten an der Schalenwand über die Lippe, beide sind 0,5 mm gefast und führen sich so selbst. Die Inlays klemmen und werden nicht geklebt.
 
@@ -100,6 +98,8 @@ Front-Streifen von unten in die Nut schieben (8 Klemmnoppen). Seiten-Inlays von 
 10er-Dupont durch den Turm-Durchgang (32 × 10 mm) zum ESP. Für den PC-Sync klipst du die Buchse eines ARGB-Verlängerungskabels von unten in den Halter hinten rechts, bevor der Boden kommt. Die Buchsenmaße 10,2 × 5 × 14 mm sind angenommen, bitte vorher nachmessen. Innen geht das Kabel zu J4 auf der Platine v2. J4 ist eine Stiftleiste, belegt sind nur Daten und GND, 5 V bleibt frei. Ohne PC-Sync verschließt die `ARGB_Blende_v1` die Öffnung von außen. Die FSR-Verlängerung (ca. 30 cm) wird jetzt an J5 auf der Platine gesteckt und durch die Säule nach oben geführt. Fädle sie **von unten nach oben** durch den Schlitz im Deck (10 × 5,6 mm) und die Kabelkammer, mit dem freien Ende voraus. Der Tunnel in der Säule oben ist nur 8 × 2,5 mm hoch und der Kanal in der Auflage 3 mm breit, eine Dupont-Buchse passt dort nicht durch. Setze die Buchse für den FSR deshalb erst oben auf (Litzen crimpen oder Buchse aufstecken und mit Schrumpfschlauch sichern). Danach ist J5 nicht mehr erreichbar, also vorher testen. Verdrahtung: [Schaltplan](../../schaltung.html).
 
 ### Schritt 6: Schale auf den Boden
+![Schritt 6](bilder/schritt_3_sockel_boden.png)
+
 Schale auf den Boden setzen und mit 4 × M3 × 10 verschrauben. Kabel dabei nicht einklemmen, der Mikrofon-Kragen muss in den Moosgummi-Ring greifen.
 
 ### Schritt 7: Auflage und FSR
@@ -131,7 +131,7 @@ Alle Maße in mm. Das vollständige Maßblatt mit Ansichten ist die [Maßzeichnu
 | Maß | Wert |
 |---|---|
 | Baugruppe (B × T × H) | 184 × 156 × 283 |
-| Sockel v22 | 180 × 152, z 3 bis 69,9 (Display-Turm 3 mm höher als v9), Deck bei z = 28 |
+| Sockel v22 | 180 × 152, z 3 bis 69,9 (Display-Turm 3 mm höher als v9, mit Deckel bis 71,8), Deck bei z = 28 |
 | Leuchtring v7 | 10 hoch (z 1,7 bis 11,7), Lichtkanal innen 6,5, Wände oben/unten 1,75. Lippe oben innen 1,0 × 1,2 (bis z 12,9), Falz in der Schale 1,2 × 1,4, Spiel 0,2, Fasen 0,5. Ringnut bis z 12,0 |
 | LED-Rippe im Boden | Klebefläche z 0,7 bis 13,0 (12,3 hoch), Kanalboden 0,7 dick, Ringauflage z 1,7, Anschlag 1,3 hoch mit 0,4-Fase; vorne unter dem Display durchgehend, Tasche in der Schale 46 mm breit bis z 13,3 |
 | Augen-Fenster | 3 Schlitze je Seite, 7,5° Anstieg, z 14,8 bis 23,6 |
@@ -141,7 +141,7 @@ Alle Maße in mm. Das vollständige Maßblatt mit Ansichten ist die [Maßzeichnu
 | Säule B | 46 × 82,6 × 205 (z 28 bis 233) |
 | Auflage | 50 × 63 × 66 (z 213 bis 279), Radien 2 |
 | Platine v2 | 64 × 52 × 1,6, Dome M2,5 (Kernloch 2,2) |
-| Display-Glas | x ±14,4, y 61 bis 82 |
+| Display-Glas | x ±14,4, y 61,4 bis 82,1 |
 | USB-C | x ±4,5, y −61,4 bis −54 (hinten); Platine z 14,0 bis 15,6, Durchbruch z 14,25 bis 21,45 |
 
 Koordinaten: z nach oben, vorne (Displayseite) = +Y, USB-C hinten.
@@ -152,7 +152,6 @@ Koordinaten: z nach oben, vorne (Displayseite) = +Y, USB-C hinten.
 - Probedruck von Sockel v22, Leuchtring v7, Boden v10, Augen v4, Turm-Inlay v2, Deckel v2, Säule v4, ARGB-Blende, Auflage v7 und Druckplatte v2 steht noch aus.
 - Echte Maße der ARGB-Buchse nachmessen, dann die Parameter `Buchse_*` anpassen.
 - Das Einfädeln des FSR-Kabels von unten und das Trennen des LED-Streifens am Rippenende sind aus den CAD-Maßen abgeleitet und beim ersten Aufbau zu prüfen.
-- Bilder, Explosionszeichnungen und Maßzeichnung (`blueprint.html`) auf den Stand v29 bringen.
 - Der Abstand zwischen Leuchtring-Oberkante und den Augenfenstern beträgt mit dem 10-mm-Ring etwa 3 mm statt 1,7 mm. Nach dem Probedruck entscheiden, ob die Augen tiefer sitzen sollen.
 - Höhe des eingelöteten INMP441 messen, danach ggf. Mikro-Kragen anpassen.
 - Der Deckel enthält in der alten `entwurf-1/DRUCKLISTE.txt` noch den Vermerk „ICS-43434-Halter“. Das ist überholt: Das Mikrofon ist der INMP441 auf der Platine v2.
