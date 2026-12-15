@@ -21,6 +21,8 @@ import tempfile
 SCRATCH = tempfile.gettempdir()
 sys.argv = [sys.argv[0], "--", "--out", os.path.join(SCRATCH, "staender_video_scene.blend"), "--demo",
             "--stl-dir", os.path.join(REPO, "stl"), "--display-png", os.path.join(REPO, "Display_Grundbild.png")]
+if not os.path.exists(os.path.join(REPO, "Display_Grundbild.png")):
+    print("WARNUNG: Display_Grundbild.png fehlt, das Display bleibt schwarz (erzeugen: siehe README, Szene bauen)")
 bs.build(bs.args())
 
 sc = bpy.context.scene
@@ -150,7 +152,7 @@ rim.data.energy = 1.5e6; rim.data.size = 500; rim.data.color = (0.6, 0.75, 1.0)
 rim.location = (500, -300, 500); rim.rotation_euler = (Vector((0, 0, 150)) - rim.location).to_track_quat("-Z", "Y").to_euler()
 mon = bpy.data.objects.new("Monitorlicht", bpy.data.lights.new("Mon", "AREA")); sc.collection.objects.link(mon)
 mon.data.energy = 8.0e5; mon.data.size = 600; mon.data.color = (0.5, 0.8, 1.0)
-mon.location = (-60, -380, 230); mon.rotation_euler = (math.radians(-90), 0, 0)  # strahlt nach +Y... siehe unten
+mon.location = (-60, -380, 230)
 mon.rotation_euler = (math.radians(90), 0, 0)
 
 # ------------------------------------------------------------------ Turntable

@@ -73,6 +73,8 @@ blender --background --python tools/blender/video_montage.py -- --video out/mont
 python tools/blender/encode_video.py out/montage montage.mp4 --captions
 ```
 
+- **Vorher das Startbild erzeugen:** `Display_Grundbild.png` liegt nicht im Repo (Befehl oben unter „Szene bauen“). Fehlt die Datei, bleibt das Display im Video schwarz, beide Skripte geben dann am Anfang eine Warnung aus.
+- **Das Montage-Video ist keine Bauanleitung.** Die Reihenfolge ist fürs Bild vereinfacht: In Wirklichkeit kommen Display, Inlays und Säule in die Schale, bevor sie auf den Boden gesetzt wird, weil die Säule von innen verschraubt wird. Richtige Reihenfolge: [Anleitung Ständer v2](../../docs/hardware/gehaeuse/staender-v2/README.md#4-zusammenbau-vorbereitung-plus-8-schritte).
 - Zur Kontrolle ein Einzelbild: `... -- --still bild.png 100` (Bildnummer 1 bis 250).
 - `--captions` blendet die Schrittnummer ein (nur Montage, liest `schedule.txt` im Bilderordner).
 - `encode_video.py` braucht ffmpeg (im PATH oder `pip install imageio-ffmpeg`) und für `--captions` Pillow.
