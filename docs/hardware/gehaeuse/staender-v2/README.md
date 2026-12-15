@@ -152,6 +152,7 @@ Koordinaten: z nach oben, vorne (Displayseite) = +Y, USB-C hinten.
 - Probedruck von Sockel v22, Leuchtring v7, Boden v10, Augen v4, Turm-Inlay v2, Deckel v2, Säule v4, ARGB-Blende, Auflage v7 und Druckplatte v2 steht noch aus.
 - Echte Maße der ARGB-Buchse nachmessen, dann die Parameter `Buchse_*` anpassen.
 - Das Einfädeln des FSR-Kabels von unten und das Trennen des LED-Streifens am Rippenende sind aus den CAD-Maßen abgeleitet und beim ersten Aufbau zu prüfen.
-- Bilder, Explosionszeichnungen und Maßzeichnung (`blueprint.html`) auf den Stand v16 bringen.
+- Bilder, Explosionszeichnungen und Maßzeichnung (`blueprint.html`) auf den Stand v29 bringen.
+- Der Abstand zwischen Leuchtring-Oberkante und den Augenfenstern beträgt mit dem 10-mm-Ring etwa 3 mm statt 1,7 mm. Nach dem Probedruck entscheiden, ob die Augen tiefer sitzen sollen.
 - Höhe des eingelöteten INMP441 messen, danach ggf. Mikro-Kragen anpassen.
 - Der Deckel enthält in der alten `entwurf-1/DRUCKLISTE.txt` noch den Vermerk „ICS-43434-Halter“. Das ist überholt: Das Mikrofon ist der INMP441 auf der Platine v2.
