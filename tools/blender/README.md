@@ -58,3 +58,23 @@ blender tools/blender/Staender_v8.blend --python tools/blender/live_leds.py -- 1
 - **`sim`:** startet die PC-Simulation `.pio/build/sim/program(.exe)` (vorher `env:sim` bauen). In Blenders Python-Konsole geht auch `led_sim("effect 24")`.
 - Findet das Skript die Simulation nicht, `SIM_PFAD` oben im Skript setzen.
 - Das Skript stellt die 3D-Ansicht auf den Kamerablick mit Eevee-Vorschau („Rendered“) und blendet die Licht-Symbole aus. Nur in dieser Vorschau leuchten die LEDs auch auf die Inlays.
+
+## Videos rendern (LinkedIn-Serie „KI als Projektpartner“)
+
+Zwei Skripte bauen dieselbe Szene wie `build_staender_blend.py` (STLs aus `stl/`) und stellen den Ständer in ein Büro mit Monitor, Ente, Tasse und Haftnotizen. Ausgabe sind PNG-Einzelbilder (25 fps), weil Blender hier keinen FFMPEG-Ausgang hat.
+
+| Skript | Video |
+|---|---|
+| `video_turntable.py` | 8 s, 360°-Drehung, LEDs laufen als Regenbogen (Ring) und Welle (Säule) |
+| `video_montage.py` | 10 s, Montage in 11 Schritten (Boden, Platine, Leuchtring und Inlays, Sockel, Display, Säule, Säulen-Inlays, ARGB-Blende, Auflage, Druckplatte, Füße), danach LEDs an und Drehung |
+
+```
+blender --background --python tools/blender/video_montage.py -- --video out/montage
+python tools/blender/encode_video.py out/montage montage.mp4 --captions
+```
+
+- Zur Kontrolle ein Einzelbild: `... -- --still bild.png 100` (Bildnummer 1 bis 250).
+- `--captions` blendet die Schrittnummer ein (nur Montage, liest `schedule.txt` im Bilderordner).
+- `encode_video.py` braucht ffmpeg (im PATH oder `pip install imageio-ffmpeg`) und für `--captions` Pillow.
+- Die Teile-Gruppen und ihre Reihenfolge stehen in `GROUPS` in `video_montage.py`; neue oder umbenannte STLs dort und in `PARTS` von `build_staender_blend.py` eintragen.
+- Die Büro-Deko (Texte der Haftnotizen, Tasse, Poster) steht im Abschnitt „Buero“ am Anfang beider Skripte.
