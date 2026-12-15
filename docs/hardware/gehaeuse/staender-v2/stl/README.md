@@ -10,7 +10,7 @@ Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugr
 
 | Datei | Teil | Material | Stück | Hinweis |
 |---|---|---|---|---|
-| `Sockel_oval_v22.stl` | Sockel-Schale | PLA schwarz | 1 | Oberseite nach unten aufs Bett. Der ARGB-Buchsenhalter hängt am Deck und wächst dabei nach oben, ohne Stützen. Der Lichtfalz unten an der Wand und die Tasche unter dem Display-Turm sind dabei oben offen und brauchen keine Stützen. Änderungen ab v9 siehe unten |
+| `Sockel_oval_v22.stl` | Sockel-Schale | PLA schwarz | 1 | aufrecht, so wie die STL liegt, **mit Stützen** (normal, nur ab Druckbett). Nicht auf die Oberseite drehen: der schräge Display-Turm läge zuerst auf. Die Stützen sitzen unter dem Deck und der Wand, die sichtbare Oberseite bleibt sauber. Änderungen ab v9 siehe unten |
 | `Boden_v10.stl` | Bodenplatte | PLA schwarz | 1 | flach; 4 Dome für Platine v2 (M2,5 selbstschneidend). LED-Rippe 13 mm hoch (Klebefläche 12,3 mm), Kanalboden unter dem LED-Streifen nur 0,7 mm (3–4 Schichten), Ringauflage bei z 1,7, Anschlag 1,3 mm mit 0,4-mm-Fase. LED-Rippe vorne durchgehend |
 | `Auflage_v7.stl` | Kopfhörer-Auflage | PLA schwarz | 1 | auf der Rückseite liegend, ohne Stützen. Bajonett mit Endanschlag und Rastung, Außenkanten R 2, Sattel innen R 2, FSR-Kanal mit Bogen (R 4 / R 7) statt 90°-Knick |
 | `Druckplatte_FSR_v2.stl` | Druckplatte für den FSR | PLA schwarz | 1 | flach, Noppe nach oben. Dreh-Schlitz 12 × 2 × 1 mm oben. Quer einsetzen (Nasen in die Schlitze vorn/hinten), mit Münze im Uhrzeigersinn bis zum Klick drehen, dann passt die Wölbung zur Auflage |
@@ -18,7 +18,7 @@ Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugr
 | `ARGB_Blende_v1.stl` | Blende für die ARGB-Öffnung | PLA schwarz | 1 | **optional**, nur wenn keine ARGB-Buchse eingesetzt wird. Auf der Seite liegend drucken (eine Schmalseite aufs Bett), damit die Federzungen in Schichtrichtung federn; ohne Stützen |
 | `Inlay_Saeule_v3.stl` | Säulen-Streifen vorne | Fluor-PLA | 1 | Flansch + 8 Klemmnoppen, von unten in die Nut schieben |
 | `Inlay_Turm_hinten_v2.stl` | Lichtschlitz hinter dem Display-Turm | Fluor-PLA | 1 | Flansch aufs Bett, von innen einsetzen. v2: unten 0,5 mm flacher (passt zum 3 mm höheren Turm) |
-| `Inlay_Leuchtring_v7.stl` | Leuchtring 10 mm | Fluor-PLA | 1 | flach, Lippe nach oben, ohne Stützen. C-Profil, Lichtkanal innen 6,5 mm, Wände 1,75 mm, Lichtfalz-Lippe 1,0 × 1,2 mm mit 0,5-mm-Fase. Nur zu Sockel v22 und Boden v10 |
+| `Inlay_Leuchtring_v7.stl` | Leuchtring 10 mm | Fluor-PLA | 1 | flach, Lippe nach oben, **mit Stützen** unter der oberen Wand (sie ragt 3,3 mm frei nach innen); von der offenen Innenseite her entfernen. C-Profil, Lichtkanal innen 6,5 mm, Wände 1,75 mm, Lichtfalz-Lippe 1,0 × 1,2 mm mit 0,5-mm-Fase. Nur zu Sockel v22 und Boden v10 |
 | `Inlay_Augen_links_v4.stl` | Augen links (3 Fenster + Flansch) | Fluor-PLA | 1 | stehend wie eingebaut, ggf. Baumstützen. Flacheres Muster (7,5°), nur zu Sockel ab v10 |
 | `Inlay_Augen_rechts_v4.stl` | Augen rechts | Fluor-PLA | 1 | wie links |
 | `TPU_Fuss_4x.stl` | Fuß Ø12 × 5 mm | TPU | 4 | Pilzkopf-Zapfen rastet im Boden ein |
