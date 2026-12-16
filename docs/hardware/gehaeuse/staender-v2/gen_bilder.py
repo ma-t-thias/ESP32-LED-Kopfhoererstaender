@@ -7,7 +7,7 @@ Danach gen_blueprint.py ausfuehren, wenn sich Masse geaendert haben. Bei neuem C
 import bpy, sys, os, math
 from mathutils import Vector, Matrix
 
-STAND = "v30 (16.12.2026)"
+STAND = "v31 (16.12.2026)"
 argv = sys.argv[sys.argv.index("--") + 1:]
 STL, OUT = os.path.abspath(argv[0]), os.path.abspath(argv[1])
 os.makedirs(OUT, exist_ok=True)
@@ -55,9 +55,9 @@ PARTS = {
     "Display_LCD": ("Display_LCD.stl", (0.10, 0.15, 0.30, 1), "Display-Glas"),
     "ESP32_Modul": ("ESP32_Modul.stl", (0.15, 0.25, 0.55, 1), "ESP32-C6-Board"),
     "Inlay_Turm_hinten": ("Inlay_Turm_hinten.stl", FLUOR, "Inlay Lichtschlitz hinter Display-Turm"),
-    "Sockel_oval": ("Sockel_oval.stl", PLA, "Sockel-Schale v23"),
-    "Inlay_Augen_links": ("Inlay_Augen_links.stl", FLUOR, "Augen-Inlay links v4"),
-    "Inlay_Augen_rechts": ("Inlay_Augen_rechts.stl", FLUOR, "Augen-Inlay rechts v4"),
+    "Sockel_oval": ("Sockel_oval.stl", PLA, "Sockel-Schale v24"),
+    "Inlay_Augen_links": ("Inlay_Augen_links.stl", FLUOR, "Augen-Inlay links v5"),
+    "Inlay_Augen_rechts": ("Inlay_Augen_rechts.stl", FLUOR, "Augen-Inlay rechts v5"),
     "Inlay_Leuchtring": ("Inlay_Leuchtring.stl", FLUOR, "Leuchtring v7 (10 mm)"),
     "USB_C_Buchse": ("USB_C_Buchse_v2.stl", (0.75, 0.75, 0.78, 1), "USB-C-Buchse"),
     "USB_C_Platine": ("USB_C_Platine_v2.stl", PCB, "USB-C-Platine"),
@@ -65,7 +65,7 @@ PARTS = {
     "PCB2_Bauteile": ("PCB2_Bauteile.stl", (0.12, 0.12, 0.14, 1), "Bauteile Platine v2 (inkl. INMP441)"),
     "PCB2_C1_Elko": ("PCB2_C1_Elko.stl", (0.15, 0.25, 0.65, 1), "Elko C1 1000 uF"),
     "PCB2_J4_Stecker": ("PCB2_J4_Stecker.stl", (0.9, 0.9, 0.9, 1), "ARGB-Stecker J4"),
-    "Boden_Diffusor": ("Boden_Diffusor.stl", PLA, "Bodenplatte v10"),
+    "Boden_Diffusor": ("Boden_Diffusor.stl", PLA, "Bodenplatte v11"),
     "TPU_Fuss": ("TPU_Fuss.stl", TPU, "TPU-Fuss (4x)"),
     "ARGB_Blende": ("ARGB_Blende.stl", PLA, "Blende ARGB-Oeffnung (optional)"),
 }
@@ -271,10 +271,10 @@ with open(os.path.join(OUT, "explosion_gesamt_legende.txt"), "w", encoding="utf-
     files = {"Druckplatte": "Druckplatte_FSR_v2.stl", "Auflage": "Auflage_v7.stl", "Inlay_Seite_links": "Inlay_Seite_B_links.stl",
              "Inlay_Seite_rechts": "Inlay_Seite_B_rechts.stl", "Diffusor": "Inlay_Saeule_v3.stl", "Saeule": "Saeule_v4_B_Rauten.stl",
              "ESP32_Lid": "ESP32_Lid_hochkant_v2.stl", "Display_Gehaeuse": "Kaufteil Waveshare ESP32-C6-Touch-LCD-1.9 (Display)",
-             "ESP32_Modul": "Kaufteil ESP32-C6-Board (Teil des Displaymoduls)", "Inlay_Turm_hinten": "Inlay_Turm_hinten_v2.stl",
-             "Sockel_oval": "Sockel_oval_v23.stl", "Inlay_Augen_links": "Inlay_Augen_links_v4.stl", "Inlay_Augen_rechts": "Inlay_Augen_rechts_v4.stl",
+             "ESP32_Modul": "Kaufteil ESP32-C6-Board (Teil des Displaymoduls)", "Inlay_Turm_hinten": "Inlay_Turm_hinten_v3.stl",
+             "Sockel_oval": "Sockel_oval_v24.stl", "Inlay_Augen_links": "Inlay_Augen_links_v5.stl", "Inlay_Augen_rechts": "Inlay_Augen_rechts_v5.stl",
              "Inlay_Leuchtring": "Inlay_Leuchtring_v7.stl", "USB_C_Platine": "Kaufteil USB-C-Buchsenplatine 20 x 14",
-             "PCB2_Platine": "Platine v2 (64 x 52, mit Bauteilen, Elko, INMP441, ARGB-Stecker)", "Boden_Diffusor": "Boden_v10.stl",
+             "PCB2_Platine": "Platine v2 (64 x 52, mit Bauteilen, Elko, INMP441, ARGB-Stecker)", "Boden_Diffusor": "Boden_v11.stl",
              "TPU_Fuss": "TPU_Fuss_4x.stl (4 Stueck, Bild zeigt 1)",
              "ARGB_Blende": "ARGB_Blende_v1.stl"}
     for i, k in leg:
@@ -307,16 +307,16 @@ render("explosion_sockel")
 HL = (1.0, 0.45, 0.05, 1)
 def TURM(d):                               # Versatz entlang der Turmachse
     return (0, -d * math.sin(math.radians(20)), d * math.cos(math.radians(20)))
-SCHALE = ["ESP32_Modul", "Display_Gehaeuse", "Display_LCD", "ESP32_Lid", "USB_C_Platine", "USB_C_Buchse",
+SCHALE = ["ESP32_Modul", "Display_Gehaeuse", "Display_LCD", "ESP32_Lid",
           "Inlay_Augen_links", "Inlay_Augen_rechts", "Inlay_Turm_hinten"]
 STEPS = [
-    ("schritt_1_boden_platine", ["Boden_Diffusor"], {"PCB2_Platine": (0, 0, 35), "PCB2_Bauteile": (0, 0, 35), "PCB2_C1_Elko": (0, 0, 35), "PCB2_J4_Stecker": (0, 0, 35)}),
-    # Display und Deckel gehen von oben in den 20 Grad geneigten Turm, die USB-C-Platine von unten in die Schale
-    ("schritt_2_esp_usb", ["Sockel_oval"],
-     {"ESP32_Modul": TURM(75), "Display_Gehaeuse": TURM(75), "Display_LCD": TURM(75), "ESP32_Lid": TURM(95),
-      "USB_C_Platine": (0, 0, -130), "USB_C_Buchse": (0, 0, -130)}),
+    ("schritt_1_boden_platine", ["Boden_Diffusor"], {"PCB2_Platine": (0, 0, 35), "PCB2_Bauteile": (0, 0, 35), "PCB2_C1_Elko": (0, 0, 35), "PCB2_J4_Stecker": (0, 0, 35),
+      "USB_C_Platine": (0, -45, 0), "USB_C_Buchse": (0, -45, 0)}),
+    # Display und Deckel gehen von oben in den 20 Grad geneigten Turm
+    ("schritt_2_esp", ["Sockel_oval"],
+     {"ESP32_Modul": TURM(75), "Display_Gehaeuse": TURM(75), "Display_LCD": TURM(75), "ESP32_Lid": TURM(95)}),
     # Bild zu Schritt 6 der Anleitung: die fertig bestueckte Schale mit Saeule kommt auf den Boden
-    ("schritt_3_sockel_boden", ["Boden_Diffusor", "PCB2_Platine", "PCB2_Bauteile", "PCB2_C1_Elko", "PCB2_J4_Stecker", "Inlay_Leuchtring"],
+    ("schritt_3_sockel_boden", ["Boden_Diffusor", "PCB2_Platine", "PCB2_Bauteile", "PCB2_C1_Elko", "PCB2_J4_Stecker", "Inlay_Leuchtring", "USB_C_Platine", "USB_C_Buchse"],
      {k: (0, 0, 60) for k in ["Sockel_oval"] + SCHALE + ["Saeule", "Diffusor", "Inlay_Seite_links", "Inlay_Seite_rechts"]}),
     ("schritt_4_saeule", ["Sockel_oval"] + SCHALE,
      {"Saeule": (0, 0, 50), "Diffusor": (0, 0, 50), "Inlay_Seite_links": (0, 0, 50), "Inlay_Seite_rechts": (0, 0, 50)}),
