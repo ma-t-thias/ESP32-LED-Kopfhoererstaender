@@ -157,6 +157,10 @@ input[type=range]:disabled{opacity:.35;cursor:default}
 .li small{color:var(--muted);font-size:0.8125rem;grid-column:1}
 .li .val{color:var(--muted);font-variant-numeric:tabular-nums}
 .li.btn{cursor:pointer;color:var(--red);border:0;background:none;width:100%;text-align:left;border-radius:inherit;font-size:1rem}
+.stepper{display:grid;grid-auto-flow:column;align-items:center;background:var(--fill);border-radius:10px}
+.stepper button{border:0;background:none;width:48px;min-height:44px;border-radius:10px;font-size:1.375rem;line-height:1;cursor:pointer}
+.stepper button+button::before{content:"";position:absolute;left:0;top:12px;bottom:12px;border-left:1px solid var(--sep)}.stepper button+button{position:relative}
+.stepper button:active{background:var(--fill)}.stepper button:disabled{opacity:.35;cursor:default}
 .switch{position:relative;width:51px;height:31px;border-radius:16px;background:var(--fill);border:0;cursor:pointer;grid-row:1/3;grid-column:2;transition:background .25s}
 .switch::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 3px 1px rgba(0,0,0,.06);transition:transform .25s cubic-bezier(.3,.7,.3,1.2)}
 .switch[aria-checked="true"]{background:var(--green)}
@@ -291,6 +295,14 @@ input[type=number]{width:90px;min-height:44px;text-align:right;border:0;backgrou
      <div class="li stack"><span id="nBriL">Helligkeit nachts</span><div class="seg" id="nBri" role="group" aria-labelledby="nBriL"></div></div>
     </section>
     <p class="foot" id="nightFoot">Die Uhrzeit holt sich der Ständer aus dem Internet (Zeitzone Deutschland). Zu Beginn der Nacht dimmt er langsam herunter; nach dem Zeitfenster gilt wieder die normale Helligkeit. Von und Bis gleich = Nachtmodus wirkungslos.</p>
+   </div>
+   <div class="group" id="climGroup" hidden><h2>Raumklima</h2>
+    <section class="glass list">
+     <div class="li"><span>Temperatur</span><span class="val" id="climT"></span></div>
+     <div class="li"><span>Luftfeuchte</span><span class="val" id="climH"></span></div>
+     <div class="li"><span>Abgleich</span><div class="stepper" role="group" aria-label="Abgleich der Temperatur"><button id="climDn" type="button" aria-label="0,5 Grad weniger">−</button><button id="climUp" type="button" aria-label="0,5 Grad mehr">+</button></div><small id="climO" aria-live="polite"></small></div>
+    </section>
+    <p class="foot">Der Sensor sitzt am Ständer und misst durch die Wärme von LEDs und Display oft etwas zu hoch. Vergleiche nach etwa einer Stunde Betrieb mit einem Thermometer daneben und gleiche den Unterschied aus. Die Luftfeuchte wird passend umgerechnet.</p>
    </div>
    <div class="group" id="hpGroup" hidden><h2>Kopfhörer</h2>
     <section class="glass list">
@@ -529,7 +541,7 @@ const LICENSE = {
 };
 
 // ---------- Schnittstelle ----------
-const demoState = {fxm:33554431,on:true,wled:false,night:true,nFrom:1320,nTo:420,nBri:13,nActive:false,hpAvail:true,hp:true,hpBri:26,hpOn:true,hpMv:1830,hpZero:0,micOk:true,time:'21:47',bri:200,fx:17,pal:0,spd:120,int:110,c1:'#ff7800',c2:'#0050ff',ma:2400,sync:true,argb:true,rot:1,matterAvail:true,matter:true,matterPaired:false,matterCode:'34970112332',argbBlocked:false,live:false,liveSrc:''};
+const demoState = {fxm:33554431,on:true,wled:false,night:true,nFrom:1320,nTo:420,nBri:13,nActive:false,hpAvail:true,hp:true,hpBri:26,hpOn:true,hpMv:1830,hpZero:0,micOk:true,clim:true,climOff:-15,temp:21.4,hum:46,time:'21:47',bri:200,fx:17,pal:0,spd:120,int:110,c1:'#ff7800',c2:'#0050ff',ma:2400,sync:true,argb:true,rot:1,matterAvail:true,matter:true,matterPaired:false,matterCode:'34970112332',argbBlocked:false,live:false,liveSrc:''};
 const demoInfo = {effects:['Einfarbig','Regenbogen','Farbverlauf','Palette','Atmen','Farbwischer','Theater-Jagd','Komet','Scanner','Funkeln','Konfetti','Feuer','Jonglieren','Wellen','Sinus','Farbwechsel','Nordlicht','Plasma','Meteorregen','Regentropfen','Herzschlag','Kerze','Lichtwelle','Ozean','Musik'],
  palettes:['Regenbogen','Party','Ozean','Lava','Wald','Wolken','Hitze','Eigene Farben'],leds:100,fw:'Prototyp_001-3 (1a2b3c4)',board:'LCD19',sn:'KS-2026-0001',stLast:1,stTime:1794550000,fwMax:3932160,maMax:9000,host:'led-kopfhoerer',ssid:'MST',ip:'192.168.178.57',rssi:-58,reset:'Einschalten',drops:0,dropReason:''};
 // Nach 4 s abbrechen, damit „Keine Verbindung“ schnell erscheint (z. B. während der Ständer neu startet)
@@ -537,7 +549,7 @@ const to = () => window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout
 const api = DEMO ? {
  info: async () => demoInfo,
  state: async () => ({...demoState}),
- set: async o => { if('hpTare' in o){ demoState.hpZero=+o.hpTare?120:0; delete o.hpTare; } for (const k in o) demoState[k] = typeof demoState[k]==='number' ? +o[k] : typeof demoState[k]==='boolean' ? !!+o[k] : o[k]; return {...demoState}; },
+ set: async o => { if('climOff' in o) demoState.temp+=(o.climOff-demoState.climOff)/10; if('hpTare' in o){ demoState.hpZero=+o.hpTare?120:0; delete o.hpTare; } for (const k in o) demoState[k] = typeof demoState[k]==='number' ? +o[k] : typeof demoState[k]==='boolean' ? !!+o[k] : o[k]; return {...demoState}; },
  wifiReset: async () => 'In der Vorschau passiert hier nichts.',
  matterUnpair: async () => 'In der Vorschau passiert hier nichts.',
  presets: async () => null, savePresets: async () => {}, live: null,
@@ -616,6 +628,7 @@ function build(){
  if(!fwBusy) fwMsg('');
 }
 function setRange(id,v){ const el=$(id); if(document.activeElement!==el) el.value=v; el.style.setProperty('--p',(el.value-el.min)/(el.max-el.min)*100+'%'); }
+const deg = t => (Math.round(t*10)/10||0).toFixed(1).replace('.',',').replace('-','−')+' °C';
 function render(){
  const c1=hex2rgb(st.c1), lum=(c1[0]*.3+c1[1]*.59+c1[2]*.11);
  const acc = lum<60 ? '#8fa3ff' : lum>235 ? '#ffcc00' : st.c1; // sehr dunkle/helle LED-Farbe wäre auf dem Hintergrund unsichtbar
@@ -640,6 +653,9 @@ function render(){
  [...$('hpBri').children].forEach((b,i)=>b.setAttribute('aria-pressed',[0,26,77,128][i]===st.hpBri));
  $('hpZeroV').textContent=(st.hpZero??0)+' mV'; $('hpTareDel').hidden=!st.hpZero;
  $('hpHint').textContent=(st.hp?(st.hpOn?'Kopfhörer liegt auf':'abgenommen'):'aus')+` · Sensor ${st.hpMv??0} mV`;
+ $('climGroup').hidden=!st.clim;
+ if(st.clim){ const off=st.climOff??0; $('climT').textContent=deg(st.temp); $('climH').textContent=Math.round(st.hum)+' %';
+  $('climO').textContent=off ? (off>0?'+':'−')+deg(Math.abs(off)/10)+' zum Messwert' : 'aus'; $('climDn').disabled=off<=-100; $('climUp').disabled=off>=100; }
  $('nightHint').textContent=!st.night?'aus':!st.time?'wartet auf die Uhrzeit':st.nActive?`jetzt aktiv · ${st.time} Uhr`:`Uhrzeit am Ständer: ${st.time}`;
  $('b1').value=st.c1; $('b2').value=st.c2; $('h1').textContent='Farbe 1 · '+st.c1.toUpperCase(); $('h2').textContent='Farbe 2 · '+st.c2.toUpperCase();
  placeKnob(editing===1?st.c1:st.c2);
@@ -664,6 +680,7 @@ function render(){
  else if (st.live) chips.push(`<span class="chip live"><i></i>${st.liveSrc} steuert die LEDs</span>`);
  else chips.push(`<span class="chip"><i style="background:var(--acc)"></i>${info.effects[st.fx]}</span>`);
  chips.push(`<span class="chip"><i style="background:var(--green)"></i>WLAN ${info.ssid}</span>`);
+ if (st.clim) chips.push(`<span class="chip">${deg(st.temp)} · ${Math.round(st.hum)} %</span>`);
  if (st.argb && !st.live) chips.push('<span class="chip"><i></i>Aura bereit</span>');
  if (st.argbBlocked) chips.push('<span class="chip warn"><i></i>ARGB-Eingang gesperrt</span>');
  $('status').innerHTML=chips.join('');
@@ -704,6 +721,7 @@ $('mUnpair').onclick=()=>{ if(confirm('Kopplung mit Apple Home & Co. löschen? D
 $('ma').onchange=e=>send({ma:+e.target.value});
 $('night').onclick=()=>send({night:st.night?0:1});
 $('hp').onclick=()=>send({hp:st.hp?0:1});
+$('climDn').onclick=()=>send({climOff:Math.max(-100,(st.climOff??0)-5)}); $('climUp').onclick=()=>send({climOff:Math.min(100,(st.climOff??0)+5)});
 $('hpTare').onclick=()=>{ if(DEMO || confirm('Kopfhörer abgenommen? Der jetzige Messwert wird zum Nullpunkt.')) send({hpTare:1}); };
 $('hpTareDel').onclick=()=>send({hpTare:0});
 const toMin=v=>{ const [h,m]=v.split(':').map(Number); return h*60+m; };

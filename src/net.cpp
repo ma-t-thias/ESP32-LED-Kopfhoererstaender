@@ -14,6 +14,7 @@
 #include "fw_version.h"
 #include "effects.h"
 #include "argb_in.h"
+#include "climate.h"
 #include "matter_dev.h"
 #include "wled_api.h"
 #include "realtime.h"
@@ -201,6 +202,9 @@ String stateJson() {
   j += ",\"hp\":" + String(s.hpEnabled ? "true" : "false") + ",\"hpBri\":" + String(s.hpBri);
   j += ",\"hpOn\":" + String(sensors::headphonePresent() ? "true" : "false") + ",\"hpMv\":" + String(sensors::hpMilliVolts()) + ",\"hpZero\":" + String(s.hpZero);
   j += ",\"micOk\":" + String(sensors::micOk() ? "true" : "false");
+  bool clim = climate::available();
+  j += ",\"clim\":" + String(clim ? "true" : "false") + ",\"climOff\":" + String(s.climOffset);
+  if (clim) j += ",\"temp\":" + String(climate::tempC(), 1) + ",\"hum\":" + String(climate::humidity(), 0);
   j += ",\"matterAvail\":" + String(matterdev::available() ? "true" : "false");
   j += ",\"matter\":" + String(s.matterEnabled ? "true" : "false");
   j += ",\"matterPaired\":" + String(matterdev::paired() ? "true" : "false");
@@ -437,6 +441,8 @@ void handleSetState() {
   v = argInt("hpBri", 0, 255, p);      if (p) s.hpBri = v;
   v = argInt("hpTare", 0, 1, p);  // 1 = jetzigen Messwert (ohne Kopfhoerer) als Nullpunkt, 0 = Nullpunkt loeschen
   if (p) s.hpZero = sensors::setHpZero(v ? sensors::hpRawMilliVolts() : 0);
+  v = argInt("climOff", -CLIMATE_OFFSET_MAX, CLIMATE_OFFSET_MAX, p);  // Abgleich Klimasensor, Zehntelgrad
+  if (p) climate::setOffset(s.climOffset = v);
   v = argInt("matter", 0, 1, p);
   if (p && matterdev::available() && bool(v) != s.matterEnabled) {  // Matter laesst sich nur beim Start ein- oder ausschalten
     s.matterEnabled = v;

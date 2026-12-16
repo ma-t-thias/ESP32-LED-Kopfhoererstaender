@@ -116,6 +116,7 @@ footer { font-size: 13px; color: var(--muted); }
     <div class="key"><b>Schottky-Diode vor dem VBUS-Pin</b><span>Der VBUS-Pin des Boards (J4 Pin 1) hängt direkt an USB-VBUS. D1 verhindert, dass das USB-C-Netzteil in den PC zurückspeist.</span></div>
     <div class="key"><b>Kopfhörer-Sensor an GPIO0</b><span>FSR-Folie zwischen 3,3 V und GPIO0, R5 22 kΩ nach GND. Liegt der Kopfhörer auf, steigt die Spannung, die Firmware erkennt das mit Hysterese.</span></div>
     <div class="key"><b>Mikrofon an GPIO19/20/21</b><span>INMP441 über I2S (SCK, WS, SD), versorgt aus 3,3 V des ESP. Diese Pins sind sonst für die SD-Karte, deshalb keine Karte einstecken.</span></div>
+    <div class="key"><b>Raumklima am I²C-Bus (optional)</b><span>SHT31-D an SDA GPIO18 und SCL GPIO8, gemeinsam mit Touch und Lagesensor. VIN nur an 3,3 V, nie an 5 V. Ohne Sensor ändert sich nichts.</span></div>
     <div class="key"><b>Schutz am Eingang</b><span>Polyfuse F1 (4 A) und TVS-Diode D2 (5 V) hinter der USB-C-Buchse. Auf der Platine v2 fest, auf dem Breadboard empfohlen.</span></div>
   </div>
 </section>
@@ -184,6 +185,8 @@ footer { font-size: 13px; color: var(--muted); }
       <tr><td class="mono">FSR402-LT</td><td class="mono">mit zwei Kabeln Buchse–Stecker: ein Stift nach Board 2 a4, der andere in die 3,3-V-Schiene (Reihe 6)</td><td>pink / orange</td><td>Polung egal</td></tr>
       <tr><td class="mono">INMP441 VDD / GND / L/R</td><td class="mono">3,3-V-Schiene (Reihe 9) / GND-Schiene (Reihe 10 und 11)</td><td>orange / blau</td><td>Versorgung, L/R an GND = linker Kanal</td></tr>
       <tr><td class="mono">INMP441 SCK / WS / SD</td><td class="mono">Board 2 f17 (IO19, J3/17) / f19 (IO20, J3/19) / f20 (IO21, J3/20)</td><td>türkis</td><td>I2S-Takt, Wortauswahl, Daten</td></tr>
+      <tr><td class="mono">SHT31-D VIN / GND <span class="tag opt">optional</span></td><td class="mono">3,3-V-Schiene / GND-Schiene von Board 2</td><td>orange / blau</td><td>Nur 3,3 V: Die Pull-ups auf dem Modul hängen an VIN, 5 V würden den ESP beschädigen</td></tr>
+      <tr><td class="mono">SHT31-D SDA / SCL <span class="tag opt">optional</span></td><td class="mono">Board 2 f16 (IO18, J3/16) / f9 (IO8, J3/9)</td><td>grün</td><td>I²C, gemeinsam mit Touch und Lagesensor. Nur stromlos anschließen</td></tr>
       <tr><td class="mono">F1 Polyfuse</td><td class="mono">in die +5-V-Litze zwischen USB-C-Buchse und WAGO</td><td>Litze</td><td>Kurzschlussschutz, auf dem Breadboard empfohlen</td></tr>
       <tr><td class="mono">D2 TVS SA5.0A <span class="tag opt">optional</span></td><td class="mono">WAGO +5V (Ring) ↔ WAGO GND</td><td>Diode</td><td>Fängt Spannungsspitzen ab</td></tr>
       <tr><td class="mono">WAGO +5V / GND</td><td class="mono">Streifen +5V / GND</td><td>Litze ≥ 1,0 mm²</td><td>LED-Strom bis 3 A</td></tr>
@@ -219,6 +222,7 @@ footer { font-size: 13px; color: var(--muted); }
       <tr><td>19</td><td>Kopfhörer-Sensor <span class="tag have">vorhanden</span></td><td>FSR402-LT (QUARKZMAN, langer Anschluss), Kopf Ø 18,3 mm</td><td class="num">1</td><td>Anschluss-Streifen ca. 45 mm mit zwei Crimp-Stiften im Raster 2,54 mm. Nicht löten, sondern zwei Dupont-Kabel (Buchse–Stecker) aufstecken.</td></tr>
       <tr><td>20</td><td>Widerstand R5, Kondensator C3</td><td>22 kΩ, 100 nF</td><td class="num">je 1</td><td>Spannungsteiler und Glättung für den Sensor.</td></tr>
       <tr><td>21</td><td>Mikrofon <span class="tag have">vorhanden</span></td><td>INMP441, rundes Modul Ø 14 mm, 2 × 3 Stifte</td><td class="num">1</td><td>Versorgung nur 3,3 V. Auf dem Breadboard mit 6 Kabeln Buchse–Stecker.</td></tr>
+      <tr><td>22</td><td>Klimasensor <span class="tag opt">optional</span></td><td>SHT31-D-Modul, I²C, Adresse 0x44 oder 0x45</td><td class="num">1</td><td>Temperatur und Luftfeuchte in der Weboberfläche. Versorgung nur 3,3 V. Anschlussreihenfolge nach dem Aufdruck des Moduls.</td></tr>
     </tbody>
   </table>
   </div>
@@ -257,8 +261,8 @@ footer { font-size: 13px; color: var(--muted); }
     <thead><tr><th>Leiste</th><th>Pins</th><th>Verwendung hier</th></tr></thead>
     <tbody>
       <tr><td>J4 (Board 1 Spalte a)</td><td class="mono">1 VBUS · 2 VSYS · 3 GND · 4 3V3_EN · 5 3V3 · 6 ADC_VREF · 7 IO22 · 8 GND · 9 IO23 · 10 EXIO0 · 11 RUN · 12 EXIO1 · 13 GND · 14–17 EXIO2–5 · 18 GND · 19–20 EXIO6–7</td><td>Pin 1 VBUS über D1, Pin 3 GND, Pin 5 3V3 für Sensor und Mikrofon, Pin 9 IO23 = ARGB-Eingang vom Mainboard. EXIO sind Ausgänge des I²C-Expanders TCA9554, für WS2812B nicht geeignet.</td></tr>
-      <tr><td>J3 (Board 2 Spalte j)</td><td class="mono">1 IO16 · 2 IO17 · 3 GND · 4 IO0 · 5 IO1 · 6 IO2 · 7 IO3 · 8 GND · 9 IO8 · 10 IO9 · 11 IO12 · 12 IO13 · 13 GND · 14 IO14 · 15 IO15 · 16 IO18 · 17 IO19 · 18 GND · 19 IO20 · 20 IO21</td><td>Pin 7 IO3 = LED-Daten. Pin 4 IO0 = Kopfhörer-Sensor (IO0 ist auf manchen Waveshare-Boards auch als Akku-Messeingang vorgesehen. Beim ersten Test ohne aufgelegten Kopfhörer messen: GPIO0 muss nahe 0 V liegen, sonst die Schwellen in <code>config.h</code> anpassen), Pin 17/19/20 IO19/20/21 = Mikrofon (I2S). Dafür keine SD-Karte einstecken, IO19/20 sind sonst die SD-Karte. Nicht benutzen: 16/17 UART0, 12/13 USB (nur für PC-Sync), 1/2 IMU-Interrupt, 8/18 Touch-I²C, 9/15 Strapping, 14/15 LCD.</td></tr>
-      <tr><td>Intern belegt</td><td class="mono">LCD 4/5/6/7/14/15 · Touch + IMU I²C 8/18 · IMU-INT 1/2 · SD 19/20 · BOOT 9</td><td>Pin 1 beider Leisten liegt an der USB-C-Seite.</td></tr>
+      <tr><td>J3 (Board 2 Spalte j)</td><td class="mono">1 IO16 · 2 IO17 · 3 GND · 4 IO0 · 5 IO1 · 6 IO2 · 7 IO3 · 8 GND · 9 IO8 · 10 IO9 · 11 IO12 · 12 IO13 · 13 GND · 14 IO14 · 15 IO15 · 16 IO18 · 17 IO19 · 18 GND · 19 IO20 · 20 IO21</td><td>Pin 7 IO3 = LED-Daten. Pin 4 IO0 = Kopfhörer-Sensor (IO0 ist auf manchen Waveshare-Boards auch als Akku-Messeingang vorgesehen. Beim ersten Test ohne aufgelegten Kopfhörer messen: GPIO0 muss nahe 0 V liegen, sonst die Schwellen in <code>config.h</code> anpassen), Pin 17/19/20 IO19/20/21 = Mikrofon (I2S). Dafür keine SD-Karte einstecken, IO19/20 sind sonst die SD-Karte. Nicht benutzen: 16/17 UART0, 12/13 USB (nur für PC-Sync), 1/2 IMU-Interrupt, 8/18 Touch-I²C (außer für den optionalen SHT31-D), 9/15 Strapping, 14/15 LCD.</td></tr>
+      <tr><td>Intern belegt</td><td class="mono">LCD 4/5/6/7/14/15 · Touch + IMU I²C 8/18 (SCL/SDA) · IMU-INT 1/2 · SD 19/20 · BOOT 9</td><td>Pin 1 beider Leisten liegt an der USB-C-Seite.</td></tr>
     </tbody>
   </table>
   </div>

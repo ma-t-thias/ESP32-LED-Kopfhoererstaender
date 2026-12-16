@@ -505,10 +505,10 @@ SCH_SVG = "\n".join(out)
 # ======================= Sensoren: Kopfhoerer-Sensor und Mikrofon =======================
 out = []
 A = out.append
-SEW, SEH = 960, 330
+SEW, SEH = 960, 470
 A(f'<svg viewBox="0 0 {SEW} {SEH}" role="img" aria-label="Schaltplan Sensoren: FSR-Folie zwischen 3,3 V und GPIO0, '
   f'22 kOhm und 100 nF von GPIO0 nach GND; Mikrofon INMP441 an 3,3 V, SCK an GPIO19, WS an GPIO20, SD an GPIO21, '
-  f'L/R an GND" class="sch" font-family="var(--mono)">')
+  f'L/R an GND; optional SHT31-D an 3,3 V, SDA an GPIO18, SCL an GPIO8" class="sch" font-family="var(--mono)">')
 
 def gnd(gx, gy):
     L([(gx, gy), (gx, gy + 8)])
@@ -520,13 +520,14 @@ def v33(vx, vy):
     t(vx, vy - 7, "3V3", 10, weight=700, fill=V33)
 
 # ESP-Block mit den benutzten Pins
-A('<rect x="40" y="40" width="190" height="250" rx="6" fill="var(--pcb2)" stroke="currentColor" stroke-width="1.4"/>')
+A('<rect x="40" y="40" width="190" height="390" rx="6" fill="var(--pcb2)" stroke="currentColor" stroke-width="1.4"/>')
 t(135, 64, "ESP32-C6-Touch-", 11, weight=700); t(135, 78, "LCD-1.9", 11, weight=700)
-pins = ((110, "GPIO19", "J3/17"), (140, "GPIO20", "J3/19"), (170, "GPIO21", "J3/20"), (240, "GPIO0", "J3/4"))
+pins = ((110, "GPIO19", "J3/17"), (140, "GPIO20", "J3/19"), (170, "GPIO21", "J3/20"), (240, "GPIO0", "J3/4"),
+        (350, "GPIO18", "J3/16"), (380, "GPIO8", "J3/9"))
 for py, name, hdr in pins:
     t(222, py + 4, name, 11, anchor="end", weight=700)
     t(52, py + 4, hdr, 9.5, anchor="start", fill="var(--muted)")
-t(52, 284, "3V3 = J4/5 · GND = J3/3", 9.5, anchor="start", fill="var(--muted)")
+t(52, 420, "3V3 = J4/5 · GND = J3/3", 9.5, anchor="start", fill="var(--muted)")
 
 # Mikrofon
 for py, col in ((110, I2S), (140, I2S), (170, I2S)):
@@ -562,6 +563,18 @@ L([(720, 240), (820, 240), (820, 262)]); J(720, 240, FSRC)
 L([(804, 262), (836, 262)], w=2.4); L([(804, 270), (836, 270)], w=2.4)
 L([(820, 270), (820, 298)]); gnd(820, 298)
 t(844, 270, "C3 100 nF", 10, anchor="start", weight=700)
+
+# Optional: Klimasensor SHT31-D am I2C-Bus von Touch und Lagesensor
+for py, lab in ((350, "SDA"), (380, "SCL")):
+    L([(230, py), (430, py)], "#2f9e58", 2.2)
+    t(338, py - 8, lab, 9.5, fill="var(--muted)"); t(438, py + 4, lab, 10, anchor="start")
+A('<rect x="430" y="328" width="170" height="74" rx="6" fill="var(--ic2)" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 4"/>')
+t(530, 360, "SHT31-D", 12, weight=700); t(530, 375, "optional, 0x44/0x45", 9.5, fill="var(--muted)")
+L([(480, 328), (480, 312)]); v33(480, 312); t(488, 324, "VIN", 9.5, anchor="start")
+L([(520, 402), (520, 418)]); gnd(520, 418); t(526, 397, "GND", 9.5, anchor="start")
+t(622, 354, "Temperatur und Luftfeuchte", 9.5, anchor="start", fill="var(--muted)")
+t(622, 368, "VIN nur an 3,3 V, nie an 5 V", 10, anchor="start", weight=700)
+t(622, 382, "Bus gemeinsam mit Touch und Lagesensor", 9.5, anchor="start", fill="var(--muted)")
 A('</svg>')
 SEN_SVG = "\n".join(out)
 

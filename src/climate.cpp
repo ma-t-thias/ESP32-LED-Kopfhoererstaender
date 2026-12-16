@@ -2,8 +2,9 @@
 
 #include "config.h"
 
-#ifdef TOUCH_SDA  // nur Boards mit herausgefuehrtem I2C-Bus (1.9er)
+#ifdef CLIMATE_ADDR1  // nur Boards mit I2C-Bus an der Stiftleiste (1.9er)
 #include <Wire.h>
+#include <math.h>
 
 namespace climate {
 namespace {
@@ -17,7 +18,8 @@ bool waiting = false;  // Messung laeuft, Ergebnis abholen
 uint32_t lastAt = 0;
 uint8_t fails = 0;
 bool valid = false;  // mindestens eine gueltige Messung seit dem Erkennen
-float temp = 0, hum = 0;
+float rawTemp = 0, rawHum = 0;  // Messwerte ohne Abgleich
+float offset = 0;               // Abgleich in Grad
 
 uint8_t crc8(const uint8_t *d, uint8_t n) {  // Polynom 0x31, Startwert 0xFF (Datenblatt SHT3x)
   uint8_t c = 0xFF;
@@ -41,11 +43,14 @@ bool command(uint16_t cmd) {
 }
 
 void probe() {
-  addr = present(0x44) ? 0x44 : present(0x45) ? 0x45 : 0;
+  addr = present(CLIMATE_ADDR1) ? CLIMATE_ADDR1 : present(CLIMATE_ADDR2) ? CLIMATE_ADDR2 : 0;
   fails = 0;
   waiting = false;
   valid = false;
-  if (addr) Serial.printf("SHT31 gefunden (0x%02X)\n", addr);
+  lastAt = millis();
+  if (!addr) return;
+  lastAt -= MEASURE_EVERY_MS;  // gleich im naechsten loop() messen
+  Serial.printf("SHT31 gefunden (0x%02X)\n", addr);
 }
 
 void fail() {
@@ -63,24 +68,21 @@ bool readResult() {
   for (uint8_t i = 0; i < 6; i++) b[i] = Wire.read();
   if (crc8(b, 2) != b[2] || crc8(b + 3, 2) != b[5]) return false;
   uint16_t rawT = (b[0] << 8) | b[1], rawH = (b[3] << 8) | b[4];
-  temp = -45.0f + 175.0f * rawT / 65535.0f + CLIMATE_TEMP_OFFSET_C;
-  hum = constrain(100.0f * rawH / 65535.0f, 0.0f, 100.0f);
+  rawTemp = -45.0f + 175.0f * rawT / 65535.0f;
+  rawHum = 100.0f * rawH / 65535.0f;
   return true;
 }
+
+// Saettigungsdampfdruck nach Magnus (nur das Verhaeltnis zaehlt, daher ohne Vorfaktor)
+float satPressure(float t) { return expf(17.62f * t / (243.12f + t)); }
 }  // namespace
 
-void begin() {
-  probe();
-  lastAt = millis();
-}
+void begin() { probe(); }
 
 void loop() {
   uint32_t now = millis();
   if (!addr) {
-    if (now - lastAt >= PROBE_EVERY_MS) {
-      lastAt = now;
-      probe();
-    }
+    if (now - lastAt >= PROBE_EVERY_MS) probe();
     return;
   }
   if (waiting) {
@@ -88,9 +90,10 @@ void loop() {
     if (readResult()) {
       fails = 0;
       valid = true;
+      waiting = false;
+    } else {
+      fail();
     }
-    else fail();
-    waiting = false;
     return;
   }
   if (now - lastAt >= MEASURE_EVERY_MS) {
@@ -101,8 +104,10 @@ void loop() {
 }
 
 bool available() { return addr != 0 && valid; }
-float tempC() { return temp; }
-float humidity() { return hum; }
+void setOffset(int8_t tenths) { offset = tenths / 10.0f; }
+float tempC() { return rawTemp + offset; }
+// Warme Luft am Sensor hat eine kleinere relative Feuchte als die Raumluft: beim Abgleich mit umrechnen
+float humidity() { return constrain(rawHum * satPressure(rawTemp) / satPressure(rawTemp + offset), 0.0f, 100.0f); }
 }  // namespace climate
 
 #else  // altes Board ohne I2C-Bus
@@ -111,6 +116,7 @@ namespace climate {
 void begin() {}
 void loop() {}
 bool available() { return false; }
+void setOffset(int8_t) {}
 float tempC() { return 0; }
 float humidity() { return 0; }
 }  // namespace climate

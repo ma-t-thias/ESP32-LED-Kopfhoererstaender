@@ -1,10 +1,10 @@
 # Ständer v2: Aufbau- und Zusammenbauanleitung
 
-Stand Sockel v22 / Boden v10 / Leuchtring v7 / Gesamtansicht v29 (15.12.2026). Eigene Neukonstruktion (CC BY-NC-SA 4.0, © 2026 Matthias Steis), ohne Teile aus dem Thingiverse-Original.
+Stand Sockel v23 / Boden v10 / Leuchtring v7 / Gesamtansicht v30 (16.12.2026). Eigene Neukonstruktion (CC BY-NC-SA 4.0, © 2026 Matthias Steis), ohne Teile aus dem Thingiverse-Original.
 
 > **Hinweis:** Der Ständer ist noch nicht komplett probegedruckt. Maße wie die Schraublöcher der USB-C-Platine sind teils Annahmen und müssen beim ersten Aufbau nachgemessen werden. Aktuelle Druckdateien: [`stl/`](stl/README.md).
 
-Bilder und Maßzeichnung zeigen den Stand v29. Nach einer CAD-Änderung lassen sie sich mit `gen_bilder.py` (Blender, aus `tools/blender/stl/`) und `gen_blueprint.py` neu erzeugen.
+Die Maße gelten für v30. Die gerenderten Ansichten stammen noch von v29, außen sieht v30 gleich aus (die Kapsel ist nur im eigenen Bild zu sehen). Nach einer CAD-Änderung lassen sie sich mit `gen_bilder.py` (Blender, aus `tools/blender/stl/`) und `gen_blueprint.py` neu erzeugen.
 
 Weitere Unterlagen:
 
@@ -27,7 +27,7 @@ Weitere Unterlagen:
 | 8 | Display ESP32-C6-Touch-LCD-1.9 (Display mit ESP) | Kaufteil Waveshare |
 | 9 | ESP32-C6-Board | steckt im Displaymodul (Nr. 8) |
 | 10 | Inlay Lichtschlitz hinter dem Display-Turm | `Inlay_Turm_hinten_v2.stl` |
-| 11 | Sockel-Schale v22 | `Sockel_oval_v22.stl` |
+| 11 | Sockel-Schale v23 | `Sockel_oval_v23.stl` |
 | 12 / 13 | Augen-Inlay links / rechts | `Inlay_Augen_links_v4.stl`, `Inlay_Augen_rechts_v4.stl` |
 | 14 | Leuchtring 10 mm mit Lichtfalz-Lippe | `Inlay_Leuchtring_v7.stl` |
 | 15 | USB-C-Platine 20 × 14 | Kaufteil |
@@ -35,6 +35,7 @@ Weitere Unterlagen:
 | 17 | Bodenplatte | `Boden_v10.stl` |
 | 18 | TPU-Fuß (4×) | `TPU_Fuss_4x.stl` |
 | 19 | Blende für die ARGB-Öffnung (optional) | `ARGB_Blende_v1.stl` |
+| ohne Nr. | Kapsel für den Klimasensor SHT31 (optional, [Abschnitt 5](#5-optional-raumklima-sensor-sht31)) | `Klima_Sensor_Kapsel_v1.stl` |
 
 Der Sockel allein, auseinandergezogen:
 
@@ -55,6 +56,7 @@ Der Sockel allein, auseinandergezogen:
 | 1 | ARGB-Verlängerungskabel 5 V, 3-polig | Buchse im Halter an der Rückwand, zum ARGB-Header des Mainboards (optional) |
 | 1 | 10er-Dupont-Kabel | Platine zu ESP |
 | 1 | FSR-Verlängerung, ca. 30 cm | FSR zu J5 auf der Platine |
+| 1 | SHT31-D-Modul (I²C, 3,3 V) + 4 Litzen, ca. 25 cm | Temperatur und Luftfeuchte, **optional**, siehe [Abschnitt 5](#5-optional-raumklima-sensor-sht31) |
 
 Teile bestellst du selbst. Preise und Bezugsquellen stehen bewusst nicht hier.
 
@@ -63,7 +65,7 @@ Teile bestellst du selbst. Preise und Bezugsquellen stehen bewusst nicht hier.
 - Tragende Teile (Schale, Säule, Boden, Auflage, Druckplatte): PLA, 0,2 mm, 3 Wände, 20 % Füllung.
 - Inlays (Diffusoren): Fluor-PLA, 100 % konzentrisch gefüllt. Nie für tragende Teile.
 - TPU-Füße: TPU, 100 % Füllung.
-- Lage und Stützen pro Teil: [`stl/README.md`](stl/README.md). Die Auflage liegt auf dem Rücken, ohne Stützen. Die Druckplatte liegt flach, der Dreh-Schlitz zeigt nach oben.
+- Lage und Stützen pro Teil: [`stl/README.md`](stl/README.md). Die Auflage liegt auf dem Rücken, ohne Stützen. Die Druckplatte wird **stehend** gedruckt (auf dem Rand, Nasen 45° schräg, 5 mm Haftrand, Wandmodus Arachne). Flach liegend geht die Stützstruktur schlecht ab, und der Slicer lässt die 0,4 mm dünnen Bajonett-Nasen weg.
 
 ## 4. Zusammenbau (Vorbereitung plus 8 Schritte)
 
@@ -114,7 +116,33 @@ Vier TPU-Füße mit dem Pilzkopf in die Löcher im Boden drücken.
 
 **Was klemmt oder clipst:** Display-Deckel, USB-C-Platine, Front-Inlay, Druckplatte (Bajonett mit Rast), TPU-Füße.
 
-## 5. Schnittbilder
+## 5. Optional: Raumklima-Sensor SHT31
+
+Der Ständer funktioniert ohne diesen Sensor genau wie bisher. Mit ihm zeigt die Weboberfläche Temperatur und Luftfeuchte (Einstellungen → Raumklima), das Display zeigt beides klein auf der Startseite.
+
+![Kapsel hinten links am Sockel](bilder/klima_kapsel.jpg)
+
+Der Sensor sitzt in einer kleinen Kapsel **außen** hinten links am Sockel (von hinten gesehen links neben der USB-Buchse). Innen würden ESP und LEDs die Temperatur verfälschen. 3 mm Luft trennen die Kapsel von der Wand.
+
+1. **Modul messen.** Die Kapsel ist für höchstens 18 × 13 mm Platine (1,6 mm dick) gezeichnet. Das ist eine Annahme nach üblichen SHT31-Modulen. Für andere Maße die Parameter `Klima_PCB_B`, `Klima_PCB_H` und `Klima_PCB_T` ändern und neu exportieren.
+2. **Öffnung ausschneiden, solange der Boden offen ist.** Im Sockel ab v23 ist die Stelle (14 × 6 mm) innen schon ausgespart, stehen bleibt eine 0,6 bis 0,8 mm dünne Haut. Mit dem Cutter von innen am Rand entlang schneiden.
+3. **Litzen anlöten, nicht stecken.** Hinter der Platine sind 4 mm Platz, eine Stiftleiste mit Dupont-Stecker passt dort nicht. Vier Litzen (ca. 25 cm) flach anlöten: VIN, GND, SCL, SDA.
+4. **Modul von unten in die Kapsel schieben**, Sensorchip nach außen (zu den Schlitzen), bis es über die zwei kleinen Noppen rastet.
+5. **Litzen durch die Öffnung fädeln und die Kapsel einklipsen.** Zum Abnehmen die zwei Zungen von innen zusammendrücken.
+6. **Am ESP anschließen, nur stromlos:**
+
+| Modul | ESP |
+|---|---|
+| VIN | **3V3**, J4 Pin 5. Mit Platine v2 steckt dort schon das J7-Kabel: VIN an dessen 3V3-Ader (J7 Pin 3) mit anlöten |
+| GND | GND, J3 Pin 8 (frei, direkt neben SCL) |
+| SCL | GPIO8, J3 Pin 9 |
+| SDA | GPIO18, J3 Pin 16 |
+
+**VIN niemals an 5 V:** Viele Module ziehen SDA und SCL auf VIN hoch, 5 V würden den ESP beschädigen. Die Reihenfolge der Anschlüsse ist je nach Modul verschieden, es gilt der Aufdruck. SDA und SCL teilt sich der Sensor mit Touch und Lagesensor. Reagiert der Touch nach dem Einbau nicht mehr, zuerst diese beiden Litzen prüfen.
+
+Zeigt der Sensor im Dauerbetrieb zu viel an, gleicht man ihn in der Weboberfläche mit einem Thermometer ab.
+
+## 6. Schnittbilder
 
 **Mikrofon-Kragen:** 1 mm Luft zwischen Mikrofon und Deck, Kragen Ø 10/7 mm bis z = 13,2 mm, vier Schalllöcher Ø 2,0 mm auf einem Lochkreis mit R = 2,4 mm durch das Deck (z = 25,5 bis 28 mm).
 
@@ -124,19 +152,20 @@ Vier TPU-Füße mit dem Pilzkopf in die Löcher im Boden drücken.
 
 ![Schnitt Bajonett](bilder/schnitt_bajonett_auflage.png)
 
-## 6. Wichtige Maße
+## 7. Wichtige Maße
 
 Alle Maße in mm. Das vollständige Maßblatt mit Ansichten ist die [Maßzeichnung](blueprint.html).
 
 | Maß | Wert |
 |---|---|
 | Baugruppe (B × T × H) | 184 × 156 × 283 |
-| Sockel v22 | 180 × 152, z 3 bis 69,9 (Display-Turm 3 mm höher als v9, mit Deckel bis 71,8), Deck bei z = 28 |
+| Sockel v23 | 180 × 152, z 3 bis 69,9 (Display-Turm 3 mm höher als v9, mit Deckel bis 71,8), Deck bei z = 28 |
 | Leuchtring v7 | 10 hoch (z 1,7 bis 11,7), Lichtkanal innen 6,5, Wände oben/unten 1,75. Lippe oben innen 1,0 × 1,2 (bis z 12,9), Falz in der Schale 1,2 × 1,4, Spiel 0,2, Fasen 0,5. Ringnut bis z 12,0 |
 | LED-Rippe im Boden | Klebefläche z 0,7 bis 13,0 (12,3 hoch), Kanalboden 0,7 dick, Ringauflage z 1,7, Anschlag 1,3 hoch mit 0,4-Fase; vorne unter dem Display durchgehend, Tasche in der Schale 46 mm breit bis z 13,3 |
 | Augen-Fenster | 3 Schlitze je Seite, 7,5° Anstieg, z 14,8 bis 23,6 |
 | Schlitze im Deck | LED-Streifen 14,6 × 7,8, FSR-Kabel 10 × 5,6, Ecken R 1,5 |
 | ARGB-Öffnung | 10,6 × 5,4 außen, Lippe 0,6, Tasche 10,6 × 5,4 × 14 (bei x 25), Mitte z 17,85 auf der USB-Linie, Tasche z 15,15 bis 20,55 |
+| Klima-Öffnung (optional) | 14 × 6, Mitte x −25, z 17,85; Haut 0,6 bis 0,8. Kapsel 20,8 × 10,9 × 15,8 (B × T × H, ohne Zungen), steht 3 vor der Wand, z 13,2 bis 29,0 |
 | Boden | 183 × 155 × 13 |
 | Säule B | 46 × 82,6 × 205 (z 28 bis 233) |
 | Auflage | 50 × 63 × 66 (z 213 bis 279), Radien 2 |
@@ -146,10 +175,11 @@ Alle Maße in mm. Das vollständige Maßblatt mit Ansichten ist die [Maßzeichnu
 
 Koordinaten: z nach oben, vorne (Displayseite) = +Y, USB-C hinten.
 
-## 7. Offene Punkte
+## 8. Offene Punkte
 
 - Es gibt auch Variante A (glatt, `Saeule_v4_A_Glatt.stl` mit `Inlay_Seite_A_*`). Diese Anleitung beschreibt Variante B (Rauten).
-- Probedruck von Sockel v22, Leuchtring v7, Boden v10, Augen v4, Turm-Inlay v2, Deckel v2, Säule v4, ARGB-Blende, Auflage v7 und Druckplatte v2 steht noch aus.
+- Probedruck von Sockel v23, Klima-Sensor-Kapsel v1, Leuchtring v7, Boden v10, Augen v4, Turm-Inlay v2, Deckel v2, Säule v4, ARGB-Blende, Auflage v7 und Druckplatte v2 steht noch aus.
+- Klima-Sensor: echte Maße des SHT31-Moduls nachmessen, dann die Parameter `Klima_*` anpassen. Sitz der Federzungen und Einfluss der Eigenwärme sind noch nicht erprobt.
 - Echte Maße der ARGB-Buchse nachmessen, dann die Parameter `Buchse_*` anpassen.
 - Das Einfädeln des FSR-Kabels von unten und das Trennen des LED-Streifens am Rippenende sind aus den CAD-Maßen abgeleitet und beim ersten Aufbau zu prüfen.
 - Der Abstand zwischen Leuchtring-Oberkante und den Augenfenstern beträgt mit dem 10-mm-Ring etwa 3 mm statt 1,7 mm. Nach dem Probedruck entscheiden, ob die Augen tiefer sitzen sollen.

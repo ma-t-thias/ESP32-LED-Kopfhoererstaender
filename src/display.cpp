@@ -13,6 +13,7 @@
 #include "touch.h"
 #include "logo.h"
 #include "sensors.h"
+#include "climate.h"
 
 extern "C" {
 #include <qrcode.h>
@@ -55,7 +56,7 @@ constexpr uint16_t GOOD = 0x07E0;
 constexpr uint16_t WARN = 0xFD20;
 
 // zuletzt gezeichneter Zustand, damit nur Aenderungen neu gezeichnet werden
-String lastHeader, lastNet1, lastNet2, lastFx, lastInfo;
+String lastHeader, lastNet1, lastNet2, lastFx, lastInfo, lastClimate;
 uint32_t lastPreviewMs = 0;
 int8_t lastSpectrum = -1;  // unten zuletzt: 0 = LED-Vorschau, 1 = Spektrum (-1 = neu zeichnen)
 uint8_t lastBarH[sensors::MIC_BANDS];
@@ -124,7 +125,7 @@ void drawStatic(bool home) {
   gfx->fillScreen(BG);
   gfx->drawFastHLine(8, 34, W - 16, ACCENT);
   if (HAS_TOUCH) drawGear();
-  lastHeader = lastNet1 = lastNet2 = lastFx = lastInfo = "";
+  lastHeader = lastNet1 = lastNet2 = lastFx = lastInfo = lastClimate = "";
   lastPreviewMs = 0;
   lastSpectrum = -1;
 }
@@ -538,6 +539,14 @@ void loop(const LedState &s, const NetInfo &net, const CRGB *leds, uint16_t n) {
   String info = s.on ? ("Hell " + String((s.brightness * 100 + 127) / 255) + "% Tempo " + String((s.speed * 100 + 127) / 255) + "%")
                      : String("Aus");
   textLine(infoY, 20, info, 2, s.on ? MUTED : WARN, lastInfo);
+  if (shown == SCR_HOME) {  // Raumklima klein im freien Streifen ueber der Vorschau; ohne Sensor bleibt er leer
+    String cl;
+    if (climate::available()) {
+      cl = String(climate::tempC(), 1) + " \xF8" "C   " + String(climate::humidity(), 0) + " %";  // 0xF8 = Gradzeichen
+      cl.replace('.', ',');
+    }
+    textLine(infoY + 20, 12, cl, 1, MUTED, lastClimate);
+  }
 
   uint32_t now = millis();
   if (now - lastPreviewMs < 100) return;
@@ -718,7 +727,7 @@ void testScope(uint16_t hpMv, uint8_t micLvl, uint8_t percent) {
 void testEnd() {
   if (!testing) return;
   testing = false;
-  lastHeader = lastNet1 = lastNet2 = lastFx = lastInfo = lastSetInfo = "";
+  lastHeader = lastNet1 = lastNet2 = lastFx = lastInfo = lastClimate = lastSetInfo = "";
   if (ok) gfx->fillScreen(BG);
 }
 
@@ -733,7 +742,7 @@ void message(const char *line1, const char *line2) {
   gfx->setTextColor(FG);
   gfx->setCursor(8, 120);
   gfx->print(line2);
-  lastHeader = lastNet1 = lastNet2 = lastFx = lastInfo = "";
+  lastHeader = lastNet1 = lastNet2 = lastFx = lastInfo = lastClimate = "";
 }
 
 void updateProgress(uint8_t percent) {

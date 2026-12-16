@@ -111,9 +111,6 @@
 #define TOUCH_ADDR 0x15
 // Lagesensor QMI8658 am selben Bus. Anzeige "Auto" dreht das Bild nach der Schwerkraft.
 #define IMU_ADDR 0x6B
-// Optionaler Temperatur-/Feuchtesensor SHT31-D (Adresse 0x44 oder 0x45) am selben Bus, an J3 Pin 16 (SDA, IO18) und
-// Pin 9 (SCL, IO8). Wird selbst erkannt. Korrektur in Grad, falls er durch Waerme von ESP oder LEDs zu hoch misst.
-#define CLIMATE_TEMP_OFFSET_C 0.0f
 // Welche Drehung (0..3) passt, wenn die Schwerkraft entlang +X/-X/+Y/-Y des Sensors zeigt.
 // Am Board ermittelt (6.11.2026: erste Annahme war 90 Grad zu weit gegen den Uhrzeigersinn).
 // Bei falscher Lage die Werte tauschen (Serial zeigt ax/ay).
@@ -121,7 +118,13 @@
 #define IMU_ROT_XNEG 1
 #define IMU_ROT_YPOS 2
 #define IMU_ROT_YNEG 0
+// Optionaler Temperatur- und Feuchtesensor SHT31-D am selben Bus: SDA an J3 Pin 16 (GPIO18), SCL an J3 Pin 9
+// (GPIO8), VIN an 3,3 V (nie 5 V). Wird an einer der beiden Adressen selbst erkannt, ohne Sensor passiert nichts.
+#define CLIMATE_ADDR1 0x44
+#define CLIMATE_ADDR2 0x45
 #endif
+// Abgleich in der Weboberflaeche hoechstens +-10,0 Grad (in Zehntelgrad)
+#define CLIMATE_OFFSET_MAX 100
 
 // Anzeige-Drehung 4 = automatisch ueber den Lagesensor (nur mit IMU_ADDR)
 #define ROT_AUTO 4

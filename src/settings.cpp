@@ -54,6 +54,7 @@ void begin(LedState &s) {
   s.hpEnabled = prefs.getBool("hpOn", s.hpEnabled);
   s.hpBri = prefs.getUChar("hpBr", s.hpBri);
   s.hpZero = prefs.getUShort("hpZr", s.hpZero);
+  s.climOffset = constrain(prefs.getChar("clOf", s.climOffset), -CLIMATE_OFFSET_MAX, CLIMATE_OFFSET_MAX);
   prefs.end();
   if (s.maxMilliamps == 0 || s.maxMilliamps > LED_MAX_MILLIAMPS_LIMIT) s.maxMilliamps = LED_MAX_MILLIAMPS_DEFAULT;
 
@@ -167,6 +168,7 @@ void loop(const LedState &s) {
   prefs.putBool("hpOn", s.hpEnabled);
   prefs.putUChar("hpBr", s.hpBri);
   prefs.putUShort("hpZr", s.hpZero);
+  prefs.putChar("clOf", s.climOffset);
   prefs.end();
 }
 
