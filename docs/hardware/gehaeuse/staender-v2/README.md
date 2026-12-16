@@ -1,10 +1,10 @@
 # Ständer v2: Aufbau- und Zusammenbauanleitung
 
-Stand Sockel v24 / Boden v11 / Leuchtring v7 / Gesamtansicht v31 (16.12.2026). Eigene Neukonstruktion (CC BY-NC-SA 4.0, © 2026 Matthias Steis), ohne Teile aus dem Thingiverse-Original.
+Stand Sockel v25 / Boden v12 / Leuchtring v7 / Gesamtansicht v33 (16.12.2026). Eigene Neukonstruktion (CC BY-NC-SA 4.0, © 2026 Matthias Steis), ohne Teile aus dem Thingiverse-Original.
 
 > **Hinweis:** Der Ständer ist noch nicht komplett probegedruckt. Maße wie die der USB-C-Platine (20 × 14 × 1,6 mm) sind teils Annahmen und müssen beim ersten Aufbau nachgemessen werden. Aktuelle Druckdateien: [`stl/`](stl/README.md).
 
-Maße und gerenderte Ansichten gelten für v31 (die Klima-Kapsel ist nur im eigenen Bild zu sehen). Nach einer CAD-Änderung lassen sie sich mit `gen_bilder.py` (Blender, aus `tools/blender/stl/`) und `gen_blueprint.py` neu erzeugen. Nur `turm_inlay_unten.png` und `klima_kapsel.jpg` sind einzeln gerendert.
+Maße und gerenderte Ansichten gelten für v33 (die Klima-Kapsel ist nur im eigenen Bild zu sehen). Nach einer CAD-Änderung lassen sie sich mit `gen_bilder.py` (Blender, aus `tools/blender/stl/`) und `gen_blueprint.py` neu erzeugen. Nur `turm_inlay_unten.png` und `klima_kapsel.jpg` sind einzeln gerendert.
 
 Weitere Unterlagen:
 
@@ -27,12 +27,12 @@ Weitere Unterlagen:
 | 8 | Display ESP32-C6-Touch-LCD-1.9 (Display mit ESP) | Kaufteil Waveshare |
 | 9 | ESP32-C6-Board | steckt im Displaymodul (Nr. 8) |
 | 10 | Inlay Lichtschlitz hinter dem Display-Turm | `Inlay_Turm_hinten_v3.stl` |
-| 11 | Sockel-Schale v24 | `Sockel_oval_v24.stl` |
+| 11 | Sockel-Schale v25 | `Sockel_oval_v25.stl` |
 | 12 / 13 | Augen-Inlay links / rechts | `Inlay_Augen_links_v5.stl`, `Inlay_Augen_rechts_v5.stl` |
 | 14 | Leuchtring 10 mm mit Lichtfalz-Lippe | `Inlay_Leuchtring_v7.stl` |
 | 15 | USB-C-Platine 20 × 14 | Kaufteil |
 | 16 | Platine v2 (64 × 52) | [`platine-v2/`](../../platine-v2/), mit INMP441 und ARGB-Stecker |
-| 17 | Bodenplatte | `Boden_v11.stl` |
+| 17 | Bodenplatte | `Boden_v12.stl` |
 | 18 | TPU-Fuß (4×) | `TPU_Fuss_4x.stl` |
 | 19 | Blende für die ARGB-Öffnung (optional) | `ARGB_Blende_v1.stl` |
 | ohne Nr. | Kapsel für den Klimasensor SHT31 (optional, [Abschnitt 5](#5-optional-raumklima-sensor-sht31)) | `Klima_Sensor_Kapsel_v1.stl` |
@@ -77,7 +77,7 @@ Je 4 Muttern M3 in den Sockel für den Boden und 2 Muttern für den Säulenfuß 
 ### Schritt 1: Boden, Platine und USB-C
 ![Schritt 1](bilder/schritt_1_boden_platine.png)
 
-Platine v2 mit 4 × M2,5 × 6 auf die vier Dome im Boden schrauben. Das Mikrofon INMP441 kommt auf die Platine (Schallloch nach oben), der Moosgummi-Ring wird auf das Mikrofon gelegt. Der Kragen der Schale greift in Schritt 6 in den Ring. Der LED-Streifen klebt mit seinem eigenen Klebeband außen auf der LED-Rippe, LEDs nach außen. Er steht unten auf dem Kanalboden (z 0,7), die Klebefläche ist 12,3 mm hoch, die LED-Mitte liegt damit bei z 6,7 und genau auf der Mitte des Leuchtrings. Die Rippe läuft seit Boden v10 auch vorne unter dem Display-Turm durch (dort sitzt sie in einer Tasche der Schale). Nur hinten an der USB-Buchse (|x| < 14 mm) hat sie eine Lücke: Dort den Streifen **trennen** und die Enden mit Litzen verbinden, die unten (unter z 8) zwischen den Füßen der USB-Führung durchlaufen. Durchgehend passt er seit Boden v11 nicht mehr, die Führung steht im Weg.
+Platine v2 mit 4 × M2,5 × 6 auf die vier Dome im Boden schrauben. Das Mikrofon INMP441 kommt auf die Platine (Schallloch nach oben), der Moosgummi-Ring wird auf das Mikrofon gelegt. Der Kragen der Schale greift in Schritt 6 in den Ring. Der LED-Streifen klebt mit seinem eigenen Klebeband außen auf der LED-Rippe, LEDs nach außen. Er steht unten auf dem Kanalboden (z 0,7), die Klebefläche ist 12,3 mm hoch, die LED-Mitte liegt damit bei z 6,7 und genau auf der Mitte des Leuchtrings. Die Rippe läuft seit Boden v10 auch vorne unter dem Display-Turm durch (dort sitzt sie in einer Tasche der Schale). Nur hinten an der USB-Buchse (|x| < 14 mm) hat sie eine Lücke: Dort läuft der Streifen frei hinter der USB-Führung vorbei und muss nicht getrennt werden.
 
 Die USB-C-Platine zuletzt einsetzen, aber **bevor die Schale auf den Boden kommt**: von hinten (außen) mit der Buchse nach außen in die zwei Führungen am Boden schieben, bis sie vorne anschlägt. Die Kabel gehen nach vorne zwischen den Führungen durch. Nach hinten sperrt sie später die Wand der Schale. Geschraubt oder geklebt wird nichts, die Löcher der Platine werden nicht gebraucht.
 
@@ -165,13 +165,14 @@ Alle Maße in mm. Das vollständige Maßblatt mit Ansichten ist die [Maßzeichnu
 | Maß | Wert |
 |---|---|
 | Baugruppe (B × T × H) | 184 × 156 × 283 |
-| Sockel v24 | 180 × 152, z 3 bis 69,9 (Display-Turm 3 mm höher als v9, mit Deckel bis 71,8), Deck bei z = 28 |
+| Sockel v25 | 180 × 152, z 3 bis 69,9 (Display-Turm 3 mm höher als v9, mit Deckel bis 71,8), Deck bei z = 28 |
 | Leuchtring v7 | 10 hoch (z 1,7 bis 11,7), Lichtkanal innen 6,5, Wände oben/unten 1,75. Lippe oben innen 1,0 × 1,2 (bis z 12,9), Falz in der Schale 1,2 × 1,4, Spiel 0,2, Fasen 0,5. Ringnut bis z 12,0 |
 | LED-Rippe im Boden | Klebefläche z 0,7 bis 13,0 (12,3 hoch), Kanalboden 0,7 dick, Ringauflage z 1,7, Anschlag 1,3 hoch mit 0,4-Fase; vorne unter dem Display durchgehend, Tasche in der Schale 46 mm breit bis z 13,3 |
 | Augen-Fenster | 3 Schlitze je Seite, 45° (nach außen ansteigend), 3,6 breit, von innen nach außen 6 / 8 / 9,8 hoch |
 | Schlitze im Deck | LED-Streifen 14,6 × 7,8, FSR-Kabel 10 × 5,6, Ecken R 1,5 |
 | ARGB-Öffnung | 10,6 × 5,4 außen, Lippe 0,6, Tasche 10,6 × 5,4 × 14 (bei x 25), Mitte z 17,85 auf der USB-Linie, Tasche z 15,15 bis 20,55 |
 | Klima-Öffnung (optional) | 14 × 6, Mitte x −25, z 17,85; Haut 0,6 bis 0,8. Kapsel 20,8 × 10,9 × 15,8 (B × T × H, ohne Zungen), steht 3 vor der Wand, z 13,2 bis 29,0 |
+| Umfassung der Säule | außen R 3 zum Deck, innen vorne R 1,7 |
 | Nische vor dem Display | 36 breit, bündig mit dem Display-Turm, Ecken R 1,2 |
 | Boden | 183 × 155 × 17,6 (LED-Rippe bis 13,0, USB-Führung bis 17,6) |
 | Säule B | 46 × 82,6 × 205 (z 28 bis 233) |
@@ -185,7 +186,7 @@ Koordinaten: z nach oben, vorne (Displayseite) = +Y, USB-C hinten.
 ## 8. Offene Punkte
 
 - Es gibt auch Variante A (glatt, `Saeule_v4_A_Glatt.stl` mit `Inlay_Seite_A_*`). Diese Anleitung beschreibt Variante B (Rauten).
-- Probedruck von Sockel v24, Klima-Sensor-Kapsel v1, Leuchtring v7, Boden v11, Augen v5, Turm-Inlay v3, Deckel v2, Säule v4, ARGB-Blende, Auflage v7 und Druckplatte v2 steht noch aus.
+- Probedruck von Sockel v25, Klima-Sensor-Kapsel v1, Leuchtring v7, Boden v12, Augen v5, Turm-Inlay v3, Deckel v2, Säule v4, ARGB-Blende, Auflage v7 und Druckplatte v2 steht noch aus.
 - Klima-Sensor: echte Maße des SHT31-Moduls nachmessen, dann die Parameter `Klima_*` anpassen. Sitz der Federzungen und Einfluss der Eigenwärme sind noch nicht erprobt.
 - Echte Maße der ARGB-Buchse nachmessen, dann die Parameter `Buchse_*` anpassen.
 - Das Einfädeln des FSR-Kabels von unten und das Trennen des LED-Streifens am Rippenende sind aus den CAD-Maßen abgeleitet und beim ersten Aufbau zu prüfen.

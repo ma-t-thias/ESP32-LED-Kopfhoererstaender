@@ -1,4 +1,4 @@
-Explosionsansicht Staender v2, Stand Gesamtansicht v31 (16.12.2026), Variante B "Rauten"
+Explosionsansicht Staender v2, Stand Gesamtansicht v33 (16.12.2026), Variante B "Rauten"
 Nr | Teil | Druckdatei bzw. Herkunft
 1 | Druckplatte FSR v2 | Druckplatte_FSR_v2.stl
 2 | Kopfhoerer-Auflage v7 | Auflage_v7.stl
@@ -10,12 +10,12 @@ Nr | Teil | Druckdatei bzw. Herkunft
 8 | Display ESP32-C6-Touch-LCD-1.9 (Rahmen) | Kaufteil Waveshare ESP32-C6-Touch-LCD-1.9 (Display)
 9 | ESP32-C6-Board | Kaufteil ESP32-C6-Board (Teil des Displaymoduls)
 10 | Inlay Lichtschlitz hinter Display-Turm | Inlay_Turm_hinten_v3.stl
-11 | Sockel-Schale v24 | Sockel_oval_v24.stl
+11 | Sockel-Schale v25 | Sockel_oval_v25.stl
 12 | Augen-Inlay links v5 | Inlay_Augen_links_v5.stl
 13 | Augen-Inlay rechts v5 | Inlay_Augen_rechts_v5.stl
 14 | Leuchtring v7 (10 mm) | Inlay_Leuchtring_v7.stl
 15 | USB-C-Platine | Kaufteil USB-C-Buchsenplatine 20 x 14
 16 | Platine v2 (64 x 52) | Platine v2 (64 x 52, mit Bauteilen, Elko, INMP441, ARGB-Stecker)
-17 | Bodenplatte v11 | Boden_v11.stl
+17 | Bodenplatte v12 | Boden_v12.stl
 18 | TPU-Fuss (4x) | TPU_Fuss_4x.stl (4 Stueck, Bild zeigt 1)
 19 | Blende ARGB-Oeffnung (optional) | ARGB_Blende_v1.stl
