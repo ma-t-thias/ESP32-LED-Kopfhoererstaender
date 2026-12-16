@@ -118,7 +118,13 @@
 #define IMU_ROT_XNEG 1
 #define IMU_ROT_YPOS 2
 #define IMU_ROT_YNEG 0
+// Optionaler Temperatur- und Feuchtesensor SHT31-D am selben Bus: SDA an J3 Pin 16 (GPIO18), SCL an J3 Pin 9
+// (GPIO8), VIN an 3,3 V (nie 5 V). Wird an einer der beiden Adressen selbst erkannt, ohne Sensor passiert nichts.
+#define CLIMATE_ADDR1 0x44
+#define CLIMATE_ADDR2 0x45
 #endif
+// Abgleich in der Weboberflaeche hoechstens +-10,0 Grad (in Zehntelgrad)
+#define CLIMATE_OFFSET_MAX 100
 
 // Anzeige-Drehung 4 = automatisch ueber den Lagesensor (nur mit IMU_ADDR)
 #define ROT_AUTO 4

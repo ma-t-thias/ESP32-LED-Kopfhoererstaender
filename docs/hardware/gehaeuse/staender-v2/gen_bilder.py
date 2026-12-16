@@ -7,7 +7,7 @@ Danach gen_blueprint.py ausfuehren, wenn sich Masse geaendert haben. Bei neuem C
 import bpy, sys, os, math
 from mathutils import Vector, Matrix
 
-STAND = "v29 (15.12.2026)"
+STAND = "v30 (16.12.2026)"
 argv = sys.argv[sys.argv.index("--") + 1:]
 STL, OUT = os.path.abspath(argv[0]), os.path.abspath(argv[1])
 os.makedirs(OUT, exist_ok=True)
@@ -55,7 +55,7 @@ PARTS = {
     "Display_LCD": ("Display_LCD.stl", (0.10, 0.15, 0.30, 1), "Display-Glas"),
     "ESP32_Modul": ("ESP32_Modul.stl", (0.15, 0.25, 0.55, 1), "ESP32-C6-Board"),
     "Inlay_Turm_hinten": ("Inlay_Turm_hinten.stl", FLUOR, "Inlay Lichtschlitz hinter Display-Turm"),
-    "Sockel_oval": ("Sockel_oval.stl", PLA, "Sockel-Schale v22"),
+    "Sockel_oval": ("Sockel_oval.stl", PLA, "Sockel-Schale v23"),
     "Inlay_Augen_links": ("Inlay_Augen_links.stl", FLUOR, "Augen-Inlay links v4"),
     "Inlay_Augen_rechts": ("Inlay_Augen_rechts.stl", FLUOR, "Augen-Inlay rechts v4"),
     "Inlay_Leuchtring": ("Inlay_Leuchtring.stl", FLUOR, "Leuchtring v7 (10 mm)"),
@@ -272,7 +272,7 @@ with open(os.path.join(OUT, "explosion_gesamt_legende.txt"), "w", encoding="utf-
              "Inlay_Seite_rechts": "Inlay_Seite_B_rechts.stl", "Diffusor": "Inlay_Saeule_v3.stl", "Saeule": "Saeule_v4_B_Rauten.stl",
              "ESP32_Lid": "ESP32_Lid_hochkant_v2.stl", "Display_Gehaeuse": "Kaufteil Waveshare ESP32-C6-Touch-LCD-1.9 (Display)",
              "ESP32_Modul": "Kaufteil ESP32-C6-Board (Teil des Displaymoduls)", "Inlay_Turm_hinten": "Inlay_Turm_hinten_v2.stl",
-             "Sockel_oval": "Sockel_oval_v22.stl", "Inlay_Augen_links": "Inlay_Augen_links_v4.stl", "Inlay_Augen_rechts": "Inlay_Augen_rechts_v4.stl",
+             "Sockel_oval": "Sockel_oval_v23.stl", "Inlay_Augen_links": "Inlay_Augen_links_v4.stl", "Inlay_Augen_rechts": "Inlay_Augen_rechts_v4.stl",
              "Inlay_Leuchtring": "Inlay_Leuchtring_v7.stl", "USB_C_Platine": "Kaufteil USB-C-Buchsenplatine 20 x 14",
              "PCB2_Platine": "Platine v2 (64 x 52, mit Bauteilen, Elko, INMP441, ARGB-Stecker)", "Boden_Diffusor": "Boden_v10.stl",
              "TPU_Fuss": "TPU_Fuss_4x.stl (4 Stueck, Bild zeigt 1)",

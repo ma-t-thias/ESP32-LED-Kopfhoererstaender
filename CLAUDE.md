@@ -45,7 +45,7 @@ LED-Kopfhörerständer von Matthias Steis: Ein Waveshare **ESP32-C6-Touch-LCD-1.
   - ARGB-Eingang: GPIO23 (J4/9), Teiler 1k/2k
   - Kopfhörer-Sensor FSR: GPIO0 (J3/4), 22 kΩ nach GND
   - Mikrofon INMP441: SCK 19, WS 20, SD 21 (19/20 sind sonst die SD-Karte, also keine Karte stecken)
-  - Nicht benutzen: GPIO1/2 (IMU-Interrupts), 8/18 (I²C Touch + IMU), 9 (BOOT), 12/13 (USB, nur PC-Sync), 14/15 (LCD), 16/17 (UART0)
+  - Nicht benutzen: GPIO1/2 (IMU-Interrupts), 8/18 (I²C Touch + IMU, dazu optional SHT31-D auf 0x44/0x45), 9 (BOOT), 12/13 (USB, nur PC-Sync), 14/15 (LCD), 16/17 (UART0)
 - **Versorgung:**
   - USB-C 5 V / 3 A, Strombegrenzung 2400 mA
   - ESP-VBUS nur über Schottky D1

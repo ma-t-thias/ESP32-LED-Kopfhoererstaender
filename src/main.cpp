@@ -13,6 +13,7 @@
 #include "effects.h"
 #include "net.h"
 #include "argb_in.h"
+#include "climate.h"
 #include "matter_dev.h"
 #include "realtime.h"
 #include "selftest.h"
@@ -156,6 +157,8 @@ void setup() {
   imu::begin();  // nach touch::begin, das den I2C-Bus startet
   sensors::begin();
   state.hpZero = sensors::setHpZero(state.hpZero);
+  climate::setOffset(state.climOffset);
+  climate::begin();  // ebenfalls am I2C-Bus; ohne Sensor passiert nichts
 
   net::setLeds(leds, LED_COUNT);
   net::begin(state, onWebChange);
@@ -209,6 +212,7 @@ void loop() {
     default: break;
   }
   imu::loop();
+  climate::loop();
   sensors::loop(state.on && state.effect == effects::MUSIC);
   settings::loop(state);
 

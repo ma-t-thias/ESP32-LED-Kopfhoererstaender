@@ -32,6 +32,7 @@ struct LedState {
   bool hpEnabled = false;
   uint8_t hpBri = 26;  // ca. 10 %
   uint16_t hpZero = 0;  // Nullpunkt in mV: Grundlast der Abdeckung ohne Kopfhoerer, wird abgezogen
+  int8_t climOffset = 0;  // Abgleich des optionalen Klimasensors in Zehntelgrad
 };
 
 namespace settings {
