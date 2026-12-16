@@ -1,8 +1,8 @@
-# Ständer v2 – Druckdateien (Stand Sockel v24 / Boden v11 / Leuchtring v7 / Gesamtansicht v31, 16.12.2026)
+# Ständer v2 – Druckdateien (Stand Sockel v27 / Boden v12 / Leuchtring v7 / Gesamtansicht v36, 16.12.2026)
 
-Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugruppen `Staender_v31_Gesamt_A` und `Staender_v31_Gesamt_B`. Die SolidCraft-Quellen (`.sc`) und die ausführliche `DRUCKLISTE.txt` liegen auf Matthias' PC unter `ESP32-Umbau\Passprobe\Sensoren\`.
+Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugruppen `Staender_v36_Gesamt_A` und `Staender_v36_Gesamt_B`. Die SolidCraft-Quellen (`.sc`) und die ausführliche `DRUCKLISTE.txt` liegen auf Matthias' PC unter `ESP32-Umbau\Passprobe\Sensoren\`.
 
-> **Nicht probegedruckt:** Sockel v24, Klima-Sensor-Kapsel v1, Leuchtring v7, Boden v11, Augen v5, Turm-Inlay v3, Deckel v2, Säule v4 und die ARGB-Blende sind noch ungedruckt.
+> **Nicht probegedruckt:** Sockel v27, Klima-Deckel v2, Leuchtring v7, Boden v12, Augen v5, Turm-Inlay v3, Deckel v2, Säule v4 und die ARGB-Blende sind noch ungedruckt.
 
 **Druckeinstellungen:** PLA 0,2 mm Schicht, 3 Wände, 20 % Füllung · Fluor-PLA 100 % konzentrisch, 0,4-mm-Düse · TPU (Shore 95A) 100 %
 
@@ -12,17 +12,17 @@ Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugr
 
 | Datei | Teil | Material | Stück | Hinweis |
 |---|---|---|---|---|
-| `Sockel_oval_v24.stl` | Sockel-Schale | PLA schwarz | 1 | aufrecht, so wie die STL liegt, **mit Stützen** (normal, nur ab Druckbett). Nicht auf die Oberseite drehen: der schräge Display-Turm läge zuerst auf. Die Stützen sitzen unter dem Deck und der Wand, die sichtbare Oberseite bleibt sauber. Änderungen ab v9 siehe unten |
-| `Boden_v11.stl` | Bodenplatte | PLA schwarz | 1 | flach, ohne Stützen; USB-C-Führung hinten. Nur zusammen mit Sockel v24; 4 Dome für Platine v2 (M2,5 selbstschneidend). LED-Rippe 13 mm hoch (Klebefläche 12,3 mm), Kanalboden unter dem LED-Streifen nur 0,7 mm (3–4 Schichten), Ringauflage bei z 1,7, Anschlag 1,3 mm mit 0,4-mm-Fase. LED-Rippe vorne durchgehend |
+| `Sockel_oval_v27.stl` | Sockel-Schale | PLA schwarz | 1 | aufrecht, so wie die STL liegt, **mit Stützen** (normal, nur ab Druckbett). Nicht auf die Oberseite drehen: der schräge Display-Turm läge zuerst auf. Die Stützen sitzen unter dem Deck und der Wand, die sichtbare Oberseite bleibt sauber. Änderungen ab v9 siehe unten |
+| `Boden_v12.stl` | Bodenplatte | PLA schwarz | 1 | flach, ohne Stützen; USB-C-Führung hinten. Nur zusammen mit Sockel ab v24; 4 Dome für Platine v2 (M2,5 selbstschneidend). LED-Rippe 13 mm hoch (Klebefläche 12,3 mm), Kanalboden unter dem LED-Streifen nur 0,7 mm (3–4 Schichten), Ringauflage bei z 1,7, Anschlag 1,3 mm mit 0,4-mm-Fase. LED-Rippe vorne durchgehend |
 | `Auflage_v7.stl` | Kopfhörer-Auflage | PLA schwarz | 1 | auf der Rückseite liegend, ohne Stützen. Bajonett mit Endanschlag und Rastung, Außenkanten R 2, Sattel innen R 2, FSR-Kanal mit Bogen (R 4 / R 7) statt 90°-Knick |
 | `Druckplatte_FSR_v2.stl` | Druckplatte für den FSR | PLA schwarz | 1 | **stehend** drucken (auf dem Rand, Nasen 45° schräg, 5 mm Haftrand, Wandmodus Arachne), sonst geht die Stützstruktur schlecht ab und die 0,4 mm dünnen Nasen fehlen. Dreh-Schlitz 12 × 2 × 1 mm oben. Quer einsetzen (Nasen in die Schlitze vorn/hinten), mit Münze im Uhrzeigersinn bis zum Klick drehen, dann passt die Wölbung zur Auflage |
 | `ESP32_Lid_hochkant_v2.stl` | Deckel Display-Gehäuse | PLA schwarz | 1 | hochkant-Variante **ohne** Mikro-Rahmen, USB-Öffnung 12,5 × 7,5 ganz durch. Die STL liegt in Einbaulage (20° geneigt): im Slicer flach auf die Oberseite legen |
 | `ARGB_Blende_v1.stl` | Blende für die ARGB-Öffnung | PLA schwarz | 1 | **optional**, nur wenn keine ARGB-Buchse eingesetzt wird. Auf der Seite liegend drucken (eine Schmalseite aufs Bett), damit die Federzungen in Schichtrichtung federn; ohne Stützen |
-| `Klima_Sensor_Kapsel_v1.stl` | Kapsel für das SHT31-Modul | PLA schwarz | 1 | **optional**. So drucken, wie die STL liegt (Schmalseite aufs Bett, Federzungen in Schichtrichtung), ohne Stützen. Für Module bis 18 × 13 mm; vorher nachmessen, andere Maße über `Klima_PCB_B/_H/_T` im CAD |
+| `Klima_Deckel_v2.stl` | Deckel der Sensor-Kammer, trägt das SHT31-Modul | PLA schwarz | 1 | auch ohne Sensor einsetzen (hält LED-Licht von den Schlitzen fern). Platte aufs Bett, Federzungen nach oben, ohne Stützen. Für Module bis 18 × 13 mm; vorher nachmessen, andere Maße über `Klima_PCB_B/_H/_T` im CAD |
 | `Inlay_Saeule_v3.stl` | Säulen-Streifen vorne | Fluor-PLA | 1 | Flansch + 8 Klemmnoppen, von unten in die Nut schieben |
-| `Inlay_Turm_hinten_v3.stl` | Lichtschlitz hinter dem Display-Turm | Fluor-PLA | 1 | Flansch aufs Bett, ohne Stützen. Von innen an der Säulenseite einhaken, an der Turmseite hochdrücken, bis es klickt. Nur zu Sockel v24 |
+| `Inlay_Turm_hinten_v3.stl` | Lichtschlitz hinter dem Display-Turm | Fluor-PLA | 1 | Flansch aufs Bett, ohne Stützen. Von innen an der Säulenseite einhaken, an der Turmseite hochdrücken, bis es klickt. Nur zu Sockel ab v24 |
 | `Inlay_Leuchtring_v7.stl` | Leuchtring 10 mm | Fluor-PLA | 1 | flach, Lippe nach oben, **mit Stützen** unter der oberen Wand (sie ragt 3,3 mm frei nach innen); von der offenen Innenseite her entfernen. C-Profil, Lichtkanal innen 6,5 mm, Wände 1,75 mm, Lichtfalz-Lippe 1,0 × 1,2 mm mit 0,5-mm-Fase. Passt zu Sockel ab v22 und Boden ab v10 |
-| `Inlay_Augen_links_v5.stl` | Augen links (3 Fenster + Flansch) | Fluor-PLA | 1 | stehend wie eingebaut, ggf. Baumstützen. Schlitze 45°, nur zu Sockel v24 |
+| `Inlay_Augen_links_v5.stl` | Augen links (3 Fenster + Flansch) | Fluor-PLA | 1 | stehend wie eingebaut, ggf. Baumstützen. Schlitze 45°, nur zu Sockel ab v24 |
 | `Inlay_Augen_rechts_v5.stl` | Augen rechts | Fluor-PLA | 1 | wie links |
 | `TPU_Fuss_4x.stl` | Fuß Ø12 × 5 mm | TPU | 4 | Pilzkopf-Zapfen rastet im Boden ein |
 
@@ -55,14 +55,16 @@ Die Seiten-Inlays passen unverändert zur Säule v4.
 - **Boden v7:** Der Absatz innen am Leuchtring ist 1,3 mm statt 0,6 mm hoch und hat eine 0,4-mm-Fase. Der Ring schlägt so beim Einsetzen besser an. Der Leuchtring selbst bleibt v4.
 - **Leuchtring v7 / Sockel v20 / Boden v9 (Gesamtansicht v22–v26):** Die LED-Klebefläche ist 12,3 statt 10 mm hoch (Kanalboden 0,5 mm tiefer, Rippe 1,5 mm höher), passend zum 12-mm-Streifen. Der Leuchtring ist schlanker, 10 statt 12 mm hoch mit 6,5 mm Lichtkanal, und sitzt mittig zur LED-Reihe (z 1,7 bis 11,7, Mitte z 6,7). Ringnut, Ringauflage und Display-Spaltfüller folgen dem Ring. Oben greift eine Lippe am Ring in einen Falz in der Schale, beide 0,5 mm gefast, damit kein gerader Lichtspalt nach außen bleibt. Der ARGB-Halter sitzt 0,85 mm höher auf der Mittellinie der USB-C-Buchse (z 17,85), die Form der `ARGB_Blende_v1` ist gleich geblieben.
 - **Sockel v21–v22 / Boden v10 (Gesamtansicht v27–v29):** Die LED-Rippe läuft vorne unter dem Display-Turm durch (x ±21,5 ergänzt, 1,5 mm Wand, Oberkante z 13,0), der LED-Streifen muss dort nicht mehr getrennt werden. Dafür hat die Schale unter dem Turm eine 46 mm breite Tasche bis z 13,3 (0,3 mm Luft über der Rippe, Decke darüber 1,2–3 mm, Display weiter frei). v22 entfernt zusätzlich zwei 0,3 mm dicke Reste des Display-Spaltfüllers, die ohne Spiel auf dem Leuchtring lagen.
-- **Sockel v23 (Gesamtansicht v30):** Hinten links ist die Wand auf 14 × 6 mm von innen bis auf eine Haut von 0,6–0,8 mm ausgespart (Mitte x −25, z 17,85). Von außen sieht man nichts. Nur wer den SHT31 einbaut, schneidet sie aus. Alles andere ist wie v22. Sockel v22 und v23 passen nur zu Boden v10, nicht zu v11.
-- **Sockel v24 / Boden v11 (Gesamtansicht v31), nach einem Probedruck:**
-  - **USB-C-Halter:** Die dünnen Stifte und Rastarme an der Decke sind entfallen. Die Platine steckt jetzt in zwei Führungen (3 mm Wand, Nut mit Anschlag) auf dem Boden und wird von der Schalenwand gesperrt. Der LED-Streifen muss dort getrennt und mit Litzen überbrückt werden. Parameter `USB_H_*`.
+- **Sockel v23 (Gesamtansicht v30):** Hinten links ist die Wand auf 14 × 6 mm von innen bis auf eine Haut von 0,6–0,8 mm ausgespart (Mitte x −25, z 17,85). Von außen sieht man nichts. Nur wer den SHT31 einbaut, schneidet sie aus. Alles andere ist wie v22. Sockel v22 und v23 passen nur zu Boden v10, nicht zu v11 oder v12.
+- **Sockel v24 / Boden v12 (Gesamtansicht v32), nach einem Probedruck:**
+  - **USB-C-Halter:** Die dünnen Stifte und Rastarme an der Decke sind entfallen. Die Platine steckt jetzt in zwei Führungen (3 mm Wand, Nut mit Anschlag) auf dem Boden und wird von der Schalenwand gesperrt. Seit Boden v12 ist die Führung hinten gekürzt, damit der LED-Streifen ungeteilt vorbeiläuft (bei v11 ging das nicht). Parameter `USB_H_*`.
   - **Nische vor dem Display:** 36 statt 34 mm breit und damit bündig mit dem Turm, Ecken R 1,2. Parameter `Turm_Nische_*`.
   - **Augen v5:** 3 Schlitze je Seite mit 45° statt 7,5°, 3,6 mm breit, nach außen länger (6 / 8 / 9,8 mm hoch). Weniger Überhang, böserer Blick. Parameter `Auge_*`.
   - **Turm-Inlay v3:** Unter dem Lichtschlitz saß ein 2 mm dickes Reststück, das den Einbau und viel Licht versperrte. Es ist weg. Das Inlay hakt an der Säulenseite ein und rastet an der Turmseite mit zwei Federzungen. Parameter `TI_*`.
+- **Sockel v25 (Gesamtansicht v33):** Der Übergang vom Deck zur Umfassung der Säule ist an allen vier Außenkanten mit R 3 verrundet (`Kragen_R`). Innen vorne sind es R 1,7, mehr als 1,8 würde die Säule anheben.
+- **Sockel v26–v27 (Gesamtansicht v36):** Der Radius um die Umfassung der Säule läuft auch um die Ecken (`Kragen_R_Ecke` 2). Der Klimasensor sitzt jetzt innen hinten links in einer Kammer mit fünf ovalen Luftschlitzen (2 × 7 mm, seit v27 mit runden Enden), Deckel `Klima_Deckel_v2`. Die Sollbruchstelle aus v23 und die Kapsel außen entfallen. Parameter `Klima_*`.
 - **Säule v4:** Die Haltestege des Diffusors sitzen 0,2 mm weiter innen, weil er beim Probedruck klemmte. Der Kabelbogen oben hat R 5.
 
 Zusätzlich nötig: Moosgummi-Ring Ø10/Ø7 × 1,5 mm zwischen Mikrofon und Kragen. Schrauben und Elektronik stehen in `DRUCKLISTE.txt` auf Matthias' PC.
 
-Die STLs für die Blender-Simulation (Montagelage) liegen getrennt in `tools/blender/stl/`, Stand Gesamtansicht v31 B.
+Die STLs für die Blender-Simulation (Montagelage) liegen getrennt in `tools/blender/stl/`, Stand Gesamtansicht v36 B.
