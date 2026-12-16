@@ -3,7 +3,7 @@
 
 Die Ansichten (bilder/ansicht_*.png) sind exakt orthografisch, 4,0 px/mm, Bildmitte = Welt (0, 12, 137,5).
 Das Skript legt Masslinien darueber. Aufruf (im Repo-Hauptordner): python3 docs/hardware/gehaeuse/staender-v2/gen_blueprint.py
-Die Masse stammen aus der Baugruppe Staender_v33_Gesamt_B (Stand 16.12.2026); die Ansichten rendert gen_bilder.py.
+Die Masse stammen aus der Baugruppe Staender_v36_Gesamt_B (Stand 16.12.2026); die Ansichten rendert gen_bilder.py.
 """
 import os
 
@@ -176,7 +176,7 @@ th{{background:rgba(255,255,255,.1)}}
 <body>
 <main>
 <h1>Blueprint · Kopfhörerständer v2</h1>
-<p class="sub">Maßzeichnung der Baugruppe Staender_v33_Gesamt_B, Stand 16.12.2026 (Sockel v25, Boden v12, Leuchtring v7, Auflage v7, Säule v4 B „Rauten“). Alle Maße in mm. Gelb = Maße, gestrichelt = verdeckte Teile. Anleitung zum Aufbau: <a style="color:#ffe27a" href="README.md">README.md</a>.</p>
+<p class="sub">Maßzeichnung der Baugruppe Staender_v36_Gesamt_B, Stand 16.12.2026 (Sockel v27, Boden v12, Leuchtring v7, Auflage v7, Säule v4 B „Rauten“). Alle Maße in mm. Gelb = Maße, gestrichelt = verdeckte Teile. Anleitung zum Aufbau: <a style="color:#ffe27a" href="README.md">README.md</a>.</p>
 '''
 for v, t in zip(VIEWS, TITLES):
     html += f'''<section class="sheet">
@@ -189,7 +189,7 @@ html += '''<section class="block">
 <table>
 <tr><th>Teil</th><th>B × T × H (mm)</th><th>Hinweis</th></tr>
 <tr><td>Baugruppe</td><td>184 × 156 × 283</td><td>x −92…92, y −66…90, z −4…279 (z −4 = Unterkante TPU-Fuß, 0 = Unterseite Boden)</td></tr>
-<tr><td>Sockel-Schale v25</td><td>180 × 152 × 66,9</td><td>z 3…69,9, Deckoberseite z 28, Display-Turm bis z 69,9 (mit Deckel 71,8), Tasche unter dem Turm 46 breit bis z 13,3</td></tr>
+<tr><td>Sockel-Schale v27</td><td>180 × 152 × 66,9</td><td>z 3…69,9, Deckoberseite z 28, Display-Turm bis z 69,9 (mit Deckel 71,8), Tasche unter dem Turm 46 breit bis z 13,3</td></tr>
 <tr><td>Boden v12</td><td>183 × 155 × 17,6</td><td>4 Dome M2,5 für die Platine v2, LED-Rippe bis z 13,0 (Klebefläche 12,3), vorne durchgehend, Lücke nur hinten an der USB-Buchse; dort die USB-Führung bis z 17,6</td></tr>
 <tr><td>Leuchtring v7</td><td>184 × 156 × 11,2</td><td>sichtbar 10 (z 1,7…11,7), dazu innen die Lichtfalz-Lippe 1,0 × 1,2 bis z 12,9</td></tr>
 <tr><td>Säule v4 B „Rauten“</td><td>46 × 82,6 × 205</td><td>gebogen, z 28…233, Front-Streifen 19 breit</td></tr>
