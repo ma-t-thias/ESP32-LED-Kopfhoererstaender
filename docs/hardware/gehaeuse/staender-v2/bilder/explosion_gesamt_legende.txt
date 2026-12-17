@@ -1,4 +1,4 @@
-Explosionsansicht Staender v2, Stand Gesamtansicht v36 (16.12.2026), Variante B "Rauten"
+Explosionsansicht Staender v2, Stand Gesamtansicht v39 (17.12.2026), Variante B "Rauten"
 Nr | Teil | Druckdatei bzw. Herkunft
 1 | Druckplatte FSR v2 | Druckplatte_FSR_v2.stl
 2 | Kopfhoerer-Auflage v7 | Auflage_v7.stl

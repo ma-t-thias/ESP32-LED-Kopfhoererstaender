@@ -3,7 +3,7 @@
 
 Die Ansichten (bilder/ansicht_*.png) sind exakt orthografisch, 4,0 px/mm, Bildmitte = Welt (0, 12, 137,5).
 Das Skript legt Masslinien darueber. Aufruf (im Repo-Hauptordner): python3 docs/hardware/gehaeuse/staender-v2/gen_blueprint.py
-Die Masse stammen aus der Baugruppe Staender_v36_Gesamt_B (Stand 16.12.2026); die Ansichten rendert gen_bilder.py.
+Die Masse stammen aus der Baugruppe Staender_v39_Gesamt_B (Stand 17.12.2026); die Ansichten rendert gen_bilder.py.
 """
 import os
 
@@ -176,7 +176,7 @@ th{{background:rgba(255,255,255,.1)}}
 <body>
 <main>
 <h1>Blueprint · Kopfhörerständer v2</h1>
-<p class="sub">Maßzeichnung der Baugruppe Staender_v36_Gesamt_B, Stand 16.12.2026 (Sockel v27, Boden v12, Leuchtring v7, Auflage v7, Säule v4 B „Rauten“). Alle Maße in mm. Gelb = Maße, gestrichelt = verdeckte Teile. Anleitung zum Aufbau: <a style="color:#ffe27a" href="README.md">README.md</a>.</p>
+<p class="sub">Maßzeichnung der Baugruppe Staender_v39_Gesamt_B, Stand 17.12.2026 (Sockel v27, Boden v12, Leuchtring v7, Auflage v7, Säule v4 B „Rauten“). Alle Maße in mm. Gelb = Maße, gestrichelt = verdeckte Teile. Anleitung zum Aufbau: <a style="color:#ffe27a" href="README.md">README.md</a>.</p>
 '''
 for v, t in zip(VIEWS, TITLES):
     html += f'''<section class="sheet">
