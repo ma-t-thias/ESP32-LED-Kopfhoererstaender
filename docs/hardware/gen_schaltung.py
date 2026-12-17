@@ -64,7 +64,7 @@ def text(tx, ty, s, size=11, anchor="middle", weight=400, fill="currentColor", e
 W, H = 960, 950 + OY
 A(f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Breadboard-Belegung auf zwei Boards: ESP32-C6-Touch-LCD-1.9 ueber beiden Boards in Reihe 1 bis 20, '
   f'74AHCT125 auf Board 1 in Reihe 23 bis 29, 330-Ohm-Widerstand zur Datenleitung, USB-C-Buchse auf Board 2 in Reihe 23 bis 30, Spalte a, '
-  f'Spannungsteiler fuer den Kopfhoerer-Sensor auf Board 2 in Reihe 3 und 4, Mikrofon INMP441 und FSR-Folie per Kabel unter Board 2, '
+  f'Spannungsteiler fuer den Kopfhoerer-Sensor auf Board 2 in Reihe 3 und 4, Mikrofon INMP441, FSR-Folie und optional Klimasensor SHT31-D per Kabel unter Board 2, '
   f'LED-Streifen rechts außerhalb des Breadboards" class="bb" font-family="var(--mono)">')
 
 # Breadboard-Koerper
@@ -328,6 +328,25 @@ for r, lab, col, ty in mic:
 A(f'<circle cx="{x(23)+6}" cy="{my+30}" r="28" fill="#1d3f8f" stroke="#0d2766"/>')
 A(f'<rect x="{x(23)-4}" y="{my+22}" width="20" height="16" rx="2" fill="#b9c0c9"/>')
 A(f'<circle cx="{x(23)+6}" cy="{my+30}" r="2.5" fill="#333"/>')
+# Optional: Klimasensor SHT31-D zwischen Board 2 und Mikrofon, vier Litzen. Chipseite oben, Loetloecher zum Board:
+# von links nach rechts SDA, SCL, GND, VIN (Aufdruck auf dem Modul). VIN nur an 3V3.
+I2C = "#2f9e58"
+sy = BOT2_P + 30
+wire([(x(13), sy), (x(13), COLS2["f"] + 22), (x(16), COLS2["f"] + 22), hole2(16, "f")], I2C, 2.4, dash="6 4", halo=True)
+wire([(x(14), sy), (x(14), COLS2["a"] + 18), (x(8) + 10, COLS2["a"] + 18), (x(8) + 10, COLS2["f"] + 18),
+      (x(9), COLS2["f"] + 18), hole2(9, "f")], I2C, 2.4, dash="6 4", halo=True)
+wire([(x(15), sy), (x(15), BOT2_M)], BLU, 2.4, dash="6 4", halo=True)
+wire([(x(16), sy), (x(16), BOT2_P)], V33, 2.4, dash="6 4", halo=True)
+for xx, yy in (hole2(9, "f"), hole2(16, "f")):
+    A(f'<circle cx="{xx}" cy="{yy}" r="7" fill="none" stroke="{I2C}" stroke-width="2"/>')
+A(f'<rect x="{x(13)-14}" y="{sy-8}" width="{x(16)-x(13)+28}" height="66" rx="4" fill="#6b3a8c" stroke="#3d1f52"/>')
+for r, lab in ((13, "SDA"), (14, "SCL"), (15, "GND"), (16, "VIN")):
+    A(f'<circle cx="{x(r)}" cy="{sy}" r="4.5" fill="#c9c9d2" stroke="#8d8d99"/>')
+    A(f'<circle cx="{x(r)}" cy="{sy}" r="2" fill="#3d1f52"/>')
+    text(x(r), sy + 15, lab, 7.5, weight=700, fill="#ffffff")
+text((x(13) + x(16)) / 2, sy + 28, "SHT31-D optional", 7.5, weight=700, fill="#ffffff")
+A(f'<rect x="{x(14)-12}" y="{sy+35}" width="15" height="15" rx="1" fill="#1c1f24"/>')
+A(f'<circle cx="{x(16)-6}" cy="{sy+43}" r="9" fill="var(--paper)" stroke="#c9c9d2" stroke-width="2"/>')
 A(f'<path d="M{x(20)+12},{my+13} L{x(23)-22},{my+24}" stroke="#555b63" stroke-width="3"/>')
 text(x(23) + 40, my + 24, "INMP441", 10, anchor="start", weight=700, fill=I2S)
 text(x(23) + 40, my + 38, "Mikrofon, 6 Kabel", 9, anchor="start", fill="var(--muted)")
@@ -339,8 +358,8 @@ wire([(x(23), ua), (x(23), COLS2["c"] - 9), (nx + 70, COLS2["c"] - 9), (nx + 70,
 A(f'<rect x="{nx-24}" y="400" width="20" height="40" rx="4" fill="#e7b416" stroke="#8a6b00"/>')
 text(nx - 2, 416, "F1", 10, anchor="start", weight=700)
 text(nx - 2, 429, "4 A", 9, anchor="start", fill="var(--muted)")
-A(f'<rect x="{x(13)-4}" y="{COLS2["c"]-17}" width="{x(22)-x(13)+6}" height="14" rx="3" fill="var(--paper)" opacity="0.9"/>')
-text(x(22), COLS2["c"] - 6, "Litze 1 mm², oben an die Stifte gelötet", 9, anchor="end", weight=700)
+A(f'<rect x="{x(14)-6}" y="{COLS2["c"]-17}" width="{x(22)-x(14)+12}" height="14" rx="3" fill="var(--paper)" opacity="0.9"/>')
+text(x(22) + 3, COLS2["c"] - 6, "Litze 1 mm², an die Stifte gelötet", 9, anchor="end", weight=700)
 # duenne Leitungen zum Breadboard
 wire([(nx, 48), (x(28) + 10, 48), (x(28) + 10, TOP_P), (x(28), TOP_P)], RED, 2.4)
 wire([(nx, 150), (nx - 30, 150), (nx - 30, 64), (x(27), 64), (x(27), TOP_M)], BLU, 2.4)
