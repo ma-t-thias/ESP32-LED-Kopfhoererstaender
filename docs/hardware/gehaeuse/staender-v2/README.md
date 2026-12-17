@@ -1,10 +1,10 @@
 # Ständer v2: Aufbau- und Zusammenbauanleitung
 
-Stand Sockel v27 / Boden v12 / Leuchtring v7 / Gesamtansicht v36 (16.12.2026). Eigene Neukonstruktion (CC BY-NC-SA 4.0, © 2026 Matthias Steis), ohne Teile aus dem Thingiverse-Original.
+Stand Sockel v27 / Boden v12 / Leuchtring v7 / Gesamtansicht v39 (17.12.2026). Eigene Neukonstruktion (CC BY-NC-SA 4.0, © 2026 Matthias Steis), ohne Teile aus dem Thingiverse-Original.
 
 > **Hinweis:** Der Ständer ist noch nicht komplett probegedruckt. Maße wie die der USB-C-Platine (20 × 14 × 1,6 mm) sind teils Annahmen und müssen beim ersten Aufbau nachgemessen werden. Aktuelle Druckdateien: [`stl/`](stl/README.md).
 
-Maße und gerenderte Ansichten gelten für v36 (Deckel und Modul des Klimasensors sind nur im eigenen Bild zu sehen). Nach einer CAD-Änderung lassen sie sich mit `gen_bilder.py` (Blender, aus `tools/blender/stl/`) und `gen_blueprint.py` neu erzeugen. Nur `turm_inlay_unten.png` und `klima_kammer.png` sind einzeln gerendert.
+Maße und gerenderte Ansichten gelten für v39 (Deckel und Modul des Klimasensors sind nur im eigenen Bild zu sehen). Nach einer CAD-Änderung lassen sie sich mit `gen_bilder.py` (Blender, aus `tools/blender/stl/`) und `gen_blueprint.py` neu erzeugen. Nur `turm_inlay_unten.png` und `klima_kammer.png` sind einzeln gerendert.
 
 Weitere Unterlagen:
 
@@ -35,7 +35,7 @@ Weitere Unterlagen:
 | 17 | Bodenplatte | `Boden_v12.stl` |
 | 18 | TPU-Fuß (4×) | `TPU_Fuss_4x.stl` |
 | 19 | Blende für die ARGB-Öffnung (optional) | `ARGB_Blende_v1.stl` |
-| ohne Nr. | Deckel der Kammer für den Klimasensor SHT31 (immer einsetzen, Sensor optional, [Abschnitt 5](#5-optional-raumklima-sensor-sht31)) | `Klima_Deckel_v2.stl` |
+| ohne Nr. | Deckel der Kammer für den Klimasensor SHT31 (immer einsetzen, Sensor optional, [Abschnitt 5](#5-optional-raumklima-sensor-sht31)) | `Klima_Deckel_v3.stl` |
 
 Der Sockel allein, auseinandergezogen:
 
@@ -132,11 +132,11 @@ Der Sensor sitzt **im Sockel** hinten links, in einer eigenen Kammer mit fünf o
 
 **Den Deckel auch ohne Sensor einsetzen**, sonst leuchtet LED-Licht durch die Schlitze.
 
-1. **Modul messen, bevor du Sockel v27 druckst.** Die Kammer ist für höchstens 18 × 13 mm Platine (1,6 mm dick) gezeichnet. Das ist eine Annahme nach üblichen SHT31-Modulen. Für andere Maße die Parameter `Klima_PCB_B`, `Klima_PCB_H` und `Klima_PCB_T` ändern und neu exportieren.
+1. **Modul vergleichen.** Die Schienen im Deckel passen zu einer Platine von 10,4 × 12,6 mm, 1,6 mm dick, mit Bauteilen 3,3 mm hoch (nachgemessen). Bauteile am Längsrand stoßen sonst an die Schienen: Was 1,7 mm hoch ist, braucht dort etwa 1 mm Abstand zur langen Kante. Für andere Module `Klima_Modul_B`, `Klima_Modul_L` und `Klima_Modul_T` ändern und den Deckel neu exportieren. Das geht bis etwa 11,8 × 12,8 mm, größere Module brauchen auch einen geänderten Sockel.
 2. **Stützen aus der Kammer entfernen**, auch aus den Schlitzen und den zwei Rastfenstern an den Seitenwänden.
-3. **Litzen anlöten, nicht stecken.** Unter der Platine sind 2,6 mm Platz. Vier Litzen (ca. 25 cm) flach anlöten: VIN, GND, SCL, SDA.
-4. **Modul auf die vier Auflagen des Deckels legen**, Sensorchip nach oben. Die Litzen gehen durch die Kerbe in der Kammerwand zum Sockelinneren.
-5. **Deckel von unten aufstecken**, wenn die Säule verschraubt und der Boden noch offen ist, bis beide Federzungen klicken. Zwei Leisten in der Kammer halten das Modul von oben. Zum Lösen mit dem Fingernagel oder einem kleinen Schraubendreher an den Griffnasen nach außen ziehen. Die Zungen sind dünn, deshalb nur leicht biegen.
+3. **Litzen anlöten, nicht stecken.** Vier Litzen (ca. 25 cm) flach anlöten: VIN, GND, SCL, SDA. Die Lötpunkte müssen an der kurzen Kante (10,4 mm) hinten liegen, dort lassen die Schienen 3 mm frei. Liegen sie an der langen Kante oder auf der Chipseite, vor dem Druck den Deckel anpassen. Die Litzen nach unten wegführen, dort sind 2,6 mm Platz, hinter der Platine nur 0,2 mm.
+4. **Modul von hinten in die zwei Schienen des Deckels schieben**, bis es vorne anstößt. Sensorchip nach oben und zu den Luftschlitzen. Die Litzen gehen eng nebeneinander durch die 8 mm breite Kerbe in der Kammerwand zum Sockelinneren.
+5. **Deckel von unten aufstecken**, wenn die Säule verschraubt und der Boden noch offen ist, bis beide Federzungen klicken. Die Kammerwand hält das Modul dann auch hinten. Zum Lösen mit dem Fingernagel oder einem kleinen Schraubendreher an den Griffnasen nach außen ziehen. Die Zungen sind dünn, deshalb nur leicht biegen.
 6. **Am ESP anschließen, nur stromlos:**
 
 | Modul | ESP |
@@ -146,7 +146,7 @@ Der Sensor sitzt **im Sockel** hinten links, in einer eigenen Kammer mit fünf o
 | SCL | GPIO8, J3 Pin 9 |
 | SDA | GPIO18, J3 Pin 16 |
 
-**VIN niemals an 5 V:** Viele Module ziehen SDA und SCL auf VIN hoch, 5 V würden den ESP beschädigen. Die Reihenfolge der Anschlüsse ist je nach Modul verschieden, es gilt der Aufdruck. SDA und SCL teilt sich der Sensor mit Touch und Lagesensor. Reagiert der Touch nach dem Einbau nicht mehr, zuerst diese beiden Litzen prüfen.
+**VIN niemals an 5 V:** Viele Module ziehen SDA und SCL auf VIN hoch, 5 V würden den ESP beschädigen. Die Reihenfolge der Anschlüsse ist je nach Modul verschieden, es gilt nur der Aufdruck auf der Platine. Auf dem Bild in der Amazon-Anzeige (RUIZHI SHT31-D) sind die farbigen Schilder für VCC und SDA vertauscht, der Aufdruck stimmt. Die zwei Löcher AL und AD bleiben frei. SDA und SCL teilt sich der Sensor mit Touch und Lagesensor. Reagiert der Touch nach dem Einbau nicht mehr, zuerst diese beiden Litzen prüfen.
 
 **Abgleichen:** Den Ständer etwa eine Stunde mit normaler Helligkeit laufen lassen, dann in der Weboberfläche (Einstellungen → Raumklima) mit einem Thermometer abgleichen. Bei deutlich anderer LED-Helligkeit kann der Wert wieder etwas abweichen.
 
@@ -188,8 +188,8 @@ Koordinaten: z nach oben, vorne (Displayseite) = +Y, USB-C hinten.
 ## 8. Offene Punkte
 
 - Es gibt auch Variante A (glatt, `Saeule_v4_A_Glatt.stl` mit `Inlay_Seite_A_*`). Diese Anleitung beschreibt Variante B (Rauten).
-- Probedruck von Sockel v27, Klima-Deckel v2, Leuchtring v7, Boden v12, Augen v5, Turm-Inlay v3, Deckel v2, Säule v4, ARGB-Blende, Auflage v7 und Druckplatte v2 steht noch aus.
-- Klima-Sensor: echte Maße des SHT31-Moduls nachmessen, dann die Parameter `Klima_*` anpassen. Sitz der Federzungen und Einfluss der Eigenwärme sind noch nicht erprobt.
+- Probedruck von Sockel v27, Klima-Deckel v3, Leuchtring v7, Boden v12, Augen v5, Turm-Inlay v3, Deckel v2, Säule v4, ARGB-Blende, Auflage v7 und Druckplatte v2 steht noch aus.
+- Klima-Sensor: Sitz des Moduls in den Schienen, Federzungen und Einfluss der Eigenwärme sind noch nicht erprobt.
 - Echte Maße der ARGB-Buchse nachmessen, dann die Parameter `Buchse_*` anpassen.
 - Das Einfädeln des FSR-Kabels von unten und das Trennen des LED-Streifens am Rippenende sind aus den CAD-Maßen abgeleitet und beim ersten Aufbau zu prüfen.
 - Der Abstand zwischen Leuchtring-Oberkante und den Augenfenstern beträgt mit dem 10-mm-Ring etwa 3 mm statt 1,7 mm. Nach dem Probedruck entscheiden, ob die Augen tiefer sitzen sollen.
