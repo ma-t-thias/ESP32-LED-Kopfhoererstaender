@@ -72,7 +72,7 @@ Die Ätzvorlage zeigt die Unterseite von der Bauteilseite aus gesehen, also **ni
 | D2 | SA5.0A (TVS, DO-15) | stehend, Körper über dem runden Pad (Anode, GND), Ring ins eckige Pad (Kathode, +5 V) |
 | F1 | Polyfuse Littelfuse RGEF400 (4 A halten, 6,8 A auslösen, 16 V), radial, Raster 5,1, ca. 9 × 13 mm | beliebig herum. Der Haltestrom sinkt mit der Temperatur (bei 40 °C im Sockel 3,5 A laut Datenblatt), das reicht für 2,4 A LEDs + ESP. **Nicht die RXEF375:** gleicher Strom, aber für 72 V gebaut und mit ca. 27 × 32 mm und 10,9 mm Raster viel zu groß. Die RGEF300 wäre warm zu knapp. |
 | J1 | Litze ≥ AWG 22 direkt einlöten | USB-Eingang: − = GND, + = VBUS der USB-C-Buchsenplatine (Pins 1–2 der 8er-Leiste). Kein dünnes Jumperkabel, es fließen bis ca. 2,7 A. |
-| LED | Pads 1×3 (jetzt rechts neben C1, x −17,5…−12,4 / y 2) | Pigtail mit JST-SM zum Streifen: +, G, D |
+| LED | Pads 1×3 (jetzt rechts neben C1, x −18,5…−13,4 / y 2, mind. 0,5 mm Luft zum IC) | Pigtail mit JST-SM zum Streifen: +, G, D |
 | J4 | Stiftleiste 1×4, 90° | ARGB vom Mainboard (5V nc, D, Lücke, G). Dritten Stift vor dem Einlöten ziehen. |
 | J5 | Stiftleiste 1×2 oder Litze | FSR-Folie (Polung egal) |
 | J6 | 2 × Stiftleiste 1×3 (liegen dem Modul bei) | Mikrofonmodul INMP441, flach liegend, Chip nach unten, Schallloch nach oben |
@@ -134,7 +134,7 @@ Beim Einlöten auf die Beschriftung achten: GND am eckigen Pad, Beschriftung nac
 
 ## Änderungen Stand 20.12.2026 gegenüber der ersten Bestellung
 
-- C4 1000 µF hinter D1 ergänzt. Dafür ist D1 um 1 mm nach rechts gerückt (x −15) und die LED-Pads sind von links oben (y 12) nach rechts neben C1 (x −17,5…−12,4 / y 2) gewandert, die +5V-Bahn und die DIN-Bahn sind angepasst.
+- C4 1000 µF hinter D1 ergänzt. Dafür ist D1 um 1 mm nach rechts gerückt (x −15) und die LED-Pads sind von links oben (y 12) nach rechts neben C1 (x −18,5…−13,4 / y 2) gewandert, die +5V-Bahn und die DIN-Bahn sind angepasst.
 - J8/J9 für den Klimasensor ergänzt.
 - Bestückungsplan, Ätzvorlage und Gerber sind neu erzeugt. Abstandsprüfung im Skript: keine Probleme.
 - Sockel: Die Platine ist weiterhin 64 × 52 mm mit denselben vier Löchern. Neu hoch ist nur C4 (liegend 8,2 mm, wie C1). Die Sockeldecke bei z 25,5 lässt über der Platine (z 8,5) 17 mm Platz, F1 bleibt die engste Stelle.

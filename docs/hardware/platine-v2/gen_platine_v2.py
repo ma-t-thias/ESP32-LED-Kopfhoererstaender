@@ -67,7 +67,7 @@ pad("R1.1", U1[6][0], 9.0, "OUT")
 pad("R1.2", U1[7][0], 9.0, "DIN")
 
 # --- LED-Streifen (rechts neben C1): Loetpads im 2,54-Raster fuer Pigtail (JST-SM) oder Stiftleiste
-LX, LY = -17.5, 2.0
+LX, LY = -18.5, 2.0
 pad("LED.5V", LX, LY, "+5V", d=2.0, drill=1.1)
 pad("LED.GND", LX + P, LY, "GND", d=2.0, drill=1.1, shape="square")
 pad("LED.DIN", LX + 2 * P, LY, "DIN", d=1.9, drill=1.0)
