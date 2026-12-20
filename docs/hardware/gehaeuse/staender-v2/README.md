@@ -1,10 +1,10 @@
 # Ständer v2: Aufbau- und Zusammenbauanleitung
 
-Stand Sockel v27 / Boden v12 / Leuchtring v7 / Gesamtansicht v39 (17.12.2026). Eigene Neukonstruktion (CC BY-NC-SA 4.0, © 2026 Matthias Steis), ohne Teile aus dem Thingiverse-Original.
+Stand Sockel v27 / Boden v12 / Leuchtring v7 / Gesamtansicht v42 (20.12.2026). Eigene Neukonstruktion (CC BY-NC-SA 4.0, © 2026 Matthias Steis), ohne Teile aus dem Thingiverse-Original.
 
 > **Hinweis:** Der Ständer ist noch nicht komplett probegedruckt. Maße wie die der USB-C-Platine (20 × 14 × 1,6 mm) sind teils Annahmen und müssen beim ersten Aufbau nachgemessen werden. Aktuelle Druckdateien: [`stl/`](stl/README.md).
 
-Maße und gerenderte Ansichten gelten für v39 (Deckel und Modul des Klimasensors sind nur im eigenen Bild zu sehen). Nach einer CAD-Änderung lassen sie sich mit `gen_bilder.py` (Blender, aus `tools/blender/stl/`) und `gen_blueprint.py` neu erzeugen. Nur `turm_inlay_unten.png` und `klima_kammer.png` sind einzeln gerendert.
+Maße und gerenderte Ansichten gelten für v42. Nach einer CAD-Änderung lassen sie sich mit `gen_bilder.py` (Blender, aus `tools/blender/stl/`) und `gen_blueprint.py` neu erzeugen. Nur `turm_inlay_unten.png` und `klima_kammer.png` sind einzeln gerendert.
 
 Weitere Unterlagen:
 
@@ -35,7 +35,7 @@ Weitere Unterlagen:
 | 17 | Bodenplatte | `Boden_v12.stl` |
 | 18 | TPU-Fuß (4×) | `TPU_Fuss_4x.stl` |
 | 19 | Blende für die ARGB-Öffnung (optional) | `ARGB_Blende_v1.stl` |
-| ohne Nr. | Deckel der Kammer für den Klimasensor SHT31 (immer einsetzen, Sensor optional, [Abschnitt 5](#5-optional-raumklima-sensor-sht31)) | `Klima_Deckel_v4.stl` |
+| 20 | Deckel der Kammer für den Klimasensor SHT31 (immer einsetzen, Sensor optional, [Abschnitt 5](#5-optional-raumklima-sensor-sht31)) | `Klima_Deckel_v4.stl` |
 
 Der Sockel allein, auseinandergezogen:
 

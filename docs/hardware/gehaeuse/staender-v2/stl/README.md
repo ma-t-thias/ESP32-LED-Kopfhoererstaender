@@ -69,4 +69,4 @@ Die Seiten-Inlays passen unverändert zur Säule v4.
 
 Zusätzlich nötig: Moosgummi-Ring Ø10/Ø7 × 1,5 mm zwischen Mikrofon und Kragen. Schrauben und Elektronik stehen in `DRUCKLISTE.txt` auf Matthias' PC.
 
-Die STLs für die Blender-Simulation (Montagelage) liegen getrennt in `tools/blender/stl/`, Stand Gesamtansicht v39 B.
+Die STLs für die Blender-Simulation (Montagelage) liegen getrennt in `tools/blender/stl/`, Stand Gesamtansicht v42 B.
