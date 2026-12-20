@@ -66,14 +66,22 @@ pad("C2.2", 8.5, U1[14][1] - 2 * P, "GND")
 pad("R1.1", U1[6][0], 9.0, "OUT")
 pad("R1.2", U1[7][0], 9.0, "DIN")
 
-# --- LED-Streifen (links): Loetpads im 2,54-Raster fuer Pigtail (JST-SM) oder Stiftleiste
-pad("LED.5V", -27.0, 12.0, "+5V", d=2.0, drill=1.1)
-pad("LED.GND", -27.0 + P, 12.0, "GND", d=2.0, drill=1.1, shape="square")
-pad("LED.DIN", -27.0 + 2 * P, 12.0, "DIN", d=1.9, drill=1.0)
+# --- LED-Streifen (rechts neben C1): Loetpads im 2,54-Raster fuer Pigtail (JST-SM) oder Stiftleiste
+LX, LY = -18.5, 2.0
+pad("LED.5V", LX, LY, "+5V", d=2.0, drill=1.1)
+pad("LED.GND", LX + P, LY, "GND", d=2.0, drill=1.1, shape="square")
+pad("LED.DIN", LX + 2 * P, LY, "DIN", d=1.9, drill=1.0)
 
 # --- D1 1N5819 stehend: +5V -> VESP (Versorgung des ESP ueber VBUS)
-pad("D1.A", -16.0, 19.42, "+5V", d=2.0, drill=1.0)
-pad("D1.K", -16.0, 24.5, "VESP", d=2.0, drill=1.0, shape="square")
+D1X = -15.0
+pad("D1.A", D1X, 19.42, "+5V", d=2.0, drill=1.0)
+pad("D1.K", D1X, 24.5, "VESP", d=2.0, drill=1.0, shape="square")
+
+# --- C4 1000 uF (Elko 8,2 x 16,7, Raster 3,5) HINTER D1: stuetzt die ESP-Versorgung bei Lastspruengen (gegen "Unterspannung").
+# Liegend, Koerper nach unten (-y) neben D1, Pads am oberen Ende. Koerper x -26,2..-18,0 / y 10,6..27,3.
+C4X, C4Y = -22.1, 28.3
+pad("C4.+", C4X + 1.75, C4Y, "VESP", shape="square")
+pad("C4.-", C4X - 1.75, C4Y, "GND")
 
 # --- Kopfhoerer-Sensor: FSR-Folie zwischen 3V3 und IO0, R5 22k nach GND, C3 100 nF parallel (Raster 5,08: oberes Loch auf der IO0-Bahn)
 pad("J5.3V3", -12.0, 17.0, "3V3", shape="square")
@@ -113,6 +121,17 @@ pad("R3.2", 25.0, 2 * P, "IO23")
 pad("R4.1", 25.0 - P, 2 * P, "IO23")
 pad("R4.2", 25.0 - P, P, "GND")
 
+# --- Klimasensor SHT31-D (optional, I2C 0x44): J8 = Sensor-Stecker 1x4 (3V3, GND, SCL, SDA, wie die Pads am Modul), rechts unter dem Mikrofon.
+# J9 = 2 Pads fuer die beiden Leitungen vom ESP (SDA = IO18, SCL = IO8), direkt mit J8 verbunden. 3V3 kommt vom Mikrofon-Anschluss
+# (Bahn oben), GND aus der Masseflaeche. Pull-ups hat das SHT31-Modul selbst.
+SX, SY, S9Y = 22.0, 14.0, 17.5
+pad("J8.3V3", SX, SY, "3V3", shape="square")
+pad("J8.GND", SX + P, SY, "GND")
+pad("J8.SCL", SX + 2 * P, SY, "IO8")
+pad("J8.SDA", SX + 3 * P, SY, "IO18")
+pad("J9.SCL", SX + 2 * P, S9Y, "IO8")
+pad("J9.SDA", SX + 3 * P, S9Y, "IO18")
+
 SJ_SIZE = 1.0
 smd = {}
 
@@ -125,11 +144,15 @@ tracks = [
     ("VIN", W_PWR, [at("J1.VIN"), at("F1.1")]),
     ("+5V", W_PWR, [at("F1.2"), at("D2.K"), (U1[14][0], Y5), U1[14]]),
     ("+5V", 1.0, [U1[14], at("C2.1")]),
-    ("+5V", W_PWR, [at("F1.2"), (-26.0, Y5), at("C1.+"), (-27.0, -7.0), at("LED.5V")]),
-    ("+5V", 1.2, [at("LED.5V"), (-27.0, 14.5), (-16.0, 14.5), at("D1.A")]),
-    ("VESP", 1.0, [at("D1.K"), (-16.0, EY), at("J7.1")]),
+    ("+5V", W_PWR, [at("F1.2"), (-26.0, Y5), at("C1.+"), (-27.0, -7.0), (-27.0, 14.5)]),
+    ("+5V", 1.2, [(-27.0, 14.5), (D1X, 14.5), at("D1.A")]),
+    ("+5V", W_PWR, [(LX, Y5), at("LED.5V")]),
+    ("VESP", 1.0, [at("C4.+"), (D1X, C4Y), at("D1.K")]),
+    ("VESP", 1.0, [(D1X, EY), at("J7.1")]),
     ("OUT", W_SIG, [U1[6], at("R1.1")]),
     ("DIN", W_SIG, [at("R1.2"), (at("LED.DIN")[0], 9.0), at("LED.DIN")]),
+    ("IO18", W_SIG, [at("J9.SDA"), at("J8.SDA")]),
+    ("IO8", W_SIG, [at("J9.SCL"), at("J8.SCL")]),
     ("IO3", W_SIG, [U1[5], (U1[5][0], 8.5), (J7X[4], 8.5), at("J7.5")]),
     ("3V3", W_SIG, [at("J7.3"), (J7X[2], 22.0), (at("J5.3V3")[0], 22.0), at("J5.3V3")]),
     ("IO0", W_SIG, [at("R5.1"), at("J5.FSR"), (J7X[3], 17.0), at("J7.4")]),
@@ -161,6 +184,8 @@ top_tracks = [
     ("3V3", W_SIG, [at("J7.3"), (J7X[2], 28.8), (at("J6.VDD")[0], 28.8), at("J6.VDD")]),
     # L/R des Mikrofons zur Masse (die Bahnen WS/SCK schliessen das Pad unten ein)
     ("GND", W_SIG, [at("J6.LR"), at("J6.GND")]),
+    # 3V3 weiter zum Klimasensor-Stecker J8
+    ("3V3", W_SIG, [(at("J6.VDD")[0], 28.8), (SX, 28.8), at("J8.3V3")]),
 ]
 
 def smd_shape(n):
@@ -416,14 +441,21 @@ silk_items = [
     LineString([(-11.3, -10.6), (-8.7, -10.6)]).buffer(SILK_W, 8),
     silk_text("USB IN", -20.73, -20.6, 1.0), silk_text("-", -22.0, -15.9, 1.0), silk_text("+", -19.46, -15.9, 1.0),
     # D1 stehend
-    silk_circle(-16.0, 19.42, 1.85), silk_text("D1", -19.3, 19.42),
-    LineString([(-17.2, 26.0), (-14.9, 26.0)]).buffer(SILK_W, 8),
+    silk_circle(D1X, 19.42, 1.85), silk_text("D1", D1X, 22.0),
+    LineString([(D1X - 1.2, 26.0), (D1X + 1.1, 26.0)]).buffer(SILK_W, 8),
+    # C4 liegend (Koerper nach unten), Plus rechts
+    silk_rect(C4X - 4.1, 10.6, C4X + 4.1, 27.3), silk_text("C4", C4X, 19.0), silk_text("1000", C4X, 17.0, 1.0),
+    silk_text("+", C4X + 1.75, 26.0, 1.0),
     # R1, R5, C3
     silk_text("R1", -4.8, 9.3), silk_text("R5", -11.6, 13.2), silk_text("C3", -4.9, 13.2),
     silk_text("FSR", -10.73, 18.9),
     # LED
-    silk_text("LED", -24.46, 16.2), silk_text("+", -27.0, 13.8, 1.0), silk_text("G", -24.46, 13.8, 1.0),
-    silk_text("D", -21.92, 13.8, 1.0),
+    silk_text("LED", LX + P, LY + 4.6), silk_text("+", LX, LY + 2.5, 1.0), silk_text("G", LX + P, LY + 2.5, 1.0),
+    silk_text("D", LX + 2 * P, LY + 2.5, 1.0),
+    # Klimasensor SHT31
+    silk_text("SHT31", SX + 1.5 * P, SY - 2.6, 1.0), silk_text("3V3", SX, SY + 2.0, 0.8), silk_text("G", SX + P, SY + 2.0, 1.0),
+    silk_text("SCL", SX + 2 * P, SY + 2.0, 0.8), silk_text("SDA", SX + 3 * P, SY + 2.0, 0.8),
+    silk_text("ESP", SX + 1.5 * P, S9Y + 2.0, 0.8), silk_text("8", SX + 2 * P, S9Y - 2.0, 0.8), silk_text("18", SX + 3 * P, S9Y - 2.0, 0.8),
     # ESP-Anschluss
     silk_text("ESP32 GPIO", -2.0, 24.2, 1.0),
     # Mikrofon (Umriss des Moduls)
@@ -599,12 +631,21 @@ label(10.9, -4.35, "C2", f1)
 label(-12.5, -15.4, "F1", f1)
 label(-7.4, -15.4, "D2", f1)
 label(-20.7, -20.5, "USB IN  − / +", fs)
-label(-18.7, 19.4, "D1", f1)
+label(D1X, 22.0, "D1", f1)
+box(C4X - 4.1, 10.6, C4X + 4.1, 27.3, "")
+label(C4X, 19.0, "C4 1000µF", f2)
+label(C4X + 1.75, 26.0, "+", fs)
+label(SX + 1.5 * P, SY - 2.6, "SHT31", fs)
+label(SX + 1.5 * P, S9Y + 2.0, "ESP", fs)
+label(SX + 2 * P, S9Y - 2.0, "8", fs)
+label(SX + 3 * P, S9Y - 2.0, "18", fs)
+for n, t in (("3V3", "3V3"), ("GND", "G"), ("SCL", "SCL"), ("SDA", "SDA")):
+    label(at("J8." + n)[0], SY + 2.0, t, fs)
 label(-4.6, 9.3, "R1", f1)
 label(-11.8, 13.2, "R5", f1)
 label(-4.6, 13.2, "C3", f1)
 label(-10.7, 19.0, "FSR", f2)
-label(-24.46, 16.3, "LED  + G D", f2)
+label(LX + P, LY + 3.4, "LED  + G D", f2)
 label(-2.0, 24.0, "ESP32 (J7)", f2)
 for i, t in enumerate(J7L):
     label(J7X[i], 28.6, t, fs)
@@ -623,7 +664,7 @@ for k in ("D1.K", "D2.K"):   # Kathode (Ring) am eckigen Pad
     X, Y = tf(*at(k))
     r = 1.6 * s
     dr.ellipse([X - r, Y - r, X + r, Y + r], outline="white", width=5)
-label(-13.6, 23.2, "K", fs)
+label(D1X + 2.4, 23.2, "K", fs)
 label(-8.0, -11.2, "K", fs)
 im.save(os.path.join(OUT, "platine_v2_bestueckung.png"))
 print("ok", OUT)
