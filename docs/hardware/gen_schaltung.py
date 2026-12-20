@@ -441,6 +441,16 @@ L([(dx, 129), (dx, 160)])
 t(dx + 16, 116, "D1 1N5819", 11, anchor="start", weight=700)
 t(dx + 16, 130, "Schottky", 10, anchor="start", fill="var(--muted)")
 
+# C4 Elko hinter D1 (stuetzt die ESP-Versorgung gegen Unterspannung), rechts neben dem ESP-Block
+c4x = 476
+J(dx, 145, RED)
+L([(dx, 145), (c4x, 145), (c4x, 210)], RED, 2)
+L([(c4x, 220), (c4x, YG)]); J(c4x, YG, BLU)
+L([(c4x - 18, 210), (c4x + 18, 210)], w=2.6)
+A(f'<path d="M{c4x-18},{226} Q{c4x},{216} {c4x+18},{226}" fill="none" stroke="currentColor" stroke-width="2.6"/>')
+t(c4x - 12, 204, "+", 12, weight=700)
+t(c4x, 168, "C4 1000 µF", 12, weight=700); t(c4x, 182, "hinter D1", 10, fill="var(--muted)")
+
 # ESP-Block
 A('<rect x="280" y="160" width="150" height="150" rx="6" fill="var(--pcb2)" stroke="currentColor" stroke-width="1.4"/>')
 t(355, 186, "ESP32-C6-Touch-LCD-1.9", 11, weight=700)

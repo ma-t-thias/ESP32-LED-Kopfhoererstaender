@@ -117,6 +117,7 @@ footer { font-size: 13px; color: var(--muted); }
     <div class="key"><b>Kopfhörer-Sensor an GPIO0</b><span>FSR-Folie zwischen 3,3 V und GPIO0, R5 22 kΩ nach GND. Liegt der Kopfhörer auf, steigt die Spannung, die Firmware erkennt das mit Hysterese.</span></div>
     <div class="key"><b>Mikrofon an GPIO19/20/21</b><span>INMP441 über I2S (SCK, WS, SD), versorgt aus 3,3 V des ESP. Diese Pins sind sonst für die SD-Karte, deshalb keine Karte einstecken.</span></div>
     <div class="key"><b>Raumklima am I²C-Bus (optional)</b><span>SHT31-D an SDA GPIO18 und SCL GPIO8, gemeinsam mit Touch und Lagesensor. VIN nur an 3,3 V, nie an 5 V. Ohne Sensor ändert sich nichts.</span></div>
+    <div class="key"><b>Zwei Elkos</b><span>C1 1000 µF sitzt vor D1 (LED-Schiene), C4 1000 µF hinter D1 direkt an der ESP-Versorgung. Ohne C4 meldete der ESP beim Einstecken „Unterspannung“.</span></div>
     <div class="key"><b>Schutz am Eingang</b><span>Polyfuse F1 (4 A) und TVS-Diode D2 (5 V) hinter der USB-C-Buchse. Auf der Platine v2 fest, auf dem Breadboard empfohlen.</span></div>
   </div>
 </section>
@@ -223,6 +224,7 @@ footer { font-size: 13px; color: var(--muted); }
       <tr><td>20</td><td>Widerstand R5, Kondensator C3</td><td>22 kΩ, 100 nF</td><td class="num">je 1</td><td>Spannungsteiler und Glättung für den Sensor.</td></tr>
       <tr><td>21</td><td>Mikrofon <span class="tag have">vorhanden</span></td><td>INMP441, rundes Modul Ø 14 mm, 2 × 3 Stifte</td><td class="num">1</td><td>Versorgung nur 3,3 V. Auf dem Breadboard mit 6 Kabeln Buchse–Stecker.</td></tr>
       <tr><td>22</td><td>Klimasensor <span class="tag opt">optional</span></td><td>SHT31-D-Modul, I²C, Adresse 0x44 oder 0x45</td><td class="num">1</td><td>Temperatur und Luftfeuchte in der Weboberfläche. Versorgung nur 3,3 V. Anschlussreihenfolge nach dem Aufdruck des Moduls.</td></tr>
+      <tr><td>23</td><td>Elko C4 <span class="tag opt">empfohlen</span></td><td>1000 µF, ≥ 10 V, radial, Ø 8,2 × 16,7 mm</td><td class="num">1</td><td>Zweiter Elko HINTER D1, direkt an der ESP-Versorgung (+ an die D1-Kathode / VBUS, − an GND). Verhindert die Meldung „Unterspannung“ beim Einstecken. Auf der Platine v2 (neue Gerber) fest eingeplant, bei der alten Platine als Nachrüstung (siehe Anleitung in <a href="platine-v2/">platine-v2</a>).</td></tr>
     </tbody>
   </table>
   </div>
