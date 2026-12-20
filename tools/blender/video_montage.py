@@ -174,7 +174,7 @@ for fc in fcs:
 by = {o.name: o for o in bpy.data.objects}
 GROUPS = [
     ("Boden", ["Boden"] + [f"LED_{i:03d}" for i in range(69)]),
-    ("Platine, USB-C", ["Platine_v2", "Platine_v2_Bauteile", "Platine_v2_C1_Elko", "Platine_v2_J4_Stecker", "USB_C_Platine", "USB_C_Buchse"]),
+    ("Platine, USB-C", ["Platine_v2", "Platine_v2_Bauteile", "Platine_v2_C1_Elko", "Platine_v2_J4_Stecker", "USB_C_Platine", "USB_C_Buchse", "Klima_Deckel", "SHT31_Modul"]),
     ("Leuchtring, Augen, Turm-Inlay", ["Inlay_Leuchtring", "Inlay_Augen_links", "Inlay_Augen_rechts", "Inlay_Turm_hinten"]),
     ("Sockel", ["Sockel"]),
     ("Display, ESP32", ["Display_Gehaeuse", "Display_LCD", "ESP32_C6_Modul", "Display_Deckel", "Display_Bild"]),

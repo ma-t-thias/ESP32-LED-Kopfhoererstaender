@@ -7,7 +7,7 @@ Danach gen_blueprint.py ausfuehren, wenn sich Masse geaendert haben. Bei neuem C
 import bpy, sys, os, math
 from mathutils import Vector, Matrix
 
-STAND = "v39 (17.12.2026)"
+STAND = "v42 (20.12.2026)"
 argv = sys.argv[sys.argv.index("--") + 1:]
 STL, OUT = os.path.abspath(argv[0]), os.path.abspath(argv[1])
 os.makedirs(OUT, exist_ok=True)
@@ -65,6 +65,8 @@ PARTS = {
     "PCB2_Bauteile": ("PCB2_Bauteile.stl", (0.12, 0.12, 0.14, 1), "Bauteile Platine v2 (inkl. INMP441)"),
     "PCB2_C1_Elko": ("PCB2_C1_Elko.stl", (0.15, 0.25, 0.65, 1), "Elko C1 1000 uF"),
     "PCB2_J4_Stecker": ("PCB2_J4_Stecker.stl", (0.9, 0.9, 0.9, 1), "ARGB-Stecker J4"),
+    "Klima_Deckel": ("Klima_Deckel.stl", PLA, "Klima-Deckel v4"),
+    "SHT31_Modul": ("SHT31_Modul.stl", (0.35, 0.15, 0.50, 1), "SHT31-Modul (optional)"),
     "Boden_Diffusor": ("Boden_Diffusor.stl", PLA, "Bodenplatte v12"),
     "TPU_Fuss": ("TPU_Fuss.stl", TPU, "TPU-Fuss (4x)"),
     "ARGB_Blende": ("ARGB_Blende.stl", PLA, "Blende ARGB-Oeffnung (optional)"),
@@ -191,6 +193,8 @@ EXP = [  # Reihenfolge von oben nach unten, Versatz in mm
     ("Inlay_Leuchtring", (0, 0, -45)),
     ("USB_C_Buchse", (125, 20, -70)),
     ("USB_C_Platine", (125, 20, -70)),
+    ("SHT31_Modul", (-125, 10, -35)),
+    ("Klima_Deckel", (-125, 10, -70)),
     ("PCB2_J4_Stecker", (0, 0, -95)),
     ("PCB2_Bauteile", (0, 0, -95)),
     ("PCB2_C1_Elko", (0, 0, -95)),
@@ -205,7 +209,7 @@ show_only([k for k, _ in EXP])
 cam = camera(ISO, w=1600, h=2000, margin=1.0)
 NUM =["Druckplatte", "Auflage", "Inlay_Seite_links", "Inlay_Seite_rechts", "Diffusor", "Saeule", "ESP32_Lid",
        "Display_Gehaeuse", "ESP32_Modul", "Inlay_Turm_hinten", "Sockel_oval", "Inlay_Augen_links", "Inlay_Augen_rechts",
-       "Inlay_Leuchtring", "USB_C_Platine", "PCB2_Platine", "Boden_Diffusor", "TPU_Fuss", "ARGB_Blende"]
+       "Inlay_Leuchtring", "USB_C_Platine", "PCB2_Platine", "Boden_Diffusor", "TPU_Fuss", "ARGB_Blende", "Klima_Deckel"]
 # Nummern rechts in einer Spalte, mit Fuehrungslinie zum Teil (in Kamera-Koordinaten gerechnet)
 M = cam.matrix_world.copy()
 inv = M.inverted()
@@ -276,7 +280,7 @@ with open(os.path.join(OUT, "explosion_gesamt_legende.txt"), "w", encoding="utf-
              "Inlay_Leuchtring": "Inlay_Leuchtring_v7.stl", "USB_C_Platine": "Kaufteil USB-C-Buchsenplatine 20 x 14",
              "PCB2_Platine": "Platine v2 (64 x 52, mit Bauteilen, Elko, INMP441, ARGB-Stecker)", "Boden_Diffusor": "Boden_v12.stl",
              "TPU_Fuss": "TPU_Fuss_4x.stl (4 Stueck, Bild zeigt 1)",
-             "ARGB_Blende": "ARGB_Blende_v1.stl"}
+             "ARGB_Blende": "ARGB_Blende_v1.stl", "Klima_Deckel": "Klima_Deckel_v4.stl"}
     for i, k in leg:
         fh.write(f"{i} | {PARTS[k][2]} | {files[k]}\n")
 
@@ -291,6 +295,8 @@ SOCK = [
     ("Sockel_oval", (0, 0, 40)),
     ("USB_C_Buchse", (115, 20, -15)),
     ("USB_C_Platine", (115, 20, -15)),
+    ("SHT31_Modul", (-125, 10, 0)),
+    ("Klima_Deckel", (-125, 10, -30)),
     ("PCB2_J4_Stecker", (0, 0, -45)),
     ("PCB2_Bauteile", (0, 0, -45)),
     ("PCB2_C1_Elko", (0, 0, -45)),
@@ -308,7 +314,7 @@ HL = (1.0, 0.45, 0.05, 1)
 def TURM(d):                               # Versatz entlang der Turmachse
     return (0, -d * math.sin(math.radians(20)), d * math.cos(math.radians(20)))
 SCHALE = ["ESP32_Modul", "Display_Gehaeuse", "Display_LCD", "ESP32_Lid",
-          "Inlay_Augen_links", "Inlay_Augen_rechts", "Inlay_Turm_hinten"]
+          "Inlay_Augen_links", "Inlay_Augen_rechts", "Inlay_Turm_hinten", "Klima_Deckel", "SHT31_Modul"]
 STEPS = [
     ("schritt_1_boden_platine", ["Boden_Diffusor"], {"PCB2_Platine": (0, 0, 35), "PCB2_Bauteile": (0, 0, 35), "PCB2_C1_Elko": (0, 0, 35), "PCB2_J4_Stecker": (0, 0, 35),
       "USB_C_Platine": (0, -45, 0), "USB_C_Buchse": (0, -45, 0)}),

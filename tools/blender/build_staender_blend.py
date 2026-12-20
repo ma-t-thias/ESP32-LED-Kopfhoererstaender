@@ -1,5 +1,5 @@
 """
-build_staender_blend.py - baut die Blender-Szene des LED-Kopfhoererstaenders (Stand Sockel v27 / Boden v12 / Gesamtansicht v39)
+build_staender_blend.py - baut die Blender-Szene des LED-Kopfhoererstaenders (Stand Sockel v27 / Boden v12 / Gesamtansicht v42)
 
 Aufruf (Blender 4.2+ / 5.x):
     blender --background --python build_staender_blend.py -- [--stl-dir DIR] [--out FILE.blend] [--render FILE.png] [--demo]
@@ -71,6 +71,7 @@ PARTS = [
     ("ESP32_Lid_hochkant_v2.stl", "Display_Deckel", "Tragteile", "PLA_Schwarz"),
     ("ARGB_Blende.stl", "ARGB_Blende", "Tragteile", "PLA_Schwarz"),
     ("TPU_Fuss.stl", "TPU_Fuss_1", "Tragteile", "TPU_Schwarz"),
+    ("Klima_Deckel.stl", "Klima_Deckel", "Tragteile", "PLA_Schwarz"),
     ("Inlay_Leuchtring.stl", "Inlay_Leuchtring", "Inlays", "Fluor_PLA"),
     ("Inlay_Augen_links.stl", "Inlay_Augen_links", "Inlays", "Fluor_PLA"),
     ("Inlay_Augen_rechts.stl", "Inlay_Augen_rechts", "Inlays", "Fluor_PLA"),
@@ -82,6 +83,7 @@ PARTS = [
     ("PCB2_Bauteile.stl", "Platine_v2_Bauteile", "Elektronik", "Bauteil_Schwarz"),
     ("PCB2_C1_Elko.stl", "Platine_v2_C1_Elko", "Elektronik", "Elko_Blau"),
     ("PCB2_J4_Stecker.stl", "Platine_v2_J4_Stecker", "Elektronik", "Stecker_Weiss"),
+    ("SHT31_Modul.stl", "SHT31_Modul", "Elektronik", "PCB_Blau"),
     ("ESP32_Modul.stl", "ESP32_C6_Modul", "Elektronik", "Bauteil_Schwarz"),
     ("Display_LCD.stl", "Display_LCD", "Elektronik", "LCD_Glas"),
     ("USB_C_Platine_v2.stl", "USB_C_Platine", "Elektronik", "PCB_Blau"),
