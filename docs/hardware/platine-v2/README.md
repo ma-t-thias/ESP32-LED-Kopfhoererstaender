@@ -59,7 +59,7 @@ Die Ätzvorlage zeigt die Unterseite von der Bauteilseite aus gesehen, also **ni
 
 | Teil | Wert | Montage |
 |---|---|---|
-| U1 | 74AHCT125 (DIP-14) | Kerbe nach rechts, Pin 1 oben rechts (eckiges Pad). IC-Fassung passt. |
+| U1 | 74AHCT125 (DIP-14) | Kerbe nach rechts, Pin 1 oben rechts (eckiges Pad). IC-Fassung empfohlen: nur die Fassung einlöten, das IC bleibt steckbar (im CAD berücksichtigt, IC-Oberkante ca. 8 mm über der Platine). |
 | C4 | 1000 µF / 10 V, Elko Ø 8,2 × 16,7 mm, Raster 3,5 | **liegend** links oben neben D1, Körper nach unten (−y). Plus ins eckige Pad (rechts), Minus links. Direkt an der ESP-Versorgung hinter D1. Bein-Enden 1 mm lang lassen, Körper flach auf die Platine legen. |
 | C1 | 1000 µF / 10 V, Elko Ø 8,2 × 16,7 mm, Raster 3,5 | **liegend** links, Körper nach oben (Richtung LED-Anschluss). Plus ins eckige Pad. |
 | C2 | 100 nF Keramik, Raster 5,08 | neben U1 Pin 14 |

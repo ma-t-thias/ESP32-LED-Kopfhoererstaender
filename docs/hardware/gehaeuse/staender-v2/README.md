@@ -35,7 +35,7 @@ Weitere Unterlagen:
 | 17 | Bodenplatte | `Boden_v12.stl` |
 | 18 | TPU-Fuß (4×) | `TPU_Fuss_4x.stl` |
 | 19 | Blende für die ARGB-Öffnung (optional) | `ARGB_Blende_v1.stl` |
-| ohne Nr. | Deckel der Kammer für den Klimasensor SHT31 (immer einsetzen, Sensor optional, [Abschnitt 5](#5-optional-raumklima-sensor-sht31)) | `Klima_Deckel_v3.stl` |
+| ohne Nr. | Deckel der Kammer für den Klimasensor SHT31 (immer einsetzen, Sensor optional, [Abschnitt 5](#5-optional-raumklima-sensor-sht31)) | `Klima_Deckel_v4.stl` |
 
 Der Sockel allein, auseinandergezogen:
 
