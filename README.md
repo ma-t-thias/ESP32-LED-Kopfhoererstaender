@@ -116,6 +116,8 @@ Beim ersten Start erzeugt der Ständer ein eigenes, zufälliges Passwort aus 8 Z
 - **Nachtmodus** (Einstellungen → Nachtmodus): Im Zeitfenster *Von*–*Bis* (z. B. 22:00–07:00, auch über Mitternacht) leuchtet der Ständer höchstens mit der gewählten Nacht-Helligkeit (Aus, 5 %, 15 % oder 30 %) und dimmt beim Beginn langsam herunter (ca. 10 s). Nach dem Zeitfenster gilt wieder die normale Helligkeit. Sind *Von* und *Bis* gleich, ist der Nachtmodus wirkungslos. Solange der Ständer nach dem Einschalten die Uhrzeit noch nicht kennt (höchstens 30 s), leuchtet er bei eingeschaltetem Nachtmodus vorsichtshalber nur mit der Nacht-Helligkeit. Die Uhrzeit holt sich der Ständer per NTP aus dem Internet (Zeitzone in `config.h`, `TIMEZONE`); ohne Internet bleibt der Nachtmodus wirkungslos. Die Weboberfläche zeigt die Uhrzeit des Ständers zur Kontrolle.
 - **Kopfhörer-Erkennung** (Einstellungen → Kopfhörer, nur mit [Platine v2](docs/hardware/platine-v2/) und FSR-Drucksensor in der Auflage): Mit „Ohne Kopfhörer dimmen“ dimmt der Ständer 2 s nach dem Abnehmen langsam auf die gewählte Helligkeit (Aus, 10 %, 30 % oder 50 %) und leuchtet normal, sobald der Kopfhörer wieder aufliegt. Ab Werk aus, weil ein Ständer ohne Sensor sonst immer gedimmt wäre. Die Weboberfläche zeigt den Messwert des Sensors (mV) zum Prüfen; die Schwellen (`HP_ON_MV`, `HP_OFF_MV`) stehen in `config.h`. Drückt die Abdeckung schon ohne Kopfhörer auf den Sensor (Verspannung), Kopfhörer abnehmen und **„Ohne Kopfhörer nullen“** tippen: Der jetzige Messwert wird als Nullpunkt gespeichert und immer abgezogen (höchstens `HP_ZERO_MAX_MV` = 1500 mV). „Nullpunkt löschen“ setzt ihn auf 0 zurück.
 - **Raumklima** (Einstellungen → Raumklima, nur mit optionalem SHT31-D-Sensor am 1,9-Zoll-Board): zeigt Temperatur und Luftfeuchte, klein auch auf der Startseite des Displays über der LED-Vorschau. Die Firmware sucht den Sensor selbst (I²C-Adresse 0x44 oder 0x45, alle 30 s) und misst alle 5 s. Ohne Sensor sind Gruppe und Displayzeile ausgeblendet und alles läuft wie bisher. Weicht die Temperatur von einem Vergleichsthermometer ab, stellt man sie mit **Abgleich** in Schritten von 0,5 °C (höchstens ±10 °C) nach, die Luftfeuchte wird passend umgerechnet. Anschluss nur an **3,3 V**: [Schaltplan](docs/hardware/schaltung.html), Einbau: [Ständer v2](docs/hardware/gehaeuse/staender-v2/README.md#5-optional-raumklima-sensor-sht31).
+  - **Verlauf:** Die Weboberfläche zeigt Temperatur und Luftfeuchte als zwei Kurven, umschaltbar zwischen 1 h (ein Wert je Minute) und 24 h (ein Wert je 5 Minuten). Zeigen oder Tippen auf eine Kurve nennt Uhrzeit und Wert. „Verlauf als CSV exportieren“ lädt den gewählten Zeitraum als Datei für Excel herunter (Semikolon, Dezimalkomma). Am Display öffnet Tippen auf die Klimazeile die Verlaufsseite, dort wählt Tippen links 1 h und rechts 24 h, das X schließt sie (sonst von selbst nach 60 s).
+  - Die Werte liegen nur im Arbeitsspeicher (rund 1,4 KB) und sind nach einem Neustart oder Update weg. Lücken in der Kurve bedeuten, dass der Sensor in dieser Zeit nicht geantwortet hat oder ein Selbsttest lief.
 - **Anzeige drehen** (Einstellungen): 0° und 180° ergeben Hochformat, 90° und 270° Querformat, passend zur Gehäusevariante. Die Anzeige ordnet sich selbst neu an.
 
 Alle Einstellungen werden etwa 3 Sekunden nach der letzten Änderung gespeichert und nach einem Neustart wiederhergestellt.
@@ -200,7 +202,7 @@ Der Ständer kann sich per Matter über WLAN in Apple Home einbinden, ebenso in 
 3. In der Home-App *Gerät hinzufügen* wählen und den QR-Code scannen, oder unter *Weitere Optionen* den Code eingeben. iPhone und Ständer müssen im selben WLAN sein.
 4. Die Home-App warnt vor einem nicht zertifizierten Gerät. Mit *Trotzdem hinzufügen* geht es weiter.
 
-In der Home-App lassen sich Ein/Aus, Helligkeit, Farbe und Weißton steuern, also auch per Siri und in Automationen. Wählt man dort eine Farbe, wechselt der Ständer auf den Effekt *Einfarbig*. Effekte und Presets kennt Matter nicht, die bleiben in der Weboberfläche. Änderungen aus der Weboberfläche zeigt die Home-App sofort an. *Kopplung entfernen* in der Weboberfläche löscht die Matter-Daten, danach lässt sich neu koppeln.
+In der Home-App lassen sich Ein/Aus, Helligkeit, Farbe und Weißton steuern, also auch per Siri und in Automationen. Wählt man dort eine Farbe, wechselt der Ständer auf den Effekt *Einfarbig*. Effekte und Presets kennt Matter nicht, die bleiben in der Weboberfläche. Änderungen aus der Weboberfläche zeigt die Home-App sofort an, nach einem Neustart des Ständers aber erst, wenn sie sich wieder verbunden hat. Das kann einige Minuten dauern (`matterSubs` in `/api/state`: 0 = noch nicht verbunden). Mit dem optionalen Klimasensor meldet der Ständer auch Temperatur und Luftfeuchte als eigene Sensoren, mit dem eingestellten Abgleich, höchstens einmal pro Minute und nur ab 0,1 °C bzw. 1 % Änderung (Ausfall und Wiederkehr des Sensors sofort). Der Sensor muss dafür beim Einschalten stecken: Nach dem Einstecken den Ständer neu starten. Einen Verlauf über Matter gibt es nicht, den zeigt die Weboberfläche. Tauchen die Sensoren bei einem schon gekoppelten Ständer nicht auf, die Kopplung entfernen und neu koppeln. *Kopplung entfernen* in der Weboberfläche löscht die Matter-Daten, danach lässt sich neu koppeln.
 
 **Grenzen des Prototyps:** Er nutzt die Test-Zugangsdaten aus dem Arduino-Core: Hersteller-ID `0xFFF1` und auf jedem Gerät derselbe Koppel-Code. Für den Verkauf braucht es:
 - eine Mitgliedschaft in der Connectivity Standards Alliance (CSA) mit eigener Hersteller-ID,
@@ -240,6 +242,8 @@ Der Schalter **PC-Sync** gilt auch für USB, auf dem Display steht dann „PC-Sy
 ## Stromgrenze
 
 Die Firmware begrenzt die Helligkeit so, dass der berechnete Strom die eingestellte Grenze nicht überschreitet. Startwert ist 2400 mA (`include/config.h`), passend zum USB-C-Netzteil 5 V / 3 A. Farbige Effekte laufen damit in voller Helligkeit, nur Vollweiß auf allen LEDs wird gedimmt. War schon ein anderer Wert gespeichert, stellst du ihn in der Weboberfläche auf 2400 mA. Mit einem stärkeren Netzteil (z. B. USB-C PD 12 V und Step-down auf 5 V / 6 A) kannst du auf etwa 85 % von dessen Strom erhöhen.
+
+Nach dem Einstecken bleiben die LEDs dunkel, bis das WLAN verbunden ist (ohne WLAN höchstens 10 Sekunden), und werden dann langsam heller. So fallen der WLAN-Start und der Strom der LEDs normalerweise nicht zusammen. Auch die WLAN-Sendeleistung ist etwas gesenkt (15 statt rund 20 dBm, `WIFI_TX_POWER` in `include/config.h`), das macht die Stromspitzen kleiner. Reicht der Empfang nicht, dort wieder erhöhen. An einem PC-Anschluss kann der Ständer beim Einstecken trotzdem zweimal starten, danach läuft er normal.
 
 ## Selbsttest und Seriennummer (Fertigung)
 
@@ -297,6 +301,7 @@ Alle Anfragen, die etwas ändern (POST), brauchen das Gerätepasswort im Kopf `X
 | POST | `/api/update?t=&size=` | Firmware-Update: Formular-Upload einer `.bin` (Name mit `_LCD19_`/`_LCD13_`), nur nach Erlauben, danach Neustart |
 | GET | `/api/live` | aktuelle LED-Farben als Hex-Text, 6 Zeichen je LED |
 | GET | `/api/mic` | Mikrofon: `ok` (liefert Daten), `lvl` (Pegel 0–255), `b` (8 Bänder 63 Hz…15 kHz, je 0–255); nur aktiv, solange der Effekt „Musik“ läuft |
+| GET | `/api/climate?h=1` | Verlauf des Klimasensors, `h=1` oder `h=24`: `step` (Sekunden je Wert), `max` (Plätze), `age` (Sekunden seit dem Ende des neuesten Werts), `t` und `h` (Zehntelgrad und Zehntelprozent, ältester Wert zuerst, `null` = Lücke) |
 | GET/POST | `/api/presets` | Presets als JSON (POST-Feld `data`) |
 | GET | `/json`, `/json/si`, `/json/info`, `/json/state`, `/json/eff`, `/json/pal`, `/presets.json` | WLED-kompatible Abfrage |
 | POST | `/json/state` | WLED-kompatibel setzen: `on`, `bri`, `ps`, `udpn.recv`, `seg` mit `col`, `fx`, `sx`, `ix`, `pal` |
@@ -319,7 +324,7 @@ Der Ständer lässt sich in Blender als 3D-Modell anzeigen, mit jeder der 144 LE
 | `src/net.cpp` | WLAN, Einrichtungs-WLAN, Webserver, mDNS, OTA, Firmware-Update per Weboberfläche |
 | `src/realtime.cpp` | PC-Sync: Empfang von DDP, E1.31 und WLED-UDP, Adalight über USB, Textbefehle über USB |
 | `src/wled_api.cpp` | WLED-kompatible JSON-Schnittstelle für Home Assistant und WLED-App |
-| `src/matter_dev.cpp` | Matter-Lampe für Apple Home & Co., Koppel-Code und QR-Inhalt |
+| `src/matter_dev.cpp` | Matter-Lampe und Klimawerte für Apple Home & Co., Koppel-Code und QR-Inhalt |
 | `src/sensors.cpp` | Platine v2: Kopfhörer-Erkennung (FSR an GPIO0) und I2S-Mikrofon für den Effekt „Musik“ mit Spektrum für die Weboberfläche |
 | `src/argb_in.cpp` | ARGB-Eingang: liest das Mainboard-Signal per RMT an GPIO23 mit |
 | `web/index.html` | Weboberfläche (Quelle) |

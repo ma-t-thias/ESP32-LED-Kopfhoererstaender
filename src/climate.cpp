@@ -75,12 +75,62 @@ bool readResult() {
 
 // Saettigungsdampfdruck nach Magnus (nur das Verhaeltnis zaehlt, daher ohne Vorfaktor)
 float satPressure(float t) { return expf(17.62f * t / (243.12f + t)); }
+float corrected(float hum, float temp) {
+  return constrain(hum * satPressure(temp) / satPressure(temp + offset), 0.0f, 100.0f);
+}
+
+// Verlauf: Ringpuffer mit Mittelwerten. Gespeichert wird ohne Abgleich, damit er auch fuer alte Werte gilt.
+struct Sample {
+  int16_t t;   // Hundertstelgrad, GAP = kein Messwert in diesem Abschnitt
+  uint16_t h;  // Zehntelprozent
+};
+constexpr int16_t GAP = INT16_MIN;
+Sample hourBuf[60], dayBuf[288];
+struct Track {
+  Sample *buf;
+  uint16_t cap, step;  // Plaetze, Sekunden je Wert
+  uint16_t head = 0, count = 0, n = 0;
+  int32_t sumT = 0, sumH = 0;
+  uint32_t since = 0;  // Beginn des laufenden Abschnitts
+  Track(Sample *b, uint16_t c, uint16_t s) : buf(b), cap(c), step(s) {}
+};
+Track tracks[] = {{hourBuf, 60, 60}, {dayBuf, 288, 300}};
+bool recording = false;  // ab dem ersten Messwert, damit ohne Sensor nichts laeuft
+uint16_t version = 0;
+
+void record() {
+  if (!recording) {
+    recording = true;
+    for (Track &k : tracks) k.since = millis();
+  }
+  for (Track &k : tracks) {
+    k.sumT += lroundf(rawTemp * 100);
+    k.sumH += lroundf(rawHum * 10);
+    k.n++;
+  }
+}
+
+// Abgelaufene Abschnitte ablegen; auch mehrere auf einmal, z. B. nach dem Selbsttest
+void store(uint32_t now) {
+  if (!recording) return;
+  for (Track &k : tracks) {
+    while (now - k.since >= k.step * 1000UL) {
+      k.buf[k.head] = k.n ? Sample{(int16_t)(k.sumT / k.n), (uint16_t)(k.sumH / k.n)} : Sample{GAP, 0};
+      k.head = (k.head + 1) % k.cap;
+      if (k.count < k.cap) k.count++;
+      k.sumT = k.sumH = k.n = 0;
+      k.since += k.step * 1000UL;
+      version++;
+    }
+  }
+}
 }  // namespace
 
 void begin() { probe(); }
 
 void loop() {
   uint32_t now = millis();
+  store(now);
   if (!addr) {
     if (now - lastAt >= PROBE_EVERY_MS) probe();
     return;
@@ -91,6 +141,7 @@ void loop() {
       fails = 0;
       valid = true;
       waiting = false;
+      record();
     } else {
       fail();
     }
@@ -104,10 +155,29 @@ void loop() {
 }
 
 bool available() { return addr != 0 && valid; }
-void setOffset(int8_t tenths) { offset = tenths / 10.0f; }
+void setOffset(int8_t tenths) {
+  offset = tenths / 10.0f;
+  version++;
+}
 float tempC() { return rawTemp + offset; }
 // Warme Luft am Sensor hat eine kleinere relative Feuchte als die Raumluft: beim Abgleich mit umrechnen
-float humidity() { return constrain(rawHum * satPressure(rawTemp) / satPressure(rawTemp + offset), 0.0f, 100.0f); }
+float humidity() { return corrected(rawHum, rawTemp); }
+
+uint16_t historyMax(Range r) { return tracks[r].cap; }
+uint16_t historyCount(Range r) { return tracks[r].count; }
+uint16_t historyStep(Range r) { return tracks[r].step; }
+uint32_t historyAge(Range r) { return recording ? (millis() - tracks[r].since) / 1000 : 0; }
+bool historyAt(Range r, uint16_t ago, float &temp, float &hum) {
+  const Track &k = tracks[r];
+  if (ago >= k.count) return false;
+  const Sample &s = k.buf[(k.head + k.cap - 1 - ago) % k.cap];
+  if (s.t == GAP) return false;
+  float t = s.t / 100.0f;
+  temp = t + offset;
+  hum = corrected(s.h / 10.0f, t);
+  return true;
+}
+uint16_t historyVersion() { return version; }
 }  // namespace climate
 
 #else  // altes Board ohne I2C-Bus
@@ -117,6 +187,12 @@ void begin() {}
 void loop() {}
 bool available() { return false; }
 void setOffset(int8_t) {}
+uint16_t historyMax(Range) { return 0; }
+uint16_t historyCount(Range) { return 0; }
+uint16_t historyStep(Range) { return 0; }
+uint32_t historyAge(Range) { return 0; }
+bool historyAt(Range, uint16_t, float &, float &) { return false; }
+uint16_t historyVersion() { return 0; }
 float tempC() { return 0; }
 float humidity() { return 0; }
 }  // namespace climate

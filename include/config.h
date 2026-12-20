@@ -143,6 +143,9 @@
 #define HOSTNAME "led-kopfhoerer"          // erreichbar als http://led-kopfhoerer.local
 #define SETUP_AP_SSID "LED-Kopfhoerer-Setup"  // offenes WLAN fuer die Ersteinrichtung
 #define WIFI_CONNECT_TIMEOUT_MS 20000
+// Sendeleistung etwas unter dem Maximum (rund 20 dBm): kleinere Stromspitzen, sonst flackert das Display
+// bei knapper Versorgung. Bei zu wenig Reichweite wieder erhoehen, z. B. WIFI_POWER_19_5dBm.
+#define WIFI_TX_POWER WIFI_POWER_15dBm
 
 // OTA-Update ueber WLAN (PlatformIO: upload_protocol = espota).
 // Leer lassen = OTA aus. Eigenes Passwort am besten in include/secrets.h

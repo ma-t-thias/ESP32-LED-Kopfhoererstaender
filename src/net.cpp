@@ -208,6 +208,7 @@ String stateJson() {
   j += ",\"matterAvail\":" + String(matterdev::available() ? "true" : "false");
   j += ",\"matter\":" + String(s.matterEnabled ? "true" : "false");
   j += ",\"matterPaired\":" + String(matterdev::paired() ? "true" : "false");
+  if (matterdev::paired()) j += ",\"matterSubs\":" + String(matterdev::subscriptions());
   if (matterdev::started() && !matterdev::paired()) j += ",\"matterCode\":\"" + matterdev::manualCode() + "\"";
   j += ",\"argbBlocked\":" + String(argb::blocked() ? "true" : "false");
   bool aura = s.argbEnabled && argb::active();
@@ -217,6 +218,23 @@ String stateJson() {
   j += ",\"liveSrc\":\"" + String(live ? src : "") + "\"";
   j += "}";
   return j;
+}
+
+// Verlauf des Klimasensors, aeltester Wert zuerst, in Zehnteln (Grad und Prozent), null = Luecke
+String climateJson(climate::Range r) {
+  uint16_t n = climate::historyCount(r);
+  String t, h;
+  t.reserve(n * 5 + 8);
+  h.reserve(n * 5 + 8);
+  for (uint16_t i = n; i-- > 0;) {
+    float temp, hum;
+    bool ok = climate::historyAt(r, i, temp, hum);
+    t += ok ? String(lroundf(temp * 10)) : String("null");
+    h += ok ? String(lroundf(hum * 10)) : String("null");
+    if (i) t += ',', h += ',';
+  }
+  return "{\"step\":" + String(climate::historyStep(r)) + ",\"max\":" + String(climate::historyMax(r)) + ",\"age\":" +
+         String(climate::historyAge(r)) + ",\"t\":[" + t + "],\"h\":[" + h + "]}";
 }
 
 // Platz fuer eine neue Firmware: Groesse des freien App-Slots (0 = kein OTA-Slot)
@@ -261,10 +279,15 @@ long argInt(const char *name, long lo, long hi, bool &present) {
   return constrain(v, lo, hi);
 }
 
+void limitTxPower() {  // erst nach dem Start von STA oder AP moeglich
+  if (!WiFi.setTxPower(WIFI_TX_POWER)) Serial.println("WLAN-Sendeleistung nicht gesetzt");
+}
+
 void startSetupAp() {
   if (setupAp) return;
   WiFi.mode(hasCredentials ? WIFI_AP_STA : WIFI_AP);
   WiFi.softAP(SETUP_AP_SSID);
+  limitTxPower();
   dns.start(53, "*", WiFi.softAPIP());
   setupAp = true;
   Serial.printf("Einrichtungs-WLAN \"%s\" aktiv, Adresse %s\n", SETUP_AP_SSID, WiFi.softAPIP().toString().c_str());
@@ -574,6 +597,7 @@ void begin(LedState &state, ChangeHandler onChange) {
   WiFi.setHostname(HOSTNAME);
   if (hasCredentials) {
     WiFi.mode(WIFI_STA);
+    limitTxPower();
     // Wie bei WLED: kein WLAN-Stromsparen. Mit Modem-Sleep brechen bei manchen Routern
     // Verbindungen ab, und UDP-Pakete (PC-Sync) kommen verzoegert an.
     WiFi.setSleep(false);
@@ -599,6 +623,9 @@ void begin(LedState &state, ChangeHandler onChange) {
       j += String(b[i]);
     }
     server.send(200, "application/json", j + "]}");
+  });
+  server.on("/api/climate", HTTP_GET, []() {  // Verlauf: h=1 (Standard) oder h=24
+    server.send(200, "application/json", climateJson(server.arg("h") == "24" ? climate::DAY : climate::HOUR));
   });
   server.on("/api/presets", HTTP_GET, []() { server.send(200, "application/json", settings::loadPresets()); });
   server.on("/api/presets", HTTP_POST, prot(handleSavePresets));

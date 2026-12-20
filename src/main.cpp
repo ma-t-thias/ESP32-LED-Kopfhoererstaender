@@ -26,6 +26,12 @@ LedState state;
 
 constexpr uint32_t FRAME_MS = 16;       // ca. 60 Bilder pro Sekunde
 constexpr uint8_t FADE_STEP = 8;        // weiches Ein-/Ausschalten
+// Nach dem Einschalten bleiben die LEDs dunkel, bis das WLAN steht, und werden dann langsam heller:
+// WLAN-Aufbau und LEDs gleichzeitig koennen die Versorgung einbrechen lassen, dann startet der ESP neu.
+constexpr uint32_t LED_HOLD_MIN_MS = 3000;   // mit Einrichtungs-WLAN
+constexpr uint32_t LED_HOLD_MAX_MS = 10000;  // ohne WLAN spaetestens dann
+constexpr uint32_t SOFT_START_MS = 35000;    // so lange langsam: erst nach 30 s endet die Nacht-Vorsicht (siehe unten)
+bool ledHold = true;
 uint8_t outputLevel = 0;                // tatsaechliche Helligkeit, laeuft auf Zielwert zu
 uint32_t lastFrame = 0;
 
@@ -246,7 +252,21 @@ void loop() {
     if (night) target = min(target, state.nightBri);
     if (away) target = min(target, state.hpBri);
     if (!state.on) target = 0;
-    if ((night || away) && outputLevel > target && state.on) {  // sanft herunterdimmen statt schnell ausblenden
+    if (ledHold) {
+      display::NetInfo i = net::info();
+      ledHold = !i.connected && !(i.setupAp && now >= LED_HOLD_MIN_MS) && now < LED_HOLD_MAX_MS;
+    }
+    if (ledHold) target = 0;
+    // Nur wenn Nacht oder "Kopfhoerer weg" gerade beginnt, sanft herunterdimmen statt schnell ausblenden.
+    // Wer selbst dimmt (Web, Display, Apple Home), soll es sofort sehen.
+    static bool slowDim = false, wasNight = false, wasAway = false;
+    static uint8_t wasBri = 0;
+    if ((night && !wasNight) || (away && !wasAway)) slowDim = true;
+    if (state.brightness != wasBri || outputLevel <= target || !state.on) slowDim = false;
+    wasNight = night;
+    wasAway = away;
+    wasBri = state.brightness;
+    if (slowDim) {
       static uint32_t lastDim = 0;
       if (now - lastDim >= 40) {
         lastDim = now;
@@ -254,7 +274,7 @@ void loop() {
       }
       target = outputLevel;
     }
-    if (outputLevel < target) outputLevel = min<int>(target, outputLevel + FADE_STEP);
+    if (outputLevel < target) outputLevel = min<int>(target, outputLevel + (now < SOFT_START_MS ? 1 : FADE_STEP));
     else if (outputLevel > target) outputLevel = max<int>(target, outputLevel - FADE_STEP);
     FastLED.setBrightness(outputLevel);
     FastLED.show();

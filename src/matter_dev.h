@@ -16,6 +16,8 @@ bool available();
 void begin(const LedState &s);
 bool started();
 bool paired();
+// Aktive Abos (Home-Zentralen, die Aenderungen mitbekommen). 0 = die Home-App zeigt alte Werte.
+uint8_t subscriptions();
 // Uebernimmt Befehle aus Apple Home in den Zustand und meldet lokale Aenderungen
 // (Weboberflaeche, Taster) zurueck. true = Zustand wurde von Matter geaendert.
 bool loop(LedState &s, bool &effectChanged);

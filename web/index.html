@@ -19,7 +19,7 @@
 :root{
   --bg:#f2f2f7; --glass:rgba(255,255,255,.66); --glass-hi:rgba(255,255,255,.9);
   --fg:#1c1c1e; --muted:#6e6e73; --sep:rgba(60,60,67,.16); --fill:rgba(120,120,128,.14);
-  --green:#34c759; --red:#ff3b30; --orange:#ff9500; --tint:#007aff;
+  --green:#34c759; --red:#ff3b30; --orange:#ff9500; --tint:#007aff; --temp:#c93400;
   --acc:#ff7800; --on-acc:#fff; --g1:#ff7800; --g2:#0050ff; --seg-on:#fff;
   --shadow:0 1px 1px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.07),0 24px 60px rgba(0,0,0,.06);
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
@@ -29,11 +29,11 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#000; --glass:rgba(30,30,32,.62); --glass-hi:rgba(255,255,255,.08);
   --fg:#f5f5f7; --muted:#98989f; --sep:rgba(84,84,88,.55); --fill:rgba(118,118,128,.24);
-  --green:#30d158; --red:#ff453a; --orange:#ff9f0a; --tint:#0a84ff; --seg-on:#636366; --shadow:0 1px 0 rgba(255,255,255,.06) inset,0 20px 50px rgba(0,0,0,.5); color-scheme:dark;}}
+  --green:#30d158; --red:#ff453a; --orange:#ff9f0a; --tint:#0a84ff; --temp:#d9822b; --seg-on:#636366; --shadow:0 1px 0 rgba(255,255,255,.06) inset,0 20px 50px rgba(0,0,0,.5); color-scheme:dark;}}
 :root[data-theme="dark"]{
   --bg:#000; --glass:rgba(30,30,32,.62); --glass-hi:rgba(255,255,255,.08);
   --fg:#f5f5f7; --muted:#98989f; --sep:rgba(84,84,88,.55); --fill:rgba(118,118,128,.24);
-  --green:#30d158; --red:#ff453a; --orange:#ff9f0a; --tint:#0a84ff; --seg-on:#636366; --shadow:0 1px 0 rgba(255,255,255,.06) inset,0 20px 50px rgba(0,0,0,.5); color-scheme:dark;}
+  --green:#30d158; --red:#ff453a; --orange:#ff9f0a; --tint:#0a84ff; --temp:#d9822b; --seg-on:#636366; --shadow:0 1px 0 rgba(255,255,255,.06) inset,0 20px 50px rgba(0,0,0,.5); color-scheme:dark;}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{font-size:100%}
 @supports (font:-apple-system-body) and (-webkit-touch-callout:none){html{font:-apple-system-body}} /* Dynamic Type nur auf iPhone/iPad, am Mac wäre es 13 px */
@@ -162,6 +162,16 @@ input[type=range]:disabled{opacity:.35;cursor:default}
 .switch[aria-checked="true"]{background:var(--green)}
 .switch[aria-checked="true"]::after{transform:translateX(20px)}
 .li.btn:active{background:var(--fill)}
+/* Verlauf Raumklima: zwei Kurven mit eigener Skala */
+.cv{margin:0;display:grid;gap:4px}
+.cv figcaption{display:flex;justify-content:space-between;gap:12px;font-size:.875rem;font-variant-numeric:tabular-nums}
+.cv figcaption span+span{color:var(--muted)}
+.cv.old{opacity:.35}
+.cv svg{display:block;width:100%;height:112px;touch-action:pan-y;border-radius:8px}
+.cv text{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+.cv .g{stroke:var(--sep)}.cv .x{stroke:var(--muted);visibility:hidden}
+.cv path{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.cv circle{stroke:var(--bg);stroke-width:2;visibility:hidden}
 .spec{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;align-items:end;height:110px}
 .spec i{display:block;height:3%;border-radius:5px;background:linear-gradient(to top,var(--tint),var(--green));transition:height .1s linear}
 .specL{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;color:var(--muted);font-size:0.6875rem;text-align:center;font-variant-numeric:tabular-nums}
@@ -296,9 +306,14 @@ input[type=number]{width:90px;min-height:44px;text-align:right;border:0;backgrou
     <section class="glass list">
      <div class="li"><span>Temperatur</span><span class="val" id="climT"></span></div>
      <div class="li"><span>Luftfeuchte</span><span class="val" id="climH"></span></div>
+     <div class="li stack"><span id="climRL">Verlauf</span><div class="seg" id="climR" role="group" aria-labelledby="climRL"></div>
+      <figure class="cv"><figcaption><span>Temperatur</span><span aria-live="polite"></span></figcaption><svg id="climCT" role="img" tabindex="0"></svg></figure>
+      <figure class="cv"><figcaption><span>Luftfeuchte</span><span aria-live="polite"></span></figcaption><svg id="climCH" role="img" tabindex="0"></svg></figure>
+     </div>
+     <button class="li btn tint" id="climCsv" type="button">Verlauf als CSV exportieren</button>
      <div class="li"><span>Abgleich</span><div class="stepper" role="group" aria-label="Abgleich der Temperatur"><button id="climDn" type="button" aria-label="0,5 Grad weniger">−</button><button id="climUp" type="button" aria-label="0,5 Grad mehr">+</button></div><small id="climO" aria-live="polite"></small></div>
     </section>
-    <p class="foot">Der Sensor sitzt am Ständer und misst durch die Wärme von LEDs und Display oft etwas zu hoch. Vergleiche nach etwa einer Stunde Betrieb mit einem Thermometer daneben und gleiche den Unterschied aus. Die Luftfeuchte wird passend umgerechnet.</p>
+    <p class="foot">Der Sensor sitzt am Ständer und misst durch die Wärme von LEDs und Display oft etwas zu hoch. Vergleiche nach etwa einer Stunde Betrieb mit einem Thermometer daneben und gleiche den Unterschied aus. Die Luftfeuchte wird passend umgerechnet. Den Verlauf merkt sich der Ständer nur, solange er Strom hat.</p>
    </div>
    <div class="group" id="hpGroup" hidden><h2>Kopfhörer</h2>
     <section class="glass list">
@@ -549,6 +564,8 @@ const api = DEMO ? {
  wifiReset: async () => 'In der Vorschau passiert hier nichts.',
  matterUnpair: async () => 'In der Vorschau passiert hier nichts.',
  presets: async () => null, savePresets: async () => {}, live: null,
+ climate: async h => { const n=h===24?288:60, a=[...Array(n).keys()], off=(demoState.climOff+15)/10; return {step:h===24?300:60,max:n,age:20,
+  t:a.map(i=>h===24&&i>90&&i<100?null:Math.round((21.4+off+(h===24?1.6:.5)*Math.sin((i-n)/n*6.28)+.08*Math.sin(i*2.1))*10)), h:a.map(i=>h===24&&i>90&&i<100?null:Math.round((46-(h===24?7:3)*Math.sin((i-n)/n*6.28)+.3*Math.sin(i*1.7))*10))}; },
  mic: async () => { const t=performance.now()/1000, beat=Math.max(0,1-(t%0.5)*3); return {ok:true,lvl:Math.round(120+beat*110),b:[0,1,2,3,4,5,6,7].map(i=>Math.round(Math.max(0,Math.min(255,(i<2?beat*230:0)+90+60*Math.sin(t*3+i)-i*12))))}; }
 } : {
  info: () => fetch('/api/info',{signal:to()}).then(r=>r.json()),
@@ -559,6 +576,7 @@ const api = DEMO ? {
  presets: () => fetch('/api/presets').then(r=>r.text()).then(t=>t?JSON.parse(t):null),
  savePresets: list => fetch('/api/presets',{method:'POST',body:new URLSearchParams({data:JSON.stringify(list)})}),
  mic: () => fetch('/api/mic',{signal:to()}).then(r=>r.json()),
+ climate: h => fetch('/api/climate?h='+h,{signal:to()}).then(r=>r.json()),
  live: () => fetch('/api/live').then(r=>r.text()).then(t=>{ const a=[]; for(let i=0;i+5<t.length;i+=6) a.push(hex2rgb('#'+t.substr(i,6))); return a; })
 };
 
@@ -816,13 +834,64 @@ function pollMic(){ const vis=ready && view==='licht' && !$('micGroup').hidden &
   $('micHint').textContent=m.ok?`Pegel ${Math.round((m.lvl||0)/2.55)} %`:(st.on?'Mikrofon liefert keine Daten':'LEDs sind aus, Mikrofon ruht'); })
  .catch(()=>{}).finally(()=>setTimeout(pollMic,120)); }
 for(let i=0;i<8;i++) $('spec').appendChild(document.createElement('i'));
+// ---------- Verlauf Raumklima ----------
+let climH=1, climData=null, climAt=0, climSel=null, climBusy=0;
+// Liefert die geladenen Daten (mit Bereich und Ladezeit) oder null; gezeichnet wird nur der noch gewählte Bereich
+function climLoad(){ const range=climH; climAt=Date.now(); climBusy++; return api.climate(range).then(r=>{ const d={...r,range,now:Date.now()}; if(range===climH){ climData=d; climDraw(); } return d; }).catch(()=>null).finally(()=>climBusy--); }
+function climDraw(){ const d=climData; if(!d) return;
+ document.querySelectorAll('.cv').forEach(f=>f.classList.toggle('old',d.range!==climH));
+ const span=d.max*d.step*1000, hm=t=>new Date(t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+ // Zeitpunkt = Mitte des Abschnitts; ganz rechts der aktuelle Messwert
+ const row=(a,live)=>a.map((v,i)=>({t:d.now-(d.age+(a.length-1-i+.5)*d.step)*1000, v:v===null?null:v/10})).concat({t:d.now,v:live}).filter(p=>p.t>=d.now-span);
+ [['climCT',row(d.t,st.temp),2,'var(--temp)',deg,'Temperatur'],['climCH',row(d.h,st.hum),10,'var(--tint)',v=>Math.round(v)+' %','Luftfeuchte']].forEach(([id,pts,minSpan,color,fmt,name])=>{
+  const svg=$(id), W=svg.clientWidth; if(!W) return;
+  const H=112, L=2, R=W-52, T=8, B=H-20, vs=pts.filter(p=>p.v!==null).map(p=>p.v), min=Math.min(...vs), max=Math.max(...vs);
+  let lo=min, hi=max; if(hi-lo<minSpan){ const m=(lo+hi)/2; lo=m-minSpan/2; hi=m+minSpan/2; }
+  const X=t=>L+(t-(d.now-span))/span*(R-L), Y=v=>B-(v-lo)/(hi-lo)*(B-T);
+  let path='', pen=false; pts.forEach(p=>{ if(p.v===null){ pen=false; return; } path+=(pen?'L':'M')+X(p.t).toFixed(1)+' '+Y(p.v).toFixed(1); pen=true; });
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=[lo,(lo+hi)/2,hi].map(v=>`<line class="g" x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${W}" y="${Y(v)+4}" text-anchor="end">${fmt(v)}</text>`).join('')
+   +`<text x="${L}" y="${H-4}">${hm(d.now-span)}</text><text x="${(L+R)/2}" y="${H-4}" text-anchor="middle">${hm(d.now-span/2)}</text><text x="${R}" y="${H-4}" text-anchor="end">jetzt</text>`
+   +`<path d="${path}" style="stroke:${color}"/><line class="x" y1="${T}" y2="${B}"/><circle r="5" style="fill:${color}"/>`;
+  const note=svg.parentNode.querySelector('figcaption span+span'), range=`${fmt(min)} bis ${fmt(max)}`;
+  svg.setAttribute('aria-label',`${name}, letzte ${d.range===24?'24 Stunden':'Stunde'}: ${range}, jetzt ${fmt(pts[pts.length-1].v)}. Pfeiltasten zeigen einzelne Werte.`);
+  svg._show=t=>{ const ln=svg.querySelector('.x'), c=svg.querySelector('circle'); let p=null;
+   if(t!==null) p=pts.reduce((a,b)=>Math.abs(b.t-t)<Math.abs(a.t-t)?b:a);
+   ln.style.visibility=p?'visible':''; c.style.visibility=p&&p.v!==null?'visible':'';
+   if(p){ ln.setAttribute('x1',X(p.t)); ln.setAttribute('x2',X(p.t)); if(p.v!==null){ c.setAttribute('cx',X(p.t)); c.setAttribute('cy',Y(p.v)); } }
+   note.textContent=p?`${hm(p.t)} Uhr · ${p.v===null?'kein Wert':fmt(p.v)}`:range; };
+  svg.onpointermove=svg.onpointerdown=e=>climShow(d.now-span+(e.clientX-svg.getBoundingClientRect().left-L)/(R-L)*span);
+  svg.onpointerleave=e=>{ if(e.pointerType==='mouse') climShow(null); }; // am Handy bleibt der Wert nach dem Loslassen stehen
+  svg.onblur=()=>climShow(null);
+  svg.onkeydown=e=>{ const k={ArrowLeft:-1,ArrowRight:1}[e.key]; if(!k) return; e.preventDefault(); climShow((climSel??d.now)+k*d.step*1000); };
+ }); climShow(climSel); }
+// Beide Kurven zeigen denselben Zeitpunkt
+function climShow(t){ const d=climData; climSel=t===null?null:Math.min(d.now,Math.max(d.now-d.max*d.step*1000,t)); ['climCT','climCH'].forEach(id=>$(id)._show?.(climSel)); }
+function climRange(h){ climH=h; climSel=null; [...$('climR').children].forEach((b,i)=>b.setAttribute('aria-pressed',[1,24][i]===h)); climDraw(); climLoad(); }
+addEventListener('pointerdown',e=>{ if(climSel!==null && !e.target.closest?.('.cv')) climShow(null); });
+['1 h','24 h'].forEach((t,i)=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t; b.setAttribute('aria-pressed',!i); b.onclick=()=>climRange([1,24][i]); $('climR').appendChild(b); });
+addEventListener('resize',climDraw);
+// CSV für deutsches Excel: Semikolon, Dezimalkomma, UTF-8 mit BOM. Uhrzeit = Mitte des Abschnitts nach der Uhr dieses Geräts.
+$('climCsv').onclick=()=>climLoad().then(d=>{ if(!d) return alert('Der Ständer antwortet nicht. Bitte noch einmal versuchen.'); if(!d.t.length) return alert('Noch keine Werte gespeichert. Der erste kommt nach '+d.step/60+(d.step>60?' Minuten.':' Minute.'));
+ const z=n=>String(n).padStart(2,'0'), num=v=>v===null?'':(v/10).toFixed(1).replace('.',',');
+ const rows=d.t.map((t,i)=>{ const x=new Date(d.now-(d.age+(d.t.length-1-i+.5)*d.step)*1000); return `${z(x.getDate())}.${z(x.getMonth()+1)}.${x.getFullYear()} ${z(x.getHours())}:${z(x.getMinutes())};${num(t)};${num(d.h[i])}`; });
+ const n=new Date(d.now), a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeffZeit;Temperatur (°C);Luftfeuchte (%)\r\n'+rows.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+ a.download=`klima_${n.getFullYear()}-${z(n.getMonth()+1)}-${z(n.getDate())}_${d.range}h.csv`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),10000); });
+let climOffOld=null;
+setInterval(()=>{ if(!ready || !st.clim || view!=='einst' || document.hidden || fwBusy || Object.keys(pending).length) return;
+ if(climOffOld!==null && climOffOld!==st.climOff) climAt=Date.now()-29000; // Abgleich geändert: nach 1 s neu laden
+ climOffOld=st.climOff;
+ if(climData && !$('climCT').firstChild) climDraw();
+ if(!climBusy && Date.now()-climAt>(climData?.range===climH?30000:5000)) climLoad(); },500);
+
+let liveKey='', liveWait=180;  // ruhiges Licht: seltener abfragen (bis 0,6 s), das entlastet das WLAN am Ständer
 function pollLive(){ if(!api.live || document.hidden || fwBusy) return setTimeout(pollLive,1000);
- api.live().then(c=>{ if(c.length){ liveCols=c; liveAt=performance.now(); } }).catch(()=>{}).finally(()=>setTimeout(pollLive,180)); }
+ let wait=180; api.live().then(c=>{ if(c.length){ const k=c.join('|'); if(k===liveKey) wait=Math.min(600,liveWait+200); liveKey=k; liveCols=c; liveAt=performance.now(); } }).catch(()=>{}).finally(()=>{ liveWait=wait; setTimeout(pollLive,wait); }); }
 function loop(now){
  const dt=Math.min(.1,(now-last)/1000); last=now; acc+=dt;
  const step = reduce ? .5 : 1/30;
  if (acc>=step){
-  const cols = !st.on ? Array.from({length:info.leds},()=>[0,0,0]) : (liveCols && performance.now()-liveAt<1000) ? liveCols : mainSim(st.fx, st, acc);
+  const cols = !st.on ? Array.from({length:info.leds},()=>[0,0,0]) : (liveCols && performance.now()-liveAt<1500) ? liveCols : mainSim(st.fx, st, acc);
   drawStrip($('strip'), cols, st.on?st.bri:0);
   if (view==='licht') tiles.forEach((t,i)=>drawLeds(t.cv, t.sim(i, {...st, spd:Math.max(st.spd,60)}, acc), 235, true));
   acc=0;
