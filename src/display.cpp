@@ -27,8 +27,9 @@ Arduino_GFX *gfx = new Arduino_ST7789(bus, LCD_RST, LCD_ROTATION, true /* IPS */
 bool ok = false;
 // STATUS = mit WLAN-Zeilen, HOME = aufgeraeumt (Touch-Board und WLAN verbunden),
 // SETTINGS = Regler und Netzdaten hinter dem Zahnrad
+// CLIMATE = Verlauf von Temperatur und Luftfeuchte (Tippen auf die Klimazeile der Startseite)
 // CONFIRM = Rueckfrage, ob ein im Browser gestartetes Firmware-Update erlaubt ist
-enum Screen : uint8_t { SCR_STATUS, SCR_HOME, SCR_SETTINGS, SCR_PAIRING, SCR_OFF, SCR_CONFIRM, SCR_TEST };
+enum Screen : uint8_t { SCR_STATUS, SCR_HOME, SCR_SETTINGS, SCR_CLIMATE, SCR_PAIRING, SCR_OFF, SCR_CONFIRM, SCR_TEST };
 #ifdef TOUCH_ADDR
 constexpr bool HAS_TOUCH = true;
 #else
@@ -37,6 +38,10 @@ constexpr bool HAS_TOUCH = false;
 bool settingsOpen = false;
 uint32_t settingsTouched = 0;               // letzte Beruehrung auf der Einstellseite
 constexpr uint32_t SETTINGS_TIMEOUT_MS = 20000;  // danach zurueck zur Startseite
+bool climateOpen = false;
+uint32_t climateTouched = 0;
+constexpr uint32_t CLIMATE_TIMEOUT_MS = 60000;
+climate::Range climateRange = climate::HOUR;
 // Firmware-Update aus dem Browser: erst nach "Erlauben" am Display (Anwesenheit am Geraet)
 constexpr uint32_t CONFIRM_ASK_MS = 60000;    // so lange steht die Frage
 constexpr uint32_t CONFIRM_VALID_MS = 120000;  // so lange gilt "Erlauben" fuer den Upload
@@ -109,6 +114,20 @@ void textLine(int y, int h, const String &txt, uint8_t size, uint16_t color, Str
   gfx->setCursor(8, y + 2);
   gfx->print(txt);
 }
+// Schreibt nur die Zeichen neu, die sich geaendert haben, ohne vorher zu loeschen: kein Flackern.
+// Fuer Werte, die oft wechseln. cache = "" heisst: die Flaeche ist leer.
+void textDiff(int x, int y, const String &txt, uint8_t size, uint16_t color, String &cache) {
+  if (txt == cache) return;
+  gfx->setTextSize(size);
+  gfx->setTextColor(color, BG);
+  for (unsigned i = 0; i < max(txt.length(), cache.length()); i++) {
+    char c = i < txt.length() ? txt[i] : ' ', old = i < cache.length() ? cache[i] : ' ';
+    if (c == old) continue;
+    gfx->setCursor(x + i * 6 * size, y);
+    gfx->print(c);
+  }
+  cache = txt;
+}
 // Zahnrad oben rechts (nur mit Touch); Trefferflaeche 48x44 in der Ecke
 void drawGear() {
   int cx = W - 20, cy = 17;
@@ -120,6 +139,10 @@ void drawGear() {
 bool inCorner(const touch::Point &p) { return p.x >= W - 48 && p.y < 44; }
 
 // Feste Bildteile; danach zeichnen die Zeilen beim naechsten loop() neu.
+int32_t lastSeg[PREVIEW_SEGMENTS];  // gezeichnete Farbe je Feld der LED-Vorschau, -1 = leer
+void clearPreviewCache() {
+  for (int32_t &c : lastSeg) c = -1;
+}
 void drawStatic(bool home) {
   setLayout(home);
   gfx->fillScreen(BG);
@@ -128,6 +151,7 @@ void drawStatic(bool home) {
   lastHeader = lastNet1 = lastNet2 = lastFx = lastInfo = lastClimate = "";
   lastPreviewMs = 0;
   lastSpectrum = -1;
+  clearPreviewCache();
 }
 // Startbild: Kopfhoerer mit Buegel im Regenbogen, darunter eine LED-Reihe und
 // der Name (src/logo.cpp, auch fuer die PC-Simulation).
@@ -370,6 +394,16 @@ void drawSliderRow(int i, const char *label, uint8_t v, bool enabled, bool full)
   gfx->fillCircle(SL_X + fill, y + 22, 8, enabled ? FG : MUTED);
 }
 
+// Schliessen: X im Kreis, an der Stelle des Zahnrads
+void drawClose() {
+  int cx = W - 20, cy = 17;
+  gfx->fillCircle(cx, cy, 11, 0x31A6);
+  for (int d = -1; d <= 1; d++) {
+    gfx->drawLine(cx - 4 + d, cy - 4, cx + 4 + d, cy + 4, FG);
+    gfx->drawLine(cx - 4 + d, cy + 4, cx + 4 + d, cy - 4, FG);
+  }
+}
+
 void drawSettings() {
   setLayout();
   settingsLayout();
@@ -379,12 +413,7 @@ void drawSettings() {
   gfx->setCursor(8, 10);
   gfx->print("Einrichten");
   gfx->drawFastHLine(8, 34, W - 16, ACCENT);
-  int cx = W - 20, cy = 17;  // Schliessen: X im Kreis, an der Stelle des Zahnrads
-  gfx->fillCircle(cx, cy, 11, 0x31A6);
-  for (int d = -1; d <= 1; d++) {
-    gfx->drawLine(cx - 4 + d, cy - 4, cx + 4 + d, cy + 4, FG);
-    gfx->drawLine(cx - 4 + d, cy + 4, cx + 4 + d, cy - 4, FG);
-  }
+  drawClose();
   lastSlider[0] = lastSlider[1] = lastSlider[2] = -1;
   lastIntLabel = nullptr;
   slDown = false;
@@ -445,6 +474,112 @@ void loopSettings(const LedState &s, const NetInfo &net) {
   }
   drawSettingsInfo(net);
 }
+
+// ---------- Raumklima: zwei Kurven, hochkant untereinander, quer nebeneinander ----------
+constexpr int CL_TOP = 76, CL_HEAD = 32;  // Beginn des ersten Felds, Hoehe der Zahlen darueber
+String lastClVal[2], lastClMinMax[2];
+int32_t lastClVersion = -1;
+uint8_t lineFrom[2][160], lineTo[2][160];  // gezeichnete Linie je Spalte, ab Oberkante des Felds
+constexpr uint8_t NO_LINE = 255;
+
+String comma(float v, int digits) {
+  String s(v, digits);
+  s.replace('.', ',');
+  return s;
+}
+
+void drawClimate() {
+  setLayout();
+  gfx->fillScreen(BG);
+  gfx->setTextSize(2);
+  gfx->setTextColor(FG);
+  gfx->setCursor(8, 10);
+  gfx->print("Raumklima");
+  gfx->drawFastHLine(8, 34, W - 16, ACCENT);
+  drawClose();
+  int bw = (W - 20) / 2;
+  bool day = climateRange == climate::DAY;
+  drawButton(8, 42, bw, 26, day ? 0x31A6 : ACCENT, day ? FG : BG, "1 h");
+  drawButton(12 + bw, 42, bw, 26, day ? ACCENT : 0x31A6, day ? BG : FG, "24 h");
+  lastClVal[0] = lastClVal[1] = lastClMinMax[0] = lastClMinMax[1] = "";
+  lastClVersion = -1;
+  memset(lineFrom, NO_LINE, sizeof(lineFrom));
+}
+
+// Kurve spaltenweise: nur die Stuecke zeichnen, die sich gegenueber der alten Linie aendern
+void drawCurve(int k, int x0, int y0, int w, int h, uint16_t color) {
+  const int n = climate::historyMax(climateRange);
+  float v[2], lo = 1e9f, hi = -1e9f;
+  for (int i = 0; i < n; i++) {
+    if (!climate::historyAt(climateRange, i, v[0], v[1])) continue;
+    lo = min(lo, v[k]);
+    hi = max(hi, v[k]);
+  }
+  bool any = hi >= lo;
+  String mm = any ? comma(lo, k ? 0 : 1) + "-" + comma(hi, k ? 0 : 1) : String("sammle...");
+  while (mm.length() < 10) mm = " " + mm;  // rechtsbuendig
+  textDiff(x0 + w - 60, y0 - 12, mm, 1, MUTED, lastClMinMax[k]);
+  const float span = k ? 10 : 2;  // sonst sieht Messrauschen wie ein Sprung aus
+  if (hi - lo < span) {
+    float mid = (hi + lo) / 2;
+    lo = mid - span / 2;
+    hi = mid + span / 2;
+  }
+  int last = -1;
+  for (int c = 0; c < w; c++) {
+    float f = (float)(n - 1) * (w - 1 - c) / (w - 1);
+    float a[2], b[2];
+    int i = (int)f, y = -1;
+    if (any && climate::historyAt(climateRange, i, a[0], a[1])) {
+      float val = a[k];
+      if (climate::historyAt(climateRange, i + 1, b[0], b[1])) val += (b[k] - a[k]) * (f - i);
+      y = y0 + h - 2 - lroundf((val - lo) / (hi - lo) * (h - 2));
+    }
+    uint8_t from = NO_LINE, to = 0;
+    if (y >= 0) {
+      from = (last < 0 ? y : min(y, last)) - y0;
+      to = (last < 0 ? y : max(y, last)) + 1 - y0;
+    }
+    uint8_t &of = lineFrom[k][c], &ot = lineTo[k][c];
+    if (from != of || to != ot) {
+      if (from != NO_LINE) gfx->drawFastVLine(x0 + c, y0 + from, to - from + 1, color);
+      if (of != NO_LINE) {  // Reste der alten Linie ober- und unterhalb der neuen
+        int up = from == NO_LINE ? ot : min<int>(ot, from - 1);
+        if (up >= of) gfx->drawFastVLine(x0 + c, y0 + of, up - of + 1, BG);
+        int down = max<int>(of, to + 1);
+        if (from != NO_LINE && ot >= down) gfx->drawFastVLine(x0 + c, y0 + down, ot - down + 1, BG);
+      }
+      of = from;
+      ot = to;
+    }
+    last = y;
+  }
+  gfx->drawFastHLine(x0, y0 + h, w, MUTED);
+}
+
+void loopClimate() {
+  bool wide = W > H;
+  int w = wide ? (W - 32) / 2 : W - 16;
+  int h = wide ? H - CL_TOP - CL_HEAD - 16 : (H - CL_TOP - 16) / 2 - CL_HEAD - 4;
+  bool fresh = lastClVersion != climate::historyVersion();
+  lastClVersion = climate::historyVersion();
+  for (int k = 0; k < 2; k++) {
+    int x0 = wide && k ? 24 + w : 8;
+    int y0 = CL_TOP + (!wide && k ? h + CL_HEAD + 4 : 0);
+    uint16_t color = k ? ACCENT : WARN;
+    String val = k ? comma(climate::humidity(), 0) + " %" : comma(climate::tempC(), 1) + " \xF8" "C";
+    textDiff(x0, y0, val, 2, color, lastClVal[k]);
+    if (fresh) drawCurve(k, x0, y0 + CL_HEAD, w, h, color);
+  }
+  if (fresh) {
+    gfx->setTextSize(1);
+    gfx->setTextColor(MUTED, BG);
+    gfx->setCursor(8, H - 10);
+    gfx->print(climateRange == climate::DAY ? "vor 24 h" : "vor 1 h");
+    gfx->setCursor(W - 38, H - 10);
+    gfx->print("jetzt");
+  }
+}
 }  // namespace
 
 bool begin() {
@@ -482,13 +617,15 @@ void loop(const LedState &s, const NetInfo &net, const CRGB *leds, uint16_t n) {
   if (want == ROT_AUTO) want = imu::rotation() >= 0 ? imu::rotation() : LCD_ROTATION;
   // Koppeln geht vor; aus = Logo (ausser bei der WLAN-Einrichtung, die braucht die Hinweise)
   if (settingsOpen && millis() - settingsTouched > SETTINGS_TIMEOUT_MS) settingsOpen = false;
+  if (climateOpen && (!climate::available() || millis() - climateTouched > CLIMATE_TIMEOUT_MS)) climateOpen = false;
   Screen screen = confirmOpen()              ? SCR_CONFIRM
                   : wantPairing                ? SCR_PAIRING
                   : (!s.on && !net.setupAp)  ? SCR_OFF
                   : settingsOpen             ? SCR_SETTINGS
+                  : climateOpen              ? SCR_CLIMATE
                   : HAS_TOUCH && net.connected ? SCR_HOME
                                              : SCR_STATUS;
-  if (screen == SCR_PAIRING || screen == SCR_OFF || screen == SCR_CONFIRM) settingsOpen = false;
+  if (screen == SCR_PAIRING || screen == SCR_OFF || screen == SCR_CONFIRM) settingsOpen = climateOpen = false;
   bool redraw = false;
   if (logoUntil) {  // Startbild: nur bei Drehung neu zeichnen, danach normale Anzeige
     if ((want & 3) != rotation) {
@@ -509,9 +646,11 @@ void loop(const LedState &s, const NetInfo &net, const CRGB *leds, uint16_t n) {
     else if (screen == SCR_PAIRING) drawPairing(net);
     else if (screen == SCR_OFF) drawLogo(OFF_HINT);
     else if (screen == SCR_SETTINGS) drawSettings();
+    else if (screen == SCR_CLIMATE) drawClimate();
     else drawStatic(screen == SCR_HOME);
   }
   if (shown == SCR_SETTINGS) return loopSettings(s, net);
+  if (shown == SCR_CLIMATE) return loopClimate();
   if (shown != SCR_STATUS && shown != SCR_HOME) return;
 
   textLine(6, 24, W < 200 ? "Kopfhoerer" : "LED-Kopfhoerer", 2, FG, lastHeader, HAS_TOUCH ? W - 36 : 0);
@@ -542,10 +681,10 @@ void loop(const LedState &s, const NetInfo &net, const CRGB *leds, uint16_t n) {
   if (shown == SCR_HOME) {  // Raumklima klein im freien Streifen ueber der Vorschau; ohne Sensor bleibt er leer
     String cl;
     if (climate::available()) {
-      cl = String(climate::tempC(), 1) + " \xF8" "C   " + String(climate::humidity(), 0) + " %";  // 0xF8 = Gradzeichen
+      cl = String(climate::tempC(), 1) + " \xF8" "C   " + String(climate::humidity(), 0) + " %  >";  // 0xF8 = Gradzeichen
       cl.replace('.', ',');
     }
-    textLine(infoY + 20, 12, cl, 1, MUTED, lastClimate);
+    textDiff(8, infoY + 22, cl, 1, MUTED, lastClimate);
   }
 
   uint32_t now = millis();
@@ -558,6 +697,7 @@ void loop(const LedState &s, const NetInfo &net, const CRGB *leds, uint16_t n) {
     lastSpectrum = spectrum;
     gfx->fillRect(0, previewY, W, previewH, BG);
     memset(lastBarH, 0, sizeof(lastBarH));
+    clearPreviewCache();
     if (previewLabel) {
       gfx->fillRect(0, previewY - 12, W, 10, BG);
       gfx->setTextSize(1);
@@ -572,7 +712,10 @@ void loop(const LedState &s, const NetInfo &net, const CRGB *leds, uint16_t n) {
     uint16_t idx = (uint32_t)k * n / PREVIEW_SEGMENTS;
     CRGB c = s.on ? leds[idx] : CRGB::Black;
     // Vorschau ohne globale Helligkeit, damit auch dunkle Einstellungen sichtbar bleiben
-    gfx->fillRect(8 + k * segW, previewY, segW, previewH, to565(c));
+    uint16_t col = to565(c);
+    if (col == lastSeg[k]) continue;  // nur geaenderte Felder zeichnen
+    lastSeg[k] = col;
+    gfx->fillRect(8 + k * segW, previewY, segW, previewH, col);
   }
 }
 
@@ -614,9 +757,27 @@ int handleTouch(uint8_t gesture, const touch::Point &p, LedState &s) {
   }
   if (!HAS_TOUCH || !ok || updating || logoUntil) return 0;
   if (shown == SCR_STATUS || shown == SCR_HOME) {
+    if (tap && shown == SCR_HOME && climate::available() && p.y >= infoY + 10 && p.y < previewY + 6) {
+      climateOpen = true;  // Klimazeile: Verlauf
+      climateTouched = millis();
+      return 1;
+    }
     if (!tap || !inCorner(p)) return 0;
     settingsOpen = true;  // Zahnrad: loop() zeichnet die Einstellseite
     settingsTouched = millis();
+    return 1;
+  }
+  if (shown == SCR_CLIMATE) {  // Tippen links = 1 h, rechts = 24 h, X schliesst; sonst nichts durchlassen
+    if (!climateOpen) return 1;
+    if (p.down || gesture) climateTouched = millis();
+    if (tap && inCorner(p)) climateOpen = false;
+    else if (tap) {
+      climate::Range r = p.x < W / 2 ? climate::HOUR : climate::DAY;
+      if (r != climateRange) {
+        climateRange = r;
+        drawClimate();
+      }
+    }
     return 1;
   }
   // bis loop() nach dem Schliessen neu zeichnet, bleibt alles verbraucht
@@ -652,7 +813,7 @@ void testScreen(const char *title, const String &body, uint8_t status, const Str
   testing = true;
   scopeX = -1;
   shown = SCR_TEST;  // danach zeichnet loop() alles neu
-  settingsOpen = false;
+  settingsOpen = climateOpen = false;
   logoUntil = 0;
   gfx->setRotation(rotation);
   int w = gfx->width();

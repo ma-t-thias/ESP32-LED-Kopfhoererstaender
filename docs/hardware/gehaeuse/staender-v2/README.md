@@ -124,7 +124,7 @@ Vier TPU-Füße mit dem Pilzkopf in die Löcher im Boden drücken.
 
 ## 5. Optional: Raumklima-Sensor SHT31
 
-Der Ständer funktioniert ohne diesen Sensor genau wie bisher. Mit ihm zeigt die Weboberfläche Temperatur und Luftfeuchte (Einstellungen → Raumklima), das Display zeigt beides klein auf der Startseite.
+Der Ständer funktioniert ohne diesen Sensor genau wie bisher. Mit ihm zeigt die Weboberfläche Temperatur und Luftfeuchte (Einstellungen → Raumklima), das Display zeigt beides klein auf der Startseite. Beide zeigen auch den Verlauf der letzten Stunde und der letzten 24 Stunden. Über Matter stehen die aktuellen Werte auch in Apple Home & Co. (nach dem Einstecken den Ständer einmal neu starten).
 
 ![Kammer für den Klimasensor](bilder/klima_kammer.png)
 
