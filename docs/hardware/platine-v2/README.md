@@ -8,7 +8,7 @@ Die Platine v2 sitzt im neuen ovalen Sockel des Ständers v2 (siehe [`../gehaeus
 - **Mikrofon:** Steckplatz für ein rundes I2S-Mikrofonmodul INMP441 (Ø 14 mm, 2 × 3 Pins) für die Musik-Reaktion. SCK = GPIO19, WS = GPIO20, SD = GPIO21, L/R auf GND (linker Kanal).
 - **Schutz am Eingang:** Polyfuse F1 (4 A Haltestrom) und TVS-Diode D2 (5 V) direkt hinter dem USB-C-Eingang.
 - **Zweiter Elko C4 (1000 µF) hinter D1:** Der ESP meldete beim Einstecken „Unterspannung“, weil C1 vor D1 sitzt und die ESP-Versorgung hinter D1 keinen eigenen Puffer hatte. C4 sitzt liegend links oben neben D1 direkt an der ESP-Versorgung (VESP).
-- **Klimasensor SHT31-D (optional):** Stecker J8 (3V3, GND, SDA, SCL) für das Sensormodul im Sockel und zwei Pads J9 für die Leitungen vom ESP (SDA = IO18, SCL = IO8).
+- **Klimasensor SHT31-D (optional):** Stecker J8 (3V3, GND, SCL, SDA) für das Sensormodul im Sockel und zwei Pads J9 für die Leitungen vom ESP (SDA = IO18, SCL = IO8).
 - **Ein Anschluss zum ESP:** Alle Leitungen zum ESP laufen über eine 10-polige Stiftleiste J7 (ein Kabel statt mehrerer).
 - **USB-Daten nicht mehr über die Platine:** Für PC-Sync führt das Datenkabel jetzt direkt von der USB-C-Buchsenplatine (Pins 5–6) zum ESP (J3 Pin 12 = GPIO13 = D+, J3 Pin 11 = GPIO12 = D−). Es bleibt der Schalter: gesteckt PC-Sync, abgezogen nur Strom.
 
@@ -76,7 +76,7 @@ Die Ätzvorlage zeigt die Unterseite von der Bauteilseite aus gesehen, also **ni
 | J4 | Stiftleiste 1×4, 90° | ARGB vom Mainboard (5V nc, D, Lücke, G). Dritten Stift vor dem Einlöten ziehen. |
 | J5 | Stiftleiste 1×2 oder Litze | FSR-Folie (Polung egal) |
 | J6 | 2 × Stiftleiste 1×3 (liegen dem Modul bei) | Mikrofonmodul INMP441, flach liegend, Chip nach unten, Schallloch nach oben |
-| J8 | Stiftleiste 1×4 oder Litze (optional) | SHT31-D, von links: 3V3 (eckig), GND, SDA, SCL. Es gilt der Aufdruck auf dem Modul, nicht die Farbschilder im Bild des Händlers. |
+| J8 | Stiftleiste 1×4 oder Litze (optional) | SHT31-D, von links: 3V3 (eckig), GND, SCL, SDA. Es gilt der Aufdruck auf dem Modul, nicht die Farbschilder im Bild des Händlers. |
 | J9 | 2 Pads, Litze oder Stiftleiste (optional) | Leitungen vom ESP zum Sensor: SDA = GPIO18 (J3 Pin 16), SCL = GPIO8 (J3 Pin 9). Direkt mit SDA/SCL von J8 verbunden. |
 | J7 | 90°-Stiftleiste 1×10 oder Litze | Kabel zum ESP (siehe unten) |
 
@@ -103,8 +103,10 @@ Optional. Wer keinen Sensor einbaut, lässt J8 und J9 frei, die Firmware erkennt
 |---|---|---|
 | J8 Pin 1 (eckig) | 3V3 | Bahn oben (Draht beim Selbstätzen) vom Mikrofon-Anschluss VDD, bei der Bestellung eine Leiterbahn auf der Oberseite |
 | J8 Pin 2 | GND | Massefläche |
-| J8 Pin 3 | SDA | verbunden mit J9 SDA, Leitung zum ESP J3 Pin 16 (GPIO18) |
-| J8 Pin 4 | SCL | verbunden mit J9 SCL, Leitung zum ESP J3 Pin 9 (GPIO8) |
+| J8 Pin 3 | SCL | verbunden mit J9 SCL, Leitung zum ESP J3 Pin 9 (GPIO8) |
+| J8 Pin 4 | SDA | verbunden mit J9 SDA, Leitung zum ESP J3 Pin 16 (GPIO18) |
+
+Die Reihenfolge entspricht den Pads am Modul (VIN, GND, SCL, SDA), die Litzen werden 1:1 verlötet und kreuzen sich nicht. Trotzdem vor dem Löten nach dem Aufdruck auf dem Modul prüfen.
 
 Das SHT31-Modul bringt seine Pull-up-Widerstände mit. Versorgung nur 3,3 V, nie 5 V. Das Modul sitzt im Sockel hinten links (Klima-Deckel), J8 und das Modul verbindet eine vieradrige Litze (ca. 10 cm).
 

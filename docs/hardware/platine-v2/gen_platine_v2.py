@@ -121,16 +121,16 @@ pad("R3.2", 25.0, 2 * P, "IO23")
 pad("R4.1", 25.0 - P, 2 * P, "IO23")
 pad("R4.2", 25.0 - P, P, "GND")
 
-# --- Klimasensor SHT31-D (optional, I2C 0x44): J8 = Sensor-Stecker 1x4 (3V3, GND, SDA, SCL), rechts unter dem Mikrofon.
+# --- Klimasensor SHT31-D (optional, I2C 0x44): J8 = Sensor-Stecker 1x4 (3V3, GND, SCL, SDA, wie die Pads am Modul), rechts unter dem Mikrofon.
 # J9 = 2 Pads fuer die beiden Leitungen vom ESP (SDA = IO18, SCL = IO8), direkt mit J8 verbunden. 3V3 kommt vom Mikrofon-Anschluss
 # (Bahn oben), GND aus der Masseflaeche. Pull-ups hat das SHT31-Modul selbst.
 SX, SY, S9Y = 22.0, 14.0, 17.5
 pad("J8.3V3", SX, SY, "3V3", shape="square")
 pad("J8.GND", SX + P, SY, "GND")
-pad("J8.SDA", SX + 2 * P, SY, "IO18")
-pad("J8.SCL", SX + 3 * P, SY, "IO8")
-pad("J9.SDA", SX + 2 * P, S9Y, "IO18")
-pad("J9.SCL", SX + 3 * P, S9Y, "IO8")
+pad("J8.SCL", SX + 2 * P, SY, "IO8")
+pad("J8.SDA", SX + 3 * P, SY, "IO18")
+pad("J9.SCL", SX + 2 * P, S9Y, "IO8")
+pad("J9.SDA", SX + 3 * P, S9Y, "IO18")
 
 SJ_SIZE = 1.0
 smd = {}
@@ -454,8 +454,8 @@ silk_items = [
     silk_text("D", LX + 2 * P, LY + 2.5, 1.0),
     # Klimasensor SHT31
     silk_text("SHT31", SX + 1.5 * P, SY - 2.6, 1.0), silk_text("3V3", SX, SY + 2.0, 0.8), silk_text("G", SX + P, SY + 2.0, 1.0),
-    silk_text("SDA", SX + 2 * P, SY + 2.0, 0.8), silk_text("SCL", SX + 3 * P, SY + 2.0, 0.8),
-    silk_text("ESP", SX + 1.5 * P, S9Y + 2.0, 0.8), silk_text("18", SX + 2 * P, S9Y - 2.0, 0.8), silk_text("8", SX + 3 * P, S9Y - 2.0, 0.8),
+    silk_text("SCL", SX + 2 * P, SY + 2.0, 0.8), silk_text("SDA", SX + 3 * P, SY + 2.0, 0.8),
+    silk_text("ESP", SX + 1.5 * P, S9Y + 2.0, 0.8), silk_text("8", SX + 2 * P, S9Y - 2.0, 0.8), silk_text("18", SX + 3 * P, S9Y - 2.0, 0.8),
     # ESP-Anschluss
     silk_text("ESP32 GPIO", -2.0, 24.2, 1.0),
     # Mikrofon (Umriss des Moduls)
@@ -637,9 +637,9 @@ label(C4X, 19.0, "C4 1000µF", f2)
 label(C4X + 1.75, 26.0, "+", fs)
 label(SX + 1.5 * P, SY - 2.6, "SHT31", fs)
 label(SX + 1.5 * P, S9Y + 2.0, "ESP", fs)
-label(SX + 2 * P, S9Y - 2.0, "18", fs)
-label(SX + 3 * P, S9Y - 2.0, "8", fs)
-for n, t in (("3V3", "3V3"), ("GND", "G"), ("SDA", "SDA"), ("SCL", "SCL")):
+label(SX + 2 * P, S9Y - 2.0, "8", fs)
+label(SX + 3 * P, S9Y - 2.0, "18", fs)
+for n, t in (("3V3", "3V3"), ("GND", "G"), ("SCL", "SCL"), ("SDA", "SDA")):
     label(at("J8." + n)[0], SY + 2.0, t, fs)
 label(-4.6, 9.3, "R1", f1)
 label(-11.8, 13.2, "R5", f1)
