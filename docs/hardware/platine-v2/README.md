@@ -144,7 +144,8 @@ Beim Einlöten auf die Beschriftung achten: GND am eckigen Pad, Beschriftung nac
 - **J7 und Mikrofon:** J7 Pin 10 und der Rand des Mikrofonmoduls liegen ca. 0,2 mm auseinander. J7 deshalb mit Litze einlöten oder als 90°-Stiftleiste nach vorne, nicht gerade mit Dupont-Stecker.
 - **J7 und C4:** C4.+ liegt 7 mm links von J7 Pin 1, der Elko bleibt ca. 4,6 mm von J7 Pin 1 entfernt, Kabel zum ESP laufen nach vorne (+y) und nicht über C4.
 - **C4 und Schraube (−29/21):** Schraubenkopf bis ca. Ø 4,5 mm, damit bleiben ca. 0,6 mm bis zum Elko. Wird es zu eng, M2,5-Linsenkopf statt Zylinderkopf nehmen.
-- **J8:** 90° nach hinten ist nicht nötig. J8 liegt frei rechts unter dem Mikrofon, die Litze zum Sensor läuft nach links hinten.
+- **J8:** Ein gerader Dupont-Stecker hat nur ca. 0,5 mm Luft zum Sockel, der Kabelbogen passt dann nicht. Die vier Litzen deshalb direkt in J8 einlöten (keine Stiftleiste). Die Platine muss dafür nicht geändert werden.
+- **J7:** Mit 90°-Stiftleiste (Stifte nach vorne) bleibt 1,27 mm zum Mikrofonmodul und 5,5 mm zum Sockel (Dupont-Stecker 14 mm lang).
 
 ## Offen
 
