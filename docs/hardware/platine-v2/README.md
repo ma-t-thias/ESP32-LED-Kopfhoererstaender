@@ -97,7 +97,7 @@ Die Ätzvorlage zeigt die Unterseite von der Bauteilseite aus gesehen, also **ni
 
 ## Klimasensor SHT31-D (J8, J9)
 
-Optional. Wer keinen Sensor einbaut, lässt J8 und J9 frei, die Firmware erkennt ihn von selbst. Rechts unter dem Mikrofon (x 22…29,6 / y 14 und 17,5):
+Optional. Wer keinen Sensor einbaut, lässt J8 und J9 frei, die Firmware erkennt ihn von selbst. Rechts unter dem Mikrofon (x 21,5…29,1 / y 14 und 17,5, J8 Pin 1 liegt in einer Spalte mit den J4-Pads):
 
 | Pad | Signal | Woher / wohin |
 |---|---|---|

@@ -125,7 +125,7 @@ pad("R4.2", RX - P, P, "GND")
 # --- Klimasensor SHT31-D (optional, I2C 0x44): J8 = Sensor-Stecker 1x4 (3V3, GND, SCL, SDA, wie die Pads am Modul), rechts unter dem Mikrofon.
 # J9 = 2 Pads fuer die beiden Leitungen vom ESP (SDA = IO18, SCL = IO8), direkt mit J8 verbunden. 3V3 kommt vom Mikrofon-Anschluss
 # (Bahn oben), GND aus der Masseflaeche. Pull-ups hat das SHT31-Modul selbst.
-SX, SY, S9Y = 22.0, 14.0, 17.5
+SX, SY, S9Y = 21.5, 14.0, 17.5   # J8 in einer Spalte mit den J4-Pads (x 21,5)
 pad("J8.3V3", SX, SY, "3V3", shape="square")
 pad("J8.GND", SX + P, SY, "GND")
 pad("J8.SCL", SX + 2 * P, SY, "IO8")
