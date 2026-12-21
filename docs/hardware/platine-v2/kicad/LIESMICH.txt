@@ -1,0 +1,22 @@
+KiCad-Projekt Platine v2 (Stand 21.12.2026, passend zu CAD Gesamtansicht v55)
+
+WICHTIG: Die Vorlage bleibt der Generator ../gen_platine_v2.py. Bestellt wird mit den Gerbern aus ../out/.
+Dieses KiCad-Projekt ist eine zweite, editierbare Fassung derselben Platine (gleiche Pads, Bohrungen, Netze, Umriss)
+und dient zum Ansehen (3D), Pruefen (DRC/ERC) und fuer spaetere Aenderungen von Hand.
+
+Dateien
+- Platine_v2.kicad_pro / .kicad_sch / .kicad_pcb: Projekt, Schaltplan, Leiterplatte (alle Footprints sind eingebettet)
+- Platine_v2_Schaltplan.pdf, Platine_v2_oben.png / _unten.png / _3D_schraeg.png: Ausgaben
+- erc_report.txt, drc_report.txt: Pruefberichte (ERC ohne Fehler; DRC: 0 unverbundene Pads, nur kosmetische Meldungen
+  wie Silkscreen ueber Kupfer und Courtyards)
+- Elko_8x16.wrl (Elko 8,2 x 16,7 mm liegend, Koerper 1,0 mm vom Pad, Beinchen vom Pad zum Koerper),
+  INMP441_Modul.wrl (rundes Mikrofonmodul auf zwei 1x3-Leisten), RGEF400.wrl (Polyfuse, Darstellungsmass 8,5 x 2,5 x 11,5 mm):
+  3D-Modelle, muessen neben der .kicad_pcb liegen (Pfad ${KIPRJMOD}). Sie sind nur Darstellung, die Pads aendern sie nicht.
+- skripte/: Hilfsskripte, mit denen Schaltplan und Platine aus dem Generator-Stand erzeugt wurden (platine.json = Pads und Netze)
+
+Stand des Layouts (wie PR 88): J4 Pads x 21,5 (90-Grad-Stiftleiste liegt ganz auf der Platine, 3D-Modell gespiegelt),
+R3 x 18,0, R4 x 15,46, J8/J9 in einer Spalte mit J4 (x 21,5). Die Lage aller 68 Pads und der 4 Bohrungen wurde gegen den
+Generator-Stand claude/platine-argb-versatz geprueft (Abweichung unter 0,05 mm).
+Auf main stehen ohne PR 88 im Generator noch die alten Werte (J4 x 29,5): dann weichen KiCad und Generator an J4, R3, R4, J8, J9 ab.
+
+3D-Ansicht in KiCad: Platine oeffnen, Alt+3.

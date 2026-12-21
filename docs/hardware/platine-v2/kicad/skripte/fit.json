@@ -1,0 +1,290 @@
+{
+ "J1": {
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+  "sym": "Connector_Generic:Conn_01x02",
+  "val": "USB 5V Eingang",
+  "rot": 90,
+  "tx": -22.0,
+  "ty": 18.0,
+  "map": {
+   "GND": "1",
+   "VIN": "2"
+  },
+  "dev": 0
+ },
+ "F1": {
+  "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P5.08mm_Vertical",
+  "sym": "Device:Polyfuse",
+  "val": "RGEF400",
+  "rot": 90,
+  "tx": -15.0,
+  "ty": 18.0,
+  "map": {
+   "1": "1",
+   "2": "2"
+  },
+  "dev": 0
+ },
+ "D2": {
+  "fp": "Diode_THT:D_DO-15_P5.08mm_Vertical_CathodeUp",
+  "sym": "Device:D_Zener",
+  "val": "SA5.0A",
+  "rot": 270,
+  "tx": -10.0,
+  "ty": 12.92,
+  "map": {
+   "K": "1",
+   "A": "2"
+  },
+  "dev": 0
+ },
+ "C1": {
+  "fp": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+  "sym": "Device:C_Polarized",
+  "val": "1000uF",
+  "rot": 0,
+  "tx": -26.0,
+  "ty": 8.0,
+  "map": {
+   "+": "1",
+   "-": "2"
+  },
+  "dev": 0
+ },
+ "C4": {
+  "fp": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+  "sym": "Device:C_Polarized",
+  "val": "1000uF",
+  "rot": 180,
+  "tx": -20.35,
+  "ty": -28.3,
+  "map": {
+   "+": "1",
+   "-": "2"
+  },
+  "dev": 0
+ },
+ "C2": {
+  "fp": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+  "sym": "Device:C",
+  "val": "100nF",
+  "rot": 270,
+  "tx": 8.5,
+  "ty": 1.81,
+  "map": {
+   "1": "1",
+   "2": "2"
+  },
+  "dev": 0.08
+ },
+ "C3": {
+  "fp": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+  "sym": "Device:C",
+  "val": "100nF",
+  "rot": 270,
+  "tx": -6.42,
+  "ty": -17.0,
+  "map": {
+   "1": "1",
+   "2": "2"
+  },
+  "dev": 0.08
+ },
+ "U1": {
+  "fp": "Package_DIP:DIP-14_W7.62mm",
+  "sym": "74xx:74LS125",
+  "val": "74AHCT125",
+  "rot": 270,
+  "tx": 5.62,
+  "ty": -5.81,
+  "map": {
+   "1": "1",
+   "8": "8",
+   "2": "2",
+   "9": "9",
+   "3": "3",
+   "10": "10",
+   "4": "4",
+   "11": "11",
+   "5": "5",
+   "12": "12",
+   "6": "6",
+   "13": "13",
+   "7": "7",
+   "14": "14"
+  },
+  "dev": 0.0
+ },
+ "R1": {
+  "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",
+  "sym": "Device:R",
+  "val": "330R",
+  "rot": 180,
+  "tx": -7.08,
+  "ty": -9.0,
+  "map": {
+   "1": "1",
+   "2": "2"
+  },
+  "dev": 0.0
+ },
+ "R3": {
+  "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",
+  "sym": "Device:R",
+  "val": "1k",
+  "rot": 90,
+  "tx": 25.0,
+  "ty": -2.54,
+  "map": {
+   "1": "1",
+   "2": "2"
+  },
+  "dev": 0
+ },
+ "R4": {
+  "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",
+  "sym": "Device:R",
+  "val": "2k",
+  "rot": 270,
+  "tx": 22.46,
+  "ty": -5.08,
+  "map": {
+   "1": "1",
+   "2": "2"
+  },
+  "dev": 0
+ },
+ "R5": {
+  "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",
+  "sym": "Device:R",
+  "val": "22k",
+  "rot": 270,
+  "tx": -9.46,
+  "ty": -14.46,
+  "map": {
+   "1": "1",
+   "2": "2"
+  },
+  "dev": 0.0
+ },
+ "D1": {
+  "fp": "Diode_THT:D_DO-41_SOD81_P5.08mm_Vertical_CathodeUp",
+  "sym": "Device:D_Schottky",
+  "val": "1N5819",
+  "rot": 270,
+  "tx": -15.0,
+  "ty": -24.5,
+  "map": {
+   "A": "2",
+   "K": "1"
+  },
+  "dev": 0
+ },
+ "LED": {
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+  "sym": "Connector_Generic:Conn_01x03",
+  "val": "LED-Streifen",
+  "rot": 90,
+  "tx": -18.5,
+  "ty": -2.0,
+  "map": {
+   "5V": "1",
+   "GND": "2",
+   "DIN": "3"
+  },
+  "dev": 0
+ },
+ "J4": {
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Horizontal",
+  "sym": "Connector_Generic:Conn_01x04",
+  "val": "ARGB-Eingang (Pin 3 fehlt)",
+  "rot": 180,
+  "tx": 29.5,
+  "ty": -0.0,
+  "map": {
+   "5V": "1",
+   "D": "2",
+   "G": "4"
+  },
+  "dev": 0
+ },
+ "J5": {
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+  "sym": "Connector_Generic:Conn_01x02",
+  "val": "FSR",
+  "rot": 90,
+  "tx": -12.0,
+  "ty": -17.0,
+  "map": {
+   "3V3": "1",
+   "FSR": "2"
+  },
+  "dev": 0
+ },
+ "J6": {
+  "fp": "Package_DIP:DIP-6_W7.62mm",
+  "sym": "Connector_Generic:Conn_02x03_Odd_Even",
+  "val": "INMP441",
+  "rot": 90,
+  "tx": 14.5,
+  "ty": -18.88,
+  "map": {
+   "GND": "6",
+   "VDD": "5",
+   "SD": "4",
+   "LR": "1",
+   "WS": "2",
+   "SCK": "3"
+  },
+  "dev": 0
+ },
+ "J7": {
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical",
+  "sym": "Connector_Generic:Conn_01x10",
+  "val": "ESP",
+  "rot": 90,
+  "tx": -13.43,
+  "ty": -26.5,
+  "map": {
+   "1": "1",
+   "2": "2",
+   "3": "3",
+   "4": "4",
+   "5": "5",
+   "6": "6",
+   "7": "7",
+   "8": "8",
+   "9": "9",
+   "10": "10"
+  },
+  "dev": 0.0
+ },
+ "J8": {
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+  "sym": "Connector_Generic:Conn_01x04",
+  "val": "SHT31",
+  "rot": 90,
+  "tx": 22.0,
+  "ty": -14.0,
+  "map": {
+   "3V3": "1",
+   "GND": "2",
+   "SCL": "3",
+   "SDA": "4"
+  },
+  "dev": 0
+ },
+ "J9": {
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+  "sym": "Connector_Generic:Conn_01x02",
+  "val": "I2C vom ESP",
+  "rot": 90,
+  "tx": 27.08,
+  "ty": -17.5,
+  "map": {
+   "SCL": "1",
+   "SDA": "2"
+  },
+  "dev": 0.0
+ }
+}
