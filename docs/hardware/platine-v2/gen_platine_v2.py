@@ -112,8 +112,8 @@ for n, (x, y, net) in J6.items():
 MIC_C = (J6X0 + P, (EY + J6Y2) / 2)            # Mitte des Moduls = Schallloch
 
 # --- ARGB-Eingang vom Mainboard (J4, 1x4 90 Grad an der rechten Kante): 5V (nc), D, Luecke, G
-AX = 28.5     # J4 1 mm weiter nach innen (war 29,5), damit die Stiftleisten-Zeichnung nicht ueber R3/R4 liegt
-RX = 22.0     # R3 (R4 daneben), 3 mm naeher am IC (war 25,0)
+AX = 26.5     # J4 3 mm weiter nach innen (war 29,5): Stiftleiste liegt mit der Zeichnung ganz auf der Platine
+RX = 19.5     # R3 (R4 daneben), 5,5 mm naeher am IC (war 25,0)
 pad("J4.5V", AX, 0.0, "ARGB_5V_NC", drill=1.0)
 pad("J4.D", AX, P, "ARGB_D", drill=1.0)
 pad("J4.G", AX, 3 * P, "GND", drill=1.0, shape="square")

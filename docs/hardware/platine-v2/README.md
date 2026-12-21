@@ -24,7 +24,7 @@ Ansicht von der Bauteilseite. Gelb ist die Massefläche (GND), die farbigen Bahn
 - Bis zur Sockeldecke sind über der Platine ca. 17 mm frei. Die höchsten Bauteile sind F1 (RGEF400, Körper ca. 13 mm, mit Beinchen-Knick ca. 15 mm) und D2 (stehend, ca. 12 mm). Wird es zu eng, F1 vor dem Einlöten flach umlegen (die Beinchen sind lang genug). C1 und C4 liegen. C4 (Ø 8,2 mm, 16,7 mm lang) liegt mit dem Körper nach unten zwischen Befestigungsloch (−29/21) und D1 (Körper x −26,2…−18,0, y 10,6…27,3); der Schraubenkopf bleibt ca. 0,6 mm frei, zu C1 bleiben ca. 0,9 mm.
 - Das Mikrofonmodul liegt flach auf zwei kurzen 1×3-Stiftleisten im markierten Kreis vorne rechts. Die Mitte (= Schallloch) liegt bei x 17,04 / y 22,69. Der Mikrofonchip zeigt nach unten zur Platine, die Beschriftung mit dem Schallloch nach oben. Genau darüber braucht der Sockel eine Schallöffnung. Zum Schraubenkopf bei (29/21) bleiben ca. 2,5 mm.
 - **J7 nicht als gerade Stiftleiste mit Dupont-Stecker** (zu hoch): 90°-Stiftleiste nach vorne oder Litze direkt einlöten, am ESP-Ende Dupont-Buchsen.
-- J4 (ARGB, 90°-Stiftleiste) zeigt an der rechten Kante nach außen. Seine Pads sitzen bei x 28,5 (1 mm weiter innen als vorher), R3 bei x 22,0 und R4 bei x 19,46 (3 mm näher am IC), damit die Stiftleiste nicht über die Widerstände ragt. Hinweis: Die Lage von J4 ist im Sockel-Modell (ARGB-Schlitz) zu prüfen.
+- J4 (ARGB, 90°-Stiftleiste) zeigt an der rechten Kante nach außen. Seine Pads sitzen bei x 26,5 (3 mm weiter innen als vorher), R3 bei x 19,5 und R4 bei x 16,96 (5,5 mm näher am IC), damit die Stiftleiste mit ihrer Zeichnung ganz auf der Platine liegt und nicht über die Widerstände ragt. Hinweis: Die Lage von J4 ist im Sockel-Modell (ARGB-Schlitz) zu prüfen.
 
 ## Dateien
 
