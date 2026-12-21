@@ -112,8 +112,8 @@ for n, (x, y, net) in J6.items():
 MIC_C = (J6X0 + P, (EY + J6Y2) / 2)            # Mitte des Moduls = Schallloch
 
 # --- ARGB-Eingang vom Mainboard (J4, 1x4 90 Grad an der rechten Kante): 5V (nc), D, Luecke, G
-AX = 26.5     # J4 3 mm weiter nach innen (war 29,5): Stiftleiste liegt mit der Zeichnung ganz auf der Platine
-RX = 19.5     # R3 (R4 daneben), 5,5 mm naeher am IC (war 25,0)
+AX = 21.5     # J4 7 mm weiter nach innen (war 29,5): die 90°-Stiftleiste (lange Stifte nach +x, 10 mm) liegt samt Zeichnung ganz auf der Platine
+RX = 18.0     # R3 (R4 daneben), 7 mm naeher am IC (war 25,0)
 pad("J4.5V", AX, 0.0, "ARGB_5V_NC", drill=1.0)
 pad("J4.D", AX, P, "ARGB_D", drill=1.0)
 pad("J4.G", AX, 3 * P, "GND", drill=1.0, shape="square")
@@ -463,7 +463,7 @@ silk_items = [
     silk_circle(MIC_C[0], MIC_C[1], 7.1), silk_text("MIC", MIC_C[0], MIC_C[1], 1.0),
     # ARGB
     silk_text("ARGB", AX, 10.0, 1.0), silk_text("R3", RX, 7.1), silk_text("R4", RX - 4.5, 3.8),
-    silk_text("5V", AX - 2.1, 0.0, 1.0), silk_text("D", AX - 2.1, P, 1.0), silk_text("G", AX - 2.1, 3 * P, 1.0),
+    silk_text("5V", AX + 2.3, 0.0, 1.0), silk_text("D", AX + 2.1, P, 1.0), silk_text("G", AX + 2.1, 3 * P, 1.0),
     LineString([(AX - 0.42, 2 * P - 0.42), (AX + 0.42, 2 * P + 0.42)]).buffer(SILK_W / 2, 8),
     # Copyright
     silk_text("KOPFHOERER V2", 6.0, -17.0, 1.0),
@@ -656,9 +656,9 @@ label(MIC_C[0], MIC_C[1], "Mikrofon INMP441", fs)
 for n, (x, y, net) in J6.items():
     label(x, y + (1.9 if y == EY else -1.6), n, fs)
 label(AX - 0.4, 10.2, "ARGB 90°", fs)
-label(AX - 2.2, 0.0, "5V nc", fs)
-label(AX - 2.1, P, "D", f2)
-label(AX - 2.1, 3 * P, "G", f2)
+label(AX + 3.0, 0.0, "5V nc", fs)
+label(AX + 2.1, P, "D", f2)
+label(AX + 2.1, 3 * P, "G", f2)
 label(RX, 7.2, "R3", f1)
 label(RX - 4.6, 3.8, "R4", f1)
 for k in ("D1.K", "D2.K"):   # Kathode (Ring) am eckigen Pad
