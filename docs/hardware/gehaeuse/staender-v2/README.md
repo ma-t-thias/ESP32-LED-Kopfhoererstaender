@@ -1,10 +1,10 @@
 # Ständer v2: Aufbau- und Zusammenbauanleitung
 
-Stand Sockel v28 / Boden v12 / Leuchtring v7 / Gesamtansicht v46 (20.12.2026). Eigene Neukonstruktion (CC BY-NC-SA 4.0, © 2026 Matthias Steis), ohne Teile aus dem Thingiverse-Original.
+Stand Sockel v30 / Boden v14 / Leuchtring v7 / Gesamtansicht v48 (20.12.2026). Eigene Neukonstruktion (CC BY-NC-SA 4.0, © 2026 Matthias Steis), ohne Teile aus dem Thingiverse-Original.
 
 > **Hinweis:** Der Ständer ist noch nicht komplett probegedruckt. Maße wie die der USB-C-Platine (20 × 14 × 1,6 mm) sind teils Annahmen und müssen beim ersten Aufbau nachgemessen werden. Aktuelle Druckdateien: [`stl/`](stl/README.md).
 
-Maße und gerenderte Ansichten gelten für v46. Nach einer CAD-Änderung lassen sie sich mit `gen_bilder.py` (Blender, aus `tools/blender/stl/`) und `gen_blueprint.py` neu erzeugen. Nur `turm_inlay_unten.png` und `klima_kammer.png` sind einzeln gerendert.
+Maße und gerenderte Ansichten gelten für v48. Nach einer CAD-Änderung lassen sie sich mit `gen_bilder.py` (Blender, aus `tools/blender/stl/`) und `gen_blueprint.py` neu erzeugen. Nur `turm_inlay_unten.png` und `klima_kammer.png` sind einzeln gerendert.
 
 Weitere Unterlagen:
 
@@ -22,17 +22,17 @@ Weitere Unterlagen:
 | 3 | Seiten-Inlay links (Rauten) | `Inlay_Seite_B_links.stl` |
 | 4 | Seiten-Inlay rechts (Rauten) | `Inlay_Seite_B_rechts.stl` |
 | 5 | Säulen-Streifen vorne | `Inlay_Saeule_v3.stl` |
-| 6 | Säule B (Rauten) | `Saeule_v4_B_Rauten.stl` |
+| 6 | Säule B (Rauten) | `Saeule_v5_B_Rauten.stl` |
 | 7 | Deckel Display-Gehäuse (hochkant) | `ESP32_Lid_hochkant_v2.stl` (ohne Mikro-Rahmen) |
 | 8 | Display ESP32-C6-Touch-LCD-1.9 (Display mit ESP) | Kaufteil Waveshare |
 | 9 | ESP32-C6-Board | steckt im Displaymodul (Nr. 8) |
 | 10 | Inlay Lichtschlitz hinter dem Display-Turm | `Inlay_Turm_hinten_v3.stl` |
-| 11 | Sockel-Schale v28 | `Sockel_oval_v28.stl` |
-| 12 / 13 | Augen-Inlay links / rechts | `Inlay_Augen_links_v5.stl`, `Inlay_Augen_rechts_v5.stl` |
+| 11 | Sockel-Schale v30 | `Sockel_oval_v30.stl` |
+| 12 / 13 | Augen-Inlay links / rechts | `Inlay_Augen_links_v6.stl`, `Inlay_Augen_rechts_v6.stl` |
 | 14 | Leuchtring 10 mm mit Lichtfalz-Lippe | `Inlay_Leuchtring_v7.stl` |
 | 15 | USB-C-Platine 20 × 14 | Kaufteil |
 | 16 | Platine v2 (64 × 52) | [`platine-v2/`](../../platine-v2/), mit INMP441 und ARGB-Stecker |
-| 17 | Bodenplatte | `Boden_v12.stl` |
+| 17 | Bodenplatte | `Boden_v14.stl` |
 | 18 | TPU-Fuß (4×) | `TPU_Fuss_4x.stl` |
 | 19 | Blende für die ARGB-Öffnung (optional) | `ARGB_Blende_v1.stl` |
 | 20 | Deckel der Kammer für den Klimasensor SHT31 (immer einsetzen, Sensor optional, [Abschnitt 5](#5-optional-raumklima-sensor-sht31)) | `Klima_Deckel_v8.stl` |
@@ -167,7 +167,7 @@ Alle Maße in mm. Das vollständige Maßblatt mit Ansichten ist die [Maßzeichnu
 | Maß | Wert |
 |---|---|
 | Baugruppe (B × T × H) | 184 × 156 × 283 |
-| Sockel v28 | 180 × 152, z 3 bis 69,9 (Display-Turm 3 mm höher als v9, mit Deckel bis 71,8), Deck bei z = 28 |
+| Sockel v30 | 180 × 152, z 3 bis 69,9 (Display-Turm 3 mm höher als v9, mit Deckel bis 71,8), Deck bei z = 28 |
 | Leuchtring v7 | 10 hoch (z 1,7 bis 11,7), Lichtkanal innen 6,5, Wände oben/unten 1,75. Lippe oben innen 1,0 × 1,2 (bis z 12,9), Falz in der Schale 1,2 × 1,4, Spiel 0,2, Fasen 0,5. Ringnut bis z 12,0 |
 | LED-Rippe im Boden | Klebefläche z 0,7 bis 13,0 (12,3 hoch), Kanalboden 0,7 dick, Ringauflage z 1,7, Anschlag 1,3 hoch mit 0,4-Fase; vorne unter dem Display durchgehend, Tasche in der Schale 46 mm breit bis z 13,3 |
 | Augen-Fenster | 3 Schlitze je Seite, 45° (nach außen ansteigend), 3,6 breit, von innen nach außen 6 / 8 / 9,8 hoch |
@@ -187,8 +187,8 @@ Koordinaten: z nach oben, vorne (Displayseite) = +Y, USB-C hinten.
 
 ## 8. Offene Punkte
 
-- Es gibt auch Variante A (glatt, `Saeule_v4_A_Glatt.stl` mit `Inlay_Seite_A_*`). Diese Anleitung beschreibt Variante B (Rauten).
-- Probedruck von Sockel v28, Leuchtring v7, Boden v12, Augen v5, Turm-Inlay v3, Deckel v2, Säule v4, ARGB-Blende, Auflage v7 und Druckplatte v2 steht noch aus.
+- Es gibt auch Variante A (glatt, `Saeule_v5_A_Glatt.stl` mit `Inlay_Seite_A_*`). Diese Anleitung beschreibt Variante B (Rauten).
+- Probedruck von Sockel v30, Leuchtring v7, Boden v14, Augen v6, Turm-Inlay v3, Deckel v2, Säule v5, ARGB-Blende, Auflage v7 und Druckplatte v2 steht noch aus.
 - Klima-Sensor: Federzungen und Einfluss der Eigenwärme sind noch nicht erprobt.
 - Echte Maße der ARGB-Buchse nachmessen, dann die Parameter `Buchse_*` anpassen.
 - Das Einfädeln des FSR-Kabels von unten und das Trennen des LED-Streifens am Rippenende sind aus den CAD-Maßen abgeleitet und beim ersten Aufbau zu prüfen.

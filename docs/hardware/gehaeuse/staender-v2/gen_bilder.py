@@ -7,7 +7,7 @@ Danach gen_blueprint.py ausfuehren, wenn sich Masse geaendert haben. Bei neuem C
 import bpy, sys, os, math
 from mathutils import Vector, Matrix
 
-STAND = "v46 (20.12.2026)"
+STAND = "v48 (20.12.2026)"
 argv = sys.argv[sys.argv.index("--") + 1:]
 STL, OUT = os.path.abspath(argv[0]), os.path.abspath(argv[1])
 os.makedirs(OUT, exist_ok=True)
@@ -49,14 +49,14 @@ PARTS = {
     "Inlay_Seite_links": ("Inlay_Seite_links.stl", FLUOR, "Seiten-Inlay links (B Rauten)"),
     "Inlay_Seite_rechts": ("Inlay_Seite_rechts.stl", FLUOR, "Seiten-Inlay rechts (B Rauten)"),
     "Diffusor": ("Diffusor.stl", FLUOR, "Saeulen-Streifen vorne (Inlay_Saeule_v3)"),
-    "Saeule": ("Saeule.stl", PLA, "Saeule v4 B Rauten"),
+    "Saeule": ("Saeule.stl", PLA, "Saeule v5 B Rauten"),
     "ESP32_Lid": ("ESP32_Lid_hochkant_v2.stl", PLA, "Deckel Display-Gehaeuse (hochkant)"),
     "Display_Gehaeuse": ("Display_Gehaeuse.stl", (0.05, 0.05, 0.06, 1), "Display ESP32-C6-Touch-LCD-1.9 (Rahmen)"),
     "Display_LCD": ("Display_LCD.stl", (0.10, 0.15, 0.30, 1), "Display-Glas"),
     "ESP32_Modul": ("ESP32_Modul.stl", (0.15, 0.25, 0.55, 1), "ESP32-C6-Board"),
     "Inlay_Turm_hinten": ("Inlay_Turm_hinten.stl", FLUOR, "Inlay Lichtschlitz hinter Display-Turm"),
-    "Sockel_oval": ("Sockel_oval.stl", PLA, "Sockel-Schale v28"),
-    "Inlay_Augen_links": ("Inlay_Augen_links.stl", FLUOR, "Augen-Inlay links v5"),
+    "Sockel_oval": ("Sockel_oval.stl", PLA, "Sockel-Schale v30"),
+    "Inlay_Augen_links": ("Inlay_Augen_links.stl", FLUOR, "Augen-Inlay links v6"),
     "Inlay_Augen_rechts": ("Inlay_Augen_rechts.stl", FLUOR, "Augen-Inlay rechts v5"),
     "Inlay_Leuchtring": ("Inlay_Leuchtring.stl", FLUOR, "Leuchtring v7 (10 mm)"),
     "USB_C_Buchse": ("USB_C_Buchse_v2.stl", (0.75, 0.75, 0.78, 1), "USB-C-Buchse"),
@@ -67,7 +67,7 @@ PARTS = {
     "PCB2_J4_Stecker": ("PCB2_J4_Stecker.stl", (0.9, 0.9, 0.9, 1), "ARGB-Stecker J4"),
     "Klima_Deckel": ("Klima_Deckel.stl", PLA, "Klima-Deckel v8"),
     "SHT31_Modul": ("SHT31_Modul.stl", (0.35, 0.15, 0.50, 1), "SHT31-Modul (optional)"),
-    "Boden_Diffusor": ("Boden_Diffusor.stl", PLA, "Bodenplatte v12"),
+    "Boden_Diffusor": ("Boden_Diffusor.stl", PLA, "Bodenplatte v14"),
     "TPU_Fuss": ("TPU_Fuss.stl", TPU, "TPU-Fuss (4x)"),
     "ARGB_Blende": ("ARGB_Blende.stl", PLA, "Blende ARGB-Oeffnung (optional)"),
 }
@@ -273,12 +273,12 @@ with open(os.path.join(OUT, "explosion_gesamt_legende.txt"), "w", encoding="utf-
     fh.write(f"Explosionsansicht Staender v2, Stand Gesamtansicht {STAND}, Variante B \"Rauten\"\n")
     fh.write("Nr | Teil | Druckdatei bzw. Herkunft\n")
     files = {"Druckplatte": "Druckplatte_FSR_v2.stl", "Auflage": "Auflage_v7.stl", "Inlay_Seite_links": "Inlay_Seite_B_links.stl",
-             "Inlay_Seite_rechts": "Inlay_Seite_B_rechts.stl", "Diffusor": "Inlay_Saeule_v3.stl", "Saeule": "Saeule_v4_B_Rauten.stl",
+             "Inlay_Seite_rechts": "Inlay_Seite_B_rechts.stl", "Diffusor": "Inlay_Saeule_v3.stl", "Saeule": "Saeule_v5_B_Rauten.stl",
              "ESP32_Lid": "ESP32_Lid_hochkant_v2.stl", "Display_Gehaeuse": "Kaufteil Waveshare ESP32-C6-Touch-LCD-1.9 (Display)",
              "ESP32_Modul": "Kaufteil ESP32-C6-Board (Teil des Displaymoduls)", "Inlay_Turm_hinten": "Inlay_Turm_hinten_v3.stl",
-             "Sockel_oval": "Sockel_oval_v28.stl", "Inlay_Augen_links": "Inlay_Augen_links_v5.stl", "Inlay_Augen_rechts": "Inlay_Augen_rechts_v5.stl",
+             "Sockel_oval": "Sockel_oval_v30.stl", "Inlay_Augen_links": "Inlay_Augen_links_v6.stl", "Inlay_Augen_rechts": "Inlay_Augen_rechts_v6.stl",
              "Inlay_Leuchtring": "Inlay_Leuchtring_v7.stl", "USB_C_Platine": "Kaufteil USB-C-Buchsenplatine 20 x 14",
-             "PCB2_Platine": "Platine v2 (64 x 52, mit Bauteilen, Elko, INMP441, ARGB-Stecker)", "Boden_Diffusor": "Boden_v12.stl",
+             "PCB2_Platine": "Platine v2 (64 x 52, mit Bauteilen, Elko, INMP441, ARGB-Stecker)", "Boden_Diffusor": "Boden_v14.stl",
              "TPU_Fuss": "TPU_Fuss_4x.stl (4 Stueck, Bild zeigt 1)",
              "ARGB_Blende": "ARGB_Blende_v1.stl", "Klima_Deckel": "Klima_Deckel_v8.stl"}
     for i, k in leg:
