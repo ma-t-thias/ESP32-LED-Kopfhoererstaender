@@ -20,3 +20,6 @@ Generator-Stand claude/platine-argb-versatz geprueft (Abweichung unter 0,05 mm).
 Auf main stehen ohne PR 88 im Generator noch die alten Werte (J4 x 29,5): dann weichen KiCad und Generator an J4, R3, R4, J8, J9 ab.
 
 3D-Ansicht in KiCad: Platine oeffnen, Alt+3.
+
+Lage im Zeichenblatt: Die Platinenmitte liegt in der Mitte des A4-Blatts (148,5 / 105). Umrechnung vom Generator in den Editor:
+x_kicad = 148,5 + x_gen, y_kicad = 109,0 - y_gen (Beispiel: Loch H1 (-29/-19) liegt bei (119,5 / 128,0)). Fuer Gerber und Generator ohne Bedeutung.
