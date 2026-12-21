@@ -1,4 +1,4 @@
-# Ständer v2 – Druckdateien (Stand Sockel v30 / Boden v14 / Leuchtring v7 / Gesamtansicht v48, 20.12.2026)
+# Ständer v2 – Druckdateien (Stand Sockel v30 / Boden v14 / Leuchtring v7 / Gesamtansicht v55, 20.12.2026)
 
 Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugruppen `Staender_v39_Gesamt_A` und `Staender_v39_Gesamt_B`. Die SolidCraft-Quellen (`.sc`) und die ausführliche `DRUCKLISTE.txt` liegen auf Matthias' PC unter `ESP32-Umbau\Passprobe\Sensoren\`.
 
@@ -64,7 +64,7 @@ Die Seiten-Inlays passen unverändert zur Säule v5.
 - **Sockel v25 (Gesamtansicht v33):** Der Übergang vom Deck zur Umfassung der Säule ist an allen vier Außenkanten mit R 3 verrundet (`Kragen_R`). Innen vorne sind es R 1,7, mehr als 1,8 würde die Säule anheben.
 - **Sockel v26–v27 (Gesamtansicht v36):** Der Radius um die Umfassung der Säule läuft auch um die Ecken (`Kragen_R_Ecke` 2). Der Klimasensor sitzt jetzt innen hinten links in einer Kammer mit fünf ovalen Luftschlitzen (2 × 7 mm, seit v27 mit runden Enden), Deckel `Klima_Deckel_v2`. Die Sollbruchstelle aus v23 und die Kapsel außen entfallen. Parameter `Klima_*`.
 - **Klima-Deckel v3 (Gesamtansicht v39):** Zwei Schienen für das gemessene SHT31-Modul (10,4 × 12,6 mm) statt der vier Auflagen. Sockel v27 ist unverändert.
-- **Verrundungen (Gesamtansicht v48, 21.12.2026):** Nach Matthias' Vorschlag sind die Kanten an Durchgangslöchern und Taschen verrundet (R 0,4 bis 1 mm, am Rand der ESP32-Tasche R 2), damit sich Stützen leichter lösen und keine scharfen Kanten im Kunststoff bleiben. Sockel v30 (Löcher unten, Rampe, Kammer, Schlitze), Boden v14 (Schraub- und Fußlöcher), Säule v5 (die zwei 1,7-mm-Löcher oben) und Augen-Inlays v6. Außenmaße unverändert; ungedruckt.
+- **Verrundungen (Gesamtansicht v55, 21.12.2026):** Nach Matthias' Vorschlag sind die Kanten an Durchgangslöchern und Taschen verrundet (R 0,4 bis 1 mm, am Rand der ESP32-Tasche R 2), damit sich Stützen leichter lösen und keine scharfen Kanten im Kunststoff bleiben. Sockel v30 (Löcher unten, Rampe, Kammer, Schlitze), Boden v14 (Schraub- und Fußlöcher), Säule v5 (die zwei 1,7-mm-Löcher oben) und Augen-Inlays v6. Außenmaße unverändert; ungedruckt.
 - **Klima-Deckel v8 und Sockel v28 (Gesamtansicht v46):** Aussparung nach hinten offen, die 45°-Schräge unter den oberen Lippen ist weg (Nut 1,65 statt 1,95 mm), 1-mm-Einlauffase an den Schienen. Der Sockel hat hinter der Stiftleiste eine 0,4 mm tiefe Freimachung in der Kammerwand. Deckel probegedruckt, die Platine klemmt nicht; Sockel v30 ungedruckt.
 - **Klima-Deckel v5 (Gesamtansicht v43):** Aussparung 10,9 × 3,4 mm in der Platte, damit eine Stiftleiste 1×4 von unten ins Modul gelötet werden kann.
 - **Klima-Deckel v4 (Gesamtansicht v40):** Das Modul liegt von unten an beiden langen Kanten 1,0 mm auf (`Klima_Auflage_ueber`), die obere Lippe greift nur noch 0,5 mm über (`Klima_Lippe_ueber`), damit 0,9 mm Luft zum IC bleiben (IC 1,4 mm vom Rand).
@@ -72,4 +72,8 @@ Die Seiten-Inlays passen unverändert zur Säule v5.
 
 Zusätzlich nötig: Moosgummi-Ring Ø10/Ø7 × 1,5 mm zwischen Mikrofon und Kragen. Schrauben und Elektronik stehen in `DRUCKLISTE.txt` auf Matthias' PC.
 
-Die STLs für die Blender-Simulation (Montagelage) liegen getrennt in `tools/blender/stl/`, Stand Gesamtansicht v48 B.
+Die STLs für die Blender-Simulation (Montagelage) liegen getrennt in `tools/blender/stl/`, Stand Gesamtansicht v55 B.
+
+## Gesamtansicht v55 (21.12.2026): nur die Platine-Darstellung hat sich geändert
+
+Die Druckteile (Sockel v30, Boden v14, Säule v5, Augen v6, Klima-Deckel v8 usw.) sind unverändert gegenüber v48, deshalb gibt es hier keine neuen STLs. In der Gesamtansicht wurden nur die Bauteile der Platine v2 an das KiCad-Projekt angeglichen: Elkos C1/C4 exakt 8,2 × 16,7 mm mit 1,0 mm Abstand zum Pad und Beinchen, Polyfuse F1 (RGEF400) flacher (8,5 × 2,5 × 11,5 mm), Mikrofon INMP441 mit Chip und Schallloch, J8/J9 und J4 in einer Spalte (x 21,5). Die Platinen-Teile liegen für Blender und Bilder in `tools/blender/stl/PCB2_*.stl`.

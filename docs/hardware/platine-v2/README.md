@@ -16,12 +16,16 @@ Die Platine v2 sitzt im neuen ovalen Sockel des Ständers v2 (siehe [`../gehaeus
 
 Ansicht von der Bauteilseite. Gelb ist die Massefläche (GND), die farbigen Bahnen sind die übrigen Netze (Kupfer unten). Die hellblau gestrichelten Linien liegen auf der Bauteilseite: 3V3 zum Mikrofon und eine kurze Masse-Brücke von L/R zu GND am Mikrofon.
 
+## KiCad-Projekt
+
+Zusätzlich zum Generator gibt es ein KiCad-Projekt in [`kicad/`](kicad/) (Schaltplan, Leiterplatte, 3D-Modelle, Prüfberichte). **Der Generator `gen_platine_v2.py` bleibt die Vorlage, bestellt wird mit den Gerbern aus `out/`.** Das KiCad-Projekt hat dieselben Pads, Bohrungen, Netze und denselben Umriss und ist zum Ansehen in 3D (Alt+3), für ERC/DRC und für spätere Änderungen von Hand gedacht. Es entspricht dem Layout von PR 88 (J4 x 21,5, R3 x 18,0, R4 x 15,46, J8/J9 x 21,5). Details in [`kicad/LIESMICH.txt`](kicad/LIESMICH.txt).
+
 ## Maße und Einbau
 
 - Größe **64 × 52 mm**, Ecken mit 2 mm gerundet. Koordinaten wie im SolidCraft-Modell: Ursprung = Mitte des Sockels, +y zeigt zum Display.
 - Umriss x −32…32, y −22…30.
 - 4 Befestigungslöcher Ø 2,7 mm für M2,5 bei (−29/−19), (29/−19), (−29/21), (29/21). Die Dome im Sockel-Boden müssen an diese Stellen.
-- Bis zur Sockeldecke sind über der Platine ca. 17 mm frei. Die höchsten Bauteile sind F1 (RGEF400, Körper ca. 13 mm, mit Beinchen-Knick ca. 15 mm) und D2 (stehend, ca. 12 mm). Wird es zu eng, F1 vor dem Einlöten flach umlegen (die Beinchen sind lang genug). C1 und C4 liegen. C4 (Ø 8,2 mm, 16,7 mm lang) liegt mit dem Körper nach unten zwischen Befestigungsloch (−29/21) und D1 (Körper x −26,2…−18,0, y 10,6…27,3); der Schraubenkopf bleibt ca. 0,6 mm frei, zu C1 bleiben ca. 0,9 mm.
+- Bis zur Sockeldecke sind über der Platine ca. 17 mm frei. Die höchsten Bauteile sind F1 (RGEF400, flaches Rechteck, im Modell 8,5 × 2,5 × 11,5 mm, laut Datenblatt höchstens 8,9 × 3,0 × 12,8 mm, Oberkante der Platte ca. 14,3 mm über der Platine, bis zur Sockeldecke bleiben im Worst Case etwa 2,7 mm) und D2 (stehend, ca. 12 mm). Wird es zu eng, F1 vor dem Einlöten flach umlegen (die Beinchen sind lang genug). C1 und C4 liegen. C4 (Ø 8,2 mm, 16,7 mm lang) liegt mit dem Körper nach unten zwischen Befestigungsloch (−29/21) und D1 (Körper x −26,2…−18,0, y 10,6…27,3); der Schraubenkopf bleibt ca. 0,6 mm frei, zu C1 bleiben ca. 0,9 mm.
 - Das Mikrofonmodul liegt flach auf zwei kurzen 1×3-Stiftleisten im markierten Kreis vorne rechts. Die Mitte (= Schallloch) liegt bei x 17,04 / y 22,69. Der Mikrofonchip zeigt nach unten zur Platine, die Beschriftung mit dem Schallloch nach oben. Genau darüber braucht der Sockel eine Schallöffnung. Zum Schraubenkopf bei (29/21) bleiben ca. 2,5 mm.
 - **J7 nicht als gerade Stiftleiste mit Dupont-Stecker** (zu hoch): 90°-Stiftleiste nach vorne oder Litze direkt einlöten, am ESP-Ende Dupont-Buchsen.
 - J4 (ARGB, 90°-Stiftleiste) zeigt an der rechten Kante nach außen.
