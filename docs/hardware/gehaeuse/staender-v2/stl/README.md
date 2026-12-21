@@ -1,8 +1,8 @@
-# Ständer v2 – Druckdateien (Stand Sockel v28 / Boden v12 / Leuchtring v7 / Gesamtansicht v46, 20.12.2026)
+# Ständer v2 – Druckdateien (Stand Sockel v30 / Boden v14 / Leuchtring v7 / Gesamtansicht v48, 20.12.2026)
 
 Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugruppen `Staender_v39_Gesamt_A` und `Staender_v39_Gesamt_B`. Die SolidCraft-Quellen (`.sc`) und die ausführliche `DRUCKLISTE.txt` liegen auf Matthias' PC unter `ESP32-Umbau\Passprobe\Sensoren\`.
 
-> **Nicht probegedruckt:** Sockel v28, Leuchtring v7, Boden v12, Augen v5, Turm-Inlay v3, Deckel v2, Säule v4 und die ARGB-Blende sind noch ungedruckt.
+> **Nicht probegedruckt:** Sockel v30, Leuchtring v7, Boden v14, Augen v6, Turm-Inlay v3, Deckel v2, Säule v5 und die ARGB-Blende sind noch ungedruckt.
 
 **Druckeinstellungen:** PLA 0,2 mm Schicht, 3 Wände, 20 % Füllung · Fluor-PLA 100 % konzentrisch, 0,4-mm-Düse · TPU (Shore 95A) 100 %
 
@@ -12,8 +12,8 @@ Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugr
 
 | Datei | Teil | Material | Stück | Hinweis |
 |---|---|---|---|---|
-| `Sockel_oval_v28.stl` | Sockel-Schale | PLA schwarz | 1 | aufrecht, so wie die STL liegt, **mit Stützen** (normal, nur ab Druckbett). Nicht auf die Oberseite drehen: der schräge Display-Turm läge zuerst auf. Die Stützen sitzen unter dem Deck und der Wand, die sichtbare Oberseite bleibt sauber. Änderungen ab v9 siehe unten |
-| `Boden_v12.stl` | Bodenplatte | PLA schwarz | 1 | flach, ohne Stützen; USB-C-Führung hinten. Nur zusammen mit Sockel ab v24; 4 Dome für Platine v2 (M2,5 selbstschneidend). LED-Rippe 13 mm hoch (Klebefläche 12,3 mm), Kanalboden unter dem LED-Streifen nur 0,7 mm (3–4 Schichten), Ringauflage bei z 1,7, Anschlag 1,3 mm mit 0,4-mm-Fase. LED-Rippe vorne durchgehend |
+| `Sockel_oval_v30.stl` | Sockel-Schale | PLA schwarz | 1 | aufrecht, so wie die STL liegt, **mit Stützen** (normal, nur ab Druckbett). Nicht auf die Oberseite drehen: der schräge Display-Turm läge zuerst auf. Die Stützen sitzen unter dem Deck und der Wand, die sichtbare Oberseite bleibt sauber. Änderungen ab v9 siehe unten |
+| `Boden_v14.stl` | Bodenplatte | PLA schwarz | 1 | flach, ohne Stützen; USB-C-Führung hinten. Nur zusammen mit Sockel ab v24; 4 Dome für Platine v2 (M2,5 selbstschneidend). LED-Rippe 13 mm hoch (Klebefläche 12,3 mm), Kanalboden unter dem LED-Streifen nur 0,7 mm (3–4 Schichten), Ringauflage bei z 1,7, Anschlag 1,3 mm mit 0,4-mm-Fase. LED-Rippe vorne durchgehend |
 | `Auflage_v7.stl` | Kopfhörer-Auflage | PLA schwarz | 1 | auf der Rückseite liegend, ohne Stützen. Bajonett mit Endanschlag und Rastung, Außenkanten R 2, Sattel innen R 2, FSR-Kanal mit Bogen (R 4 / R 7) statt 90°-Knick |
 | `Druckplatte_FSR_v2.stl` | Druckplatte für den FSR | PLA schwarz | 1 | **stehend** drucken (auf dem Rand, Nasen 45° schräg, 5 mm Haftrand, Wandmodus Arachne), sonst geht die Stützstruktur schlecht ab und die 0,4 mm dünnen Nasen fehlen. Dreh-Schlitz 12 × 2 × 1 mm oben. Quer einsetzen (Nasen in die Schlitze vorn/hinten), mit Münze im Uhrzeigersinn bis zum Klick drehen, dann passt die Wölbung zur Auflage |
 | `ESP32_Lid_hochkant_v2.stl` | Deckel Display-Gehäuse | PLA schwarz | 1 | hochkant-Variante **ohne** Mikro-Rahmen, USB-Öffnung 12,5 × 7,5 ganz durch. Die STL liegt in Einbaulage (20° geneigt): im Slicer flach auf die Oberseite legen |
@@ -22,15 +22,15 @@ Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugr
 | `Inlay_Saeule_v3.stl` | Säulen-Streifen vorne | Fluor-PLA | 1 | Flansch + 8 Klemmnoppen, von unten in die Nut schieben |
 | `Inlay_Turm_hinten_v3.stl` | Lichtschlitz hinter dem Display-Turm | Fluor-PLA | 1 | Flansch aufs Bett, ohne Stützen. Von innen an der Säulenseite einhaken, an der Turmseite hochdrücken, bis es klickt. Nur zu Sockel ab v24 |
 | `Inlay_Leuchtring_v7.stl` | Leuchtring 10 mm | Fluor-PLA | 1 | flach, Lippe nach oben, **mit Stützen** unter der oberen Wand (sie ragt 3,3 mm frei nach innen); von der offenen Innenseite her entfernen. C-Profil, Lichtkanal innen 6,5 mm, Wände 1,75 mm, Lichtfalz-Lippe 1,0 × 1,2 mm mit 0,5-mm-Fase. Passt zu Sockel ab v22 und Boden ab v10 |
-| `Inlay_Augen_links_v5.stl` | Augen links (3 Fenster + Flansch) | Fluor-PLA | 1 | stehend wie eingebaut, ggf. Baumstützen. Schlitze 45°, nur zu Sockel ab v24 |
-| `Inlay_Augen_rechts_v5.stl` | Augen rechts | Fluor-PLA | 1 | wie links |
+| `Inlay_Augen_links_v6.stl` | Augen links (3 Fenster + Flansch) | Fluor-PLA | 1 | stehend wie eingebaut, ggf. Baumstützen. Schlitze 45°, nur zu Sockel ab v24 |
+| `Inlay_Augen_rechts_v6.stl` | Augen rechts | Fluor-PLA | 1 | wie links |
 | `TPU_Fuss_4x.stl` | Fuß Ø12 × 5 mm | TPU | 4 | Pilzkopf-Zapfen rastet im Boden ein |
 
 ## Variante A „Glatt“ (durchgehender Lichtstreifen)
 
 | Datei | Teil | Material | Stück | Hinweis |
 |---|---|---|---|---|
-| `Saeule_v4_A_Glatt.stl` | Säule | PLA schwarz | 1 | auf der Seite liegend, ohne Stützen |
+| `Saeule_v5_A_Glatt.stl` | Säule | PLA schwarz | 1 | auf der Seite liegend, ohne Stützen |
 | `Inlay_Seite_A_links.stl` | Seiten-Inlay links | Fluor-PLA | 1 | Außenfläche aufs Bett |
 | `Inlay_Seite_A_rechts.stl` | Seiten-Inlay rechts | Fluor-PLA | 1 | wie links |
 
@@ -38,11 +38,11 @@ Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugr
 
 | Datei | Teil | Material | Stück | Hinweis |
 |---|---|---|---|---|
-| `Saeule_v4_B_Rauten.stl` | Säule | PLA schwarz | 1 | auf der Seite liegend, ohne Stützen |
+| `Saeule_v5_B_Rauten.stl` | Säule | PLA schwarz | 1 | auf der Seite liegend, ohne Stützen |
 | `Inlay_Seite_B_links.stl` | Seiten-Inlay links | Fluor-PLA | 1 | Platte aufs Bett, Stopfen nach oben |
 | `Inlay_Seite_B_rechts.stl` | Seiten-Inlay rechts | Fluor-PLA | 1 | wie links |
 
-Die Seiten-Inlays passen unverändert zur Säule v4.
+Die Seiten-Inlays passen unverändert zur Säule v5.
 
 ## Was sich seit Sockel v9 geändert hat
 
@@ -64,11 +64,12 @@ Die Seiten-Inlays passen unverändert zur Säule v4.
 - **Sockel v25 (Gesamtansicht v33):** Der Übergang vom Deck zur Umfassung der Säule ist an allen vier Außenkanten mit R 3 verrundet (`Kragen_R`). Innen vorne sind es R 1,7, mehr als 1,8 würde die Säule anheben.
 - **Sockel v26–v27 (Gesamtansicht v36):** Der Radius um die Umfassung der Säule läuft auch um die Ecken (`Kragen_R_Ecke` 2). Der Klimasensor sitzt jetzt innen hinten links in einer Kammer mit fünf ovalen Luftschlitzen (2 × 7 mm, seit v27 mit runden Enden), Deckel `Klima_Deckel_v2`. Die Sollbruchstelle aus v23 und die Kapsel außen entfallen. Parameter `Klima_*`.
 - **Klima-Deckel v3 (Gesamtansicht v39):** Zwei Schienen für das gemessene SHT31-Modul (10,4 × 12,6 mm) statt der vier Auflagen. Sockel v27 ist unverändert.
-- **Klima-Deckel v8 und Sockel v28 (Gesamtansicht v46):** Aussparung nach hinten offen, die 45°-Schräge unter den oberen Lippen ist weg (Nut 1,65 statt 1,95 mm), 1-mm-Einlauffase an den Schienen. Der Sockel hat hinter der Stiftleiste eine 0,4 mm tiefe Freimachung in der Kammerwand. Deckel probegedruckt, die Platine klemmt nicht; Sockel v28 ungedruckt.
+- **Verrundungen (Gesamtansicht v48, 21.12.2026):** Nach Matthias' Vorschlag sind die Kanten an Durchgangslöchern und Taschen verrundet (R 0,4 bis 1 mm, am Rand der ESP32-Tasche R 2), damit sich Stützen leichter lösen und keine scharfen Kanten im Kunststoff bleiben. Sockel v30 (Löcher unten, Rampe, Kammer, Schlitze), Boden v14 (Schraub- und Fußlöcher), Säule v5 (die zwei 1,7-mm-Löcher oben) und Augen-Inlays v6. Außenmaße unverändert; ungedruckt.
+- **Klima-Deckel v8 und Sockel v28 (Gesamtansicht v46):** Aussparung nach hinten offen, die 45°-Schräge unter den oberen Lippen ist weg (Nut 1,65 statt 1,95 mm), 1-mm-Einlauffase an den Schienen. Der Sockel hat hinter der Stiftleiste eine 0,4 mm tiefe Freimachung in der Kammerwand. Deckel probegedruckt, die Platine klemmt nicht; Sockel v30 ungedruckt.
 - **Klima-Deckel v5 (Gesamtansicht v43):** Aussparung 10,9 × 3,4 mm in der Platte, damit eine Stiftleiste 1×4 von unten ins Modul gelötet werden kann.
 - **Klima-Deckel v4 (Gesamtansicht v40):** Das Modul liegt von unten an beiden langen Kanten 1,0 mm auf (`Klima_Auflage_ueber`), die obere Lippe greift nur noch 0,5 mm über (`Klima_Lippe_ueber`), damit 0,9 mm Luft zum IC bleiben (IC 1,4 mm vom Rand).
 - **Säule v4:** Die Haltestege des Diffusors sitzen 0,2 mm weiter innen, weil er beim Probedruck klemmte. Der Kabelbogen oben hat R 5.
 
 Zusätzlich nötig: Moosgummi-Ring Ø10/Ø7 × 1,5 mm zwischen Mikrofon und Kragen. Schrauben und Elektronik stehen in `DRUCKLISTE.txt` auf Matthias' PC.
 
-Die STLs für die Blender-Simulation (Montagelage) liegen getrennt in `tools/blender/stl/`, Stand Gesamtansicht v46 B.
+Die STLs für die Blender-Simulation (Montagelage) liegen getrennt in `tools/blender/stl/`, Stand Gesamtansicht v48 B.
