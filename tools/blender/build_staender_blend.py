@@ -1,5 +1,5 @@
 """
-build_staender_blend.py - baut die Blender-Szene des LED-Kopfhoererstaenders (Stand Sockel v30 / Boden v14 / Gesamtansicht v55)
+build_staender_blend.py - baut die Blender-Szene des LED-Kopfhoererstaenders (Stand Sockel v30 / Boden v15 / Gesamtansicht v57)
 
 Aufruf (Blender 4.2+ / 5.x):
     blender --background --python build_staender_blend.py -- [--stl-dir DIR] [--out FILE.blend] [--render FILE.png] [--demo]
@@ -19,7 +19,7 @@ Einheiten: 1 Blender-Einheit = 1 mm (unit_settings.scale_length = 0.001).
 Koordinaten wie im CAD: Ursprung Sockelmitte unten, +Y Richtung Display (vorne), +Z oben.
 
 Collections:
-    Tragteile  - PLA-Teile (Sockel, Boden, Saeule, Auflage, Druckplatte, Display-Gehaeuse, Deckel, ARGB-Blende, TPU-Fuesse)
+    Tragteile  - PLA-Teile (Sockel, Boden, Saeule, Auflage, Druckplatte, Display-Gehaeuse, Deckel, ARGB-Blende, TPU-Fuesse mit Schrauben M3x12)
     Inlays     - Fluor-PLA-Lichtteile (Leuchtring, Augen, Saeulen-Inlays, Turm-Inlay)
     Elektronik - Platine v2 mit Bauteil-Bloecken, ESP32-Modul, LCD, USB-C
     LEDs       - LED_000 ... LED_143 in Datenreihenfolge (LED_COUNT 144, include/config.h)
@@ -71,6 +71,7 @@ PARTS = [
     ("ESP32_Lid_hochkant_v2.stl", "Display_Deckel", "Tragteile", "PLA_Schwarz"),
     ("ARGB_Blende.stl", "ARGB_Blende", "Tragteile", "PLA_Schwarz"),
     ("TPU_Fuss.stl", "TPU_Fuss_1", "Tragteile", "TPU_Schwarz"),
+    ("Schraube_M3x12.stl", "Schraube_M3x12_1", "Tragteile", "Metall"),
     ("Klima_Deckel.stl", "Klima_Deckel", "Tragteile", "PLA_Schwarz"),
     ("Inlay_Leuchtring.stl", "Inlay_Leuchtring", "Inlays", "Fluor_PLA"),
     ("Inlay_Augen_links.stl", "Inlay_Augen_links", "Inlays", "Fluor_PLA"),
@@ -387,9 +388,10 @@ def build(opt):
         o = import_stl(p)
         o.name = name; o.data.name = name
         move_to(o, cols[cname]); assign(o, mat)
-        if name == "TPU_Fuss_1":
+        if name in ("TPU_Fuss_1", "Schraube_M3x12_1"):
+            base = name[:-2]
             for k, (mx, my) in enumerate(FOOT_COPIES, start=2):
-                c = o.copy(); c.name = f"TPU_Fuss_{k}"
+                c = o.copy(); c.name = f"{base}_{k}"
                 c.scale = (-1.0 if mx else 1.0, -1.0 if my else 1.0, 1.0)
                 c.location = (0.0, 20.0 if my else 0.0, 0.0)   # Spiegelung an x = 0 bzw. y = 10
                 cols[cname].objects.link(c)

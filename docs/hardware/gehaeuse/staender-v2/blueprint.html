@@ -37,7 +37,7 @@ th{background:rgba(255,255,255,.1)}
 <svg width="0" height="0" style="position:absolute"><defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#ffe27a"/></marker></defs></svg>
 <main>
 <h1>Blueprint · Kopfhörerständer v2</h1>
-<p class="sub">Maßzeichnung der Baugruppe Staender_v39_Gesamt_B, Stand 17.12.2026 (Sockel v27, Boden v12, Leuchtring v7, Auflage v7, Säule v4 B „Rauten“). Alle Maße in mm. Gelb = Maße, gestrichelt = verdeckte Teile. Anleitung zum Aufbau: <a style="color:#ffe27a" href="README.md">README.md</a>.</p>
+<p class="sub">Maßzeichnung der Baugruppe Staender_v57_Gesamt_B, Stand 22.12.2026 (Sockel v30, Boden v15, Fuß v3, Leuchtring v7, Auflage v7, Säule v5 B „Rauten“, Augen v6, Klima-Deckel v8, Platine v2). Alle Maße in mm. Gelb = Maße, gestrichelt = verdeckte Teile. Anleitung zum Aufbau: <a style="color:#ffe27a" href="README.md">README.md</a>.</p>
 <section class="sheet">
   <h2>Vorderansicht (Blick auf das Display)<span>Maßstab im Bild 4,0 px/mm</span></h2>
   <svg viewBox="-150 -150 1900 1600" role="img" aria-label="Ansicht von vorn">
@@ -171,22 +171,39 @@ th{background:rgba(255,255,255,.1)}
     <rect x="782.0" y="207.4" width="36.0" height="29.6" class="hid"/>
     <line x1="800.0" y1="220.0" x2="650.0" y2="150.0" class="ext"/>
     <text x="642.0" y="156.0" class="n" text-anchor="end">USB-C-Buchse</text>
+    <circle cx="580.0" cy="644.0" r="40.0" class="hid"/>
+    <circle cx="580.0" cy="644.0" r="18.0" class="dome"/>
+    <circle cx="1020.0" cy="644.0" r="40.0" class="hid"/>
+    <circle cx="1020.0" cy="644.0" r="18.0" class="dome"/>
+    <circle cx="580.0" cy="340.0" r="40.0" class="hid"/>
+    <circle cx="580.0" cy="340.0" r="18.0" class="dome"/>
+    <circle cx="1020.0" cy="340.0" r="40.0" class="hid"/>
+    <circle cx="1020.0" cy="340.0" r="18.0" class="dome"/>
+    <line x1="580.0" y1="650.0" x2="580.0" y2="703.0" class="ext"/>
+    <line x1="1020.0" y1="650.0" x2="1020.0" y2="703.0" class="ext"/>
+    <line x1="580.0" y1="689.0" x2="1020.0" y2="689.0" class="dim" marker-start="url(#a)" marker-end="url(#a)"/>
+    <text x="800.0" y="679.0" class="t" text-anchor="middle">110</text>
+    <line x1="574.0" y1="340.0" x2="506.0" y2="340.0" class="ext"/>
+    <line x1="574.0" y1="644.0" x2="506.0" y2="644.0" class="ext"/>
+    <line x1="520.0" y1="340.0" x2="520.0" y2="644.0" class="dim" marker-start="url(#a)" marker-end="url(#a)"/>
+    <text x="508.0" y="492.0" class="t" transform="rotate(-90 508.0 492.0)" text-anchor="middle">76</text>
     <line x1="580.0" y1="644.0" x2="430.0" y2="714.0" class="ext"/>
-    <text x="422.0" y="720.0" class="n" text-anchor="end">4 TPU-Füße Ø12</text>
+    <text x="422.0" y="720.0" class="n" text-anchor="end">4 TPU-Füße Ø20, je 1 Schraube M3 × 12</text>
   </svg>
 </section>
 <section class="block">
 <h2>Wichtige Maße</h2>
 <table>
 <tr><th>Teil</th><th>B × T × H (mm)</th><th>Hinweis</th></tr>
-<tr><td>Baugruppe</td><td>184 × 156 × 283</td><td>x −92…92, y −66…90, z −4…279 (z −4 = Unterkante TPU-Fuß, 0 = Unterseite Boden)</td></tr>
-<tr><td>Sockel-Schale v27</td><td>180 × 152 × 66,9</td><td>z 3…69,9, Deckoberseite z 28, Display-Turm bis z 69,9 (mit Deckel 71,8), Tasche unter dem Turm 46 breit bis z 13,3</td></tr>
-<tr><td>Boden v12</td><td>183 × 155 × 17,6</td><td>4 Dome M2,5 für die Platine v2, LED-Rippe bis z 13,0 (Klebefläche 12,3), vorne durchgehend, Lücke nur hinten an der USB-Buchse; dort die USB-Führung bis z 17,6</td></tr>
+<tr><td>Baugruppe</td><td>184 × 156 × 283</td><td>x −92…92, y −66…90, z −4…279 (z −4 = Unterkante TPU-Fuß, 0 = Unterseite Boden); die Füße stehen 4 mm unter dem Boden</td></tr>
+<tr><td>Sockel-Schale v30</td><td>180 × 152 × 66,9</td><td>z 3…69,9, Deckoberseite z 28, Display-Turm bis z 69,9 (mit Deckel 71,8), Tasche unter dem Turm 46 breit bis z 13,3</td></tr>
+<tr><td>Boden v15</td><td>183 × 155 × 17,6</td><td>4 Dome M2,5 für die Platine v2, 4 Fuß-Dome Ø9 bis z 9 (Kernloch Ø2,6) mit je einer Tasche Ø20,4 × 0,6 an der Unterseite (x ±55, y 48 / −28), LED-Rippe bis z 13,0 (Klebefläche 12,3), vorne durchgehend, Lücke nur hinten an der USB-Buchse; dort die USB-Führung bis z 17,6</td></tr>
 <tr><td>Leuchtring v7</td><td>184 × 156 × 11,2</td><td>sichtbar 10 (z 1,7…11,7), dazu innen die Lichtfalz-Lippe 1,0 × 1,2 bis z 12,9</td></tr>
-<tr><td>Säule v4 B „Rauten“</td><td>46 × 82,6 × 205</td><td>gebogen, z 28…233, Front-Streifen 19 breit</td></tr>
+<tr><td>Säule v5 B „Rauten“</td><td>46 × 82,6 × 205</td><td>gebogen, z 28…233, Front-Streifen 19 breit. Innen: LED-Streifen 12,05 × 3,2 (Platine 1,7 + LED 1,5) auf der Mittelwand, 26 LEDs im Raster 6,94 mm, 3 Litzen durch den Deckschlitz 14,6 × 7,8 (Vorschau in der Gesamtansicht)</td></tr>
+<tr><td>TPU-Fuß v3 (4×)</td><td>Ø20 × 4,6</td><td>Mittelloch Ø3,4 mit Senkung Ø6 × 1,8, Schraube M3 × 12 Senkkopf, selbstschneidend, z −4…0,6; Kante unten R 1,5</td></tr>
 <tr><td>Auflage v7</td><td>50 × 63 × 66</td><td>z 213…279, Außenkanten R 2</td></tr>
 <tr><td>Druckplatte FSR v2</td><td>Ø19 × 2,85</td><td>über die 2 Nasen 20,6 breit, oben gewölbt, Dreh-Schlitz 12 × 2 × 1</td></tr>
-<tr><td>Platine v2</td><td>64 × 52 × 1,6</td><td>Oberseite z 8,5, Lochabstand 58 × 40</td></tr>
+<tr><td>Platine v2</td><td>64 × 52 × 1,6</td><td>Oberseite z 8,5, Lochabstand 58 × 40; Elkos C1/C4 8,2 × 16,7, Polyfuse F1, J4/J8/J9 in einer Spalte (x 21,5)</td></tr>
 <tr><td>ESP32-C6-Touch-LCD-1.9</td><td>x −15,2…14,5, y 48,6…76, z 13…65,1</td><td>hochkant im Turm, Display-Glas x ±14,4, y 61,4…82,1, z 16,8…66,4</td></tr>
 <tr><td>Mikrofon INMP441</td><td>Ø14 (Modul)</td><td>Mitte x 17,04 / y 22,69, Oberkante z 12,2, 4 Schalllöcher Ø2,0 auf Lochkreis R 2,4</td></tr>
 <tr><td>USB-C-Buchse</td><td>x ±4,5, y −61,15…−53,75, z 16,25…19,45</td><td>Durchbruch in der Schale 13 × 7,2, Mitte z 17,85</td></tr>

@@ -7,7 +7,7 @@ Danach gen_blueprint.py ausfuehren, wenn sich Masse geaendert haben. Bei neuem C
 import bpy, sys, os, math
 from mathutils import Vector, Matrix
 
-STAND = "v55 (21.12.2026)"
+STAND = "v57 (22.12.2026)"
 argv = sys.argv[sys.argv.index("--") + 1:]
 STL, OUT = os.path.abspath(argv[0]), os.path.abspath(argv[1])
 os.makedirs(OUT, exist_ok=True)
@@ -67,8 +67,9 @@ PARTS = {
     "PCB2_J4_Stecker": ("PCB2_J4_Stecker.stl", (0.9, 0.9, 0.9, 1), "ARGB-Stecker J4"),
     "Klima_Deckel": ("Klima_Deckel.stl", PLA, "Klima-Deckel v8"),
     "SHT31_Modul": ("SHT31_Modul.stl", (0.35, 0.15, 0.50, 1), "SHT31-Modul (optional)"),
-    "Boden_Diffusor": ("Boden_Diffusor.stl", PLA, "Bodenplatte v14"),
-    "TPU_Fuss": ("TPU_Fuss.stl", TPU, "TPU-Fuss (4x)"),
+    "Boden_Diffusor": ("Boden_Diffusor.stl", PLA, "Bodenplatte v15"),
+    "TPU_Fuss": ("TPU_Fuss.stl", TPU, "TPU-Fuss v3 (4x)"),
+    "Schraube": ("Schraube_M3x12.stl", (0.75, 0.77, 0.78, 1), "Schraube M3x12 Senkkopf, selbstschneidend (4x)"),
     "ARGB_Blende": ("ARGB_Blende.stl", PLA, "Blende ARGB-Oeffnung (optional)"),
 }
 OBJ = {}
@@ -80,9 +81,10 @@ for key, (f, col, _) in PARTS.items():
     o.color = col
     OBJ[key] = o
 # Im CAD ist ein Fuss platziert; die anderen drei sitzen gespiegelt an x = 0 und y = 10 in den Loechern im Boden (x +-55, y 48 / -28)
-for i, (mx_, my_) in enumerate([(True, False), (False, True), (True, True)], 2):
-    key = f"TPU_Fuss_{i}"
-    o = OBJ["TPU_Fuss"].copy()
+for src, pre in (("TPU_Fuss", "TPU_Fuss"), ("Schraube", "Schraube")):
+  for i, (mx_, my_) in enumerate([(True, False), (False, True), (True, True)], 2):
+    key = f"{pre}_{i}"
+    o = OBJ[src].copy()
     o.data = o.data.copy()
     o.name = key
     sc.collection.objects.link(o)
@@ -93,8 +95,8 @@ for i, (mx_, my_) in enumerate([(True, False), (False, True), (True, True)], 2):
     if mx_ != my_:
         o.data.flip_normals()
     OBJ[key] = o
-    PARTS[key] = PARTS["TPU_Fuss"]
-FEET = ["TPU_Fuss", "TPU_Fuss_2", "TPU_Fuss_3", "TPU_Fuss_4"]
+    PARTS[key] = PARTS[src]
+FEET = ["TPU_Fuss", "TPU_Fuss_2", "TPU_Fuss_3", "TPU_Fuss_4", "Schraube", "Schraube_2", "Schraube_3", "Schraube_4"]
 BASE = {k: o.matrix_world.copy() for k, o in OBJ.items()}
 
 def reset():
@@ -278,8 +280,8 @@ with open(os.path.join(OUT, "explosion_gesamt_legende.txt"), "w", encoding="utf-
              "ESP32_Modul": "Kaufteil ESP32-C6-Board (Teil des Displaymoduls)", "Inlay_Turm_hinten": "Inlay_Turm_hinten_v3.stl",
              "Sockel_oval": "Sockel_oval_v30.stl", "Inlay_Augen_links": "Inlay_Augen_links_v6.stl", "Inlay_Augen_rechts": "Inlay_Augen_rechts_v6.stl",
              "Inlay_Leuchtring": "Inlay_Leuchtring_v7.stl", "USB_C_Platine": "Kaufteil USB-C-Buchsenplatine 20 x 14",
-             "PCB2_Platine": "Platine v2 (64 x 52, mit Bauteilen, Elko, INMP441, ARGB-Stecker)", "Boden_Diffusor": "Boden_v14.stl",
-             "TPU_Fuss": "TPU_Fuss_4x.stl (4 Stueck, Bild zeigt 1)",
+             "PCB2_Platine": "Platine v2 (64 x 52, mit Bauteilen, Elko, INMP441, ARGB-Stecker)", "Boden_Diffusor": "Boden_v15.stl",
+             "TPU_Fuss": "TPU_Fuss_v3_4x.stl (4 Stueck, Bild zeigt 1), dazu 4 Schrauben M3x12",
              "ARGB_Blende": "ARGB_Blende_v1.stl", "Klima_Deckel": "Klima_Deckel_v8.stl"}
     for i, k in leg:
         fh.write(f"{i} | {PARTS[k][2]} | {files[k]}\n")

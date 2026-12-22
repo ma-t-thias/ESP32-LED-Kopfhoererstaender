@@ -1,8 +1,8 @@
-# Ständer v2 – Druckdateien (Stand Sockel v30 / Boden v14 / Leuchtring v7 / Gesamtansicht v55, 20.12.2026)
+# Ständer v2 – Druckdateien (Stand Sockel v30 / Boden v15 / Fuß v3 / Leuchtring v7 / Gesamtansicht v57, 22.12.2026)
 
 Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugruppen `Staender_v39_Gesamt_A` und `Staender_v39_Gesamt_B`. Die SolidCraft-Quellen (`.sc`) und die ausführliche `DRUCKLISTE.txt` liegen auf Matthias' PC unter `ESP32-Umbau\Passprobe\Sensoren\`.
 
-> **Nicht probegedruckt:** Sockel v30, Leuchtring v7, Boden v14, Augen v6, Turm-Inlay v3, Deckel v2, Säule v5 und die ARGB-Blende sind noch ungedruckt.
+> **Nicht probegedruckt:** Sockel v30, Leuchtring v7, Boden v15, Fuß v3, Augen v6, Turm-Inlay v3, Deckel v2, Säule v5 und die ARGB-Blende sind noch ungedruckt.
 
 **Druckeinstellungen:** PLA 0,2 mm Schicht, 3 Wände, 20 % Füllung · Fluor-PLA 100 % konzentrisch, 0,4-mm-Düse · TPU (Shore 95A) 100 %
 
@@ -24,7 +24,7 @@ Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugr
 | `Inlay_Leuchtring_v7.stl` | Leuchtring 10 mm | Fluor-PLA | 1 | flach, Lippe nach oben, **mit Stützen** unter der oberen Wand (sie ragt 3,3 mm frei nach innen); von der offenen Innenseite her entfernen. C-Profil, Lichtkanal innen 6,5 mm, Wände 1,75 mm, Lichtfalz-Lippe 1,0 × 1,2 mm mit 0,5-mm-Fase. Passt zu Sockel ab v22 und Boden ab v10 |
 | `Inlay_Augen_links_v6.stl` | Augen links (3 Fenster + Flansch) | Fluor-PLA | 1 | stehend wie eingebaut, ggf. Baumstützen. Schlitze 45°, nur zu Sockel ab v24 |
 | `Inlay_Augen_rechts_v6.stl` | Augen rechts | Fluor-PLA | 1 | wie links |
-| `TPU_Fuss_4x.stl` | Fuß Ø12 × 5 mm | TPU | 4 | Pilzkopf-Zapfen rastet im Boden ein |
+| `TPU_Fuss_v3_4x.stl` | Fuß Ø20 × 4,6 mm | TPU | 4 | flach, Unterseite (runde Kante R 1,5) aufs Bett, ohne Stützen; die Datei enthält einen Fuß, **4× drucken**. Mittelloch Ø3,4 mit Senkung Ø6 × 1,8 für M3-Senkkopf. Der Fuß wird mit **1 Schraube M3 × 12, Senkkopf, selbstschneidend** (4 Stück insgesamt) in den Dom im Boden geschraubt, kein Einrasten mehr |
 
 ## Variante A „Glatt“ (durchgehender Lichtstreifen)
 
@@ -72,7 +72,12 @@ Die Seiten-Inlays passen unverändert zur Säule v5.
 
 Zusätzlich nötig: Moosgummi-Ring Ø10/Ø7 × 1,5 mm zwischen Mikrofon und Kragen. Schrauben und Elektronik stehen in `DRUCKLISTE.txt` auf Matthias' PC.
 
-Die STLs für die Blender-Simulation (Montagelage) liegen getrennt in `tools/blender/stl/`, Stand Gesamtansicht v55 B.
+Die STLs für die Blender-Simulation (Montagelage) liegen getrennt in `tools/blender/stl/`, Stand Gesamtansicht v57 B.
+
+## Gesamtansicht v57 (22.12.2026): Schraubfüße Ø20, LED-Streifen in der Säule
+
+- **Boden v15 und Fuß v3 (neu):** Die TPU-Füße (Ø12 × 5 mm mit Pilzzapfen) ließen sich nach dem Probedruck kaum in den Boden drücken. Jetzt hat der Fuß Ø20 × 4,6 mm und ein Mittelloch mit Senkung. Eine selbstschneidende Senkkopfschraube M3 × 12 zieht ihn von unten in einen Dom im Boden (Dom Ø9 bis z 9, Kernloch Ø2,6 bis z 8,5, Einschraubtiefe ca. 7,4 mm). Der Fuß sitzt 0,6 mm tief in einer Tasche Ø20,4 im Boden und liegt dort an. Parameter `FUSS_D`, `FUSS_SPIEL`, `FUSS_POCKET_T`, `SCR_*`, `BOSS_*`. Die Dome stehen an den alten Fußpositionen (x ±55, y 48 und −28). Ungedruckt, Kernloch und Tasche zuerst mit einem Probestück prüfen.
+- **LED-Streifen in der Säule (nur Vorschau, kein Druckteil):** Die Gesamtansicht zeigt den Streifen auf der Mittelwand der Säule (12,05 mm breit, 3,2 mm dick, 26 LEDs im Raster 6,94 mm, LEDs nach vorne) und drei Litzen (5 V, Daten, GND) durch den Sockeldeck-Schlitz. Die Höhe des Rippenendes ist angenommen (z 15). Am Druck ändert sich nichts.
 
 ## Gesamtansicht v55 (21.12.2026): nur die Platine-Darstellung hat sich geändert
 

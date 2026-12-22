@@ -1,10 +1,10 @@
 # Ständer v2: Aufbau- und Zusammenbauanleitung
 
-Stand Sockel v30 / Boden v14 / Leuchtring v7 / Gesamtansicht v55 (21.12.2026). Eigene Neukonstruktion (CC BY-NC-SA 4.0, © 2026 Matthias Steis), ohne Teile aus dem Thingiverse-Original.
+Stand Sockel v30 / Boden v15 / Fuß v3 / Leuchtring v7 / Gesamtansicht v57 (22.12.2026). Eigene Neukonstruktion (CC BY-NC-SA 4.0, © 2026 Matthias Steis), ohne Teile aus dem Thingiverse-Original.
 
 > **Hinweis:** Der Ständer ist noch nicht komplett probegedruckt. Maße wie die der USB-C-Platine (20 × 14 × 1,6 mm) sind teils Annahmen und müssen beim ersten Aufbau nachgemessen werden. Aktuelle Druckdateien: [`stl/`](stl/README.md).
 
-Maße und gerenderte Ansichten gelten für v55. Nach einer CAD-Änderung lassen sie sich mit `gen_bilder.py` (Blender, aus `tools/blender/stl/`) und `gen_blueprint.py` neu erzeugen. Nur `turm_inlay_unten.png` und `klima_kammer.png` sind einzeln gerendert.
+Maße und gerenderte Ansichten gelten für v57. Nach einer CAD-Änderung lassen sie sich mit `gen_bilder.py` (Blender, aus `tools/blender/stl/`) und `gen_blueprint.py` neu erzeugen. Nur `turm_inlay_unten.png` und `klima_kammer.png` sind einzeln gerendert.
 
 Weitere Unterlagen:
 
@@ -32,8 +32,8 @@ Weitere Unterlagen:
 | 14 | Leuchtring 10 mm mit Lichtfalz-Lippe | `Inlay_Leuchtring_v7.stl` |
 | 15 | USB-C-Platine 20 × 14 | Kaufteil |
 | 16 | Platine v2 (64 × 52) | [`platine-v2/`](../../platine-v2/), mit INMP441 und ARGB-Stecker |
-| 17 | Bodenplatte | `Boden_v14.stl` |
-| 18 | TPU-Fuß (4×) | `TPU_Fuss_4x.stl` |
+| 17 | Bodenplatte | `Boden_v15.stl` |
+| 18 | TPU-Fuß Ø20 (4×), mit Schraube M3 × 12 (siehe Abschnitt 2) | `TPU_Fuss_v3_4x.stl` |
 | 19 | Blende für die ARGB-Öffnung (optional) | `ARGB_Blende_v1.stl` |
 | 20 | Deckel der Kammer für den Klimasensor SHT31 (immer einsetzen, Sensor optional, [Abschnitt 5](#5-optional-raumklima-sensor-sht31)) | `Klima_Deckel_v8.stl` |
 
@@ -49,6 +49,7 @@ Der Sockel allein, auseinandergezogen:
 | 4 | Schraube M2,5 × 6, selbstschneidend | Platine v2 an die Dome im Boden |
 | 2 | Schraube M3 × 8 + 2 Einschmelzmuttern M3 | Säule an Sockeldeck (von innen) |
 | 2 | Schraube M3 × 12 | Zapfen der Auflage in der Säule (von hinten) |
+| 4 | Schraube M3 × 12, Senkkopf, selbstschneidend | TPU-Füße von unten in die Dome im Boden |
 | 1 | FSR402-LT, Ø 18,25 mm | Kopfhörer-Sensor in der Auflage |
 | 1 | INMP441 (Stiftleiste nach unten) | Mikrofon auf der Platine v2 |
 | 1 | Moosgummi-Ring Ø 10/7 × 1,5 | Schalldichtung am Mikrofon |
@@ -64,7 +65,7 @@ Teile bestellst du selbst. Preise und Bezugsquellen stehen bewusst nicht hier.
 
 - Tragende Teile (Schale, Säule, Boden, Auflage, Druckplatte): PLA, 0,2 mm, 3 Wände, 20 % Füllung.
 - Inlays (Diffusoren): Fluor-PLA, 100 % konzentrisch gefüllt. Nie für tragende Teile.
-- TPU-Füße: TPU, 100 % Füllung.
+- TPU-Füße: TPU, 100 % Füllung, flach mit der Unterseite aufs Bett.
 - Lage und Stützen pro Teil: [`stl/README.md`](stl/README.md). Die Auflage liegt auf dem Rücken, ohne Stützen. Die Druckplatte wird **stehend** gedruckt (auf dem Rand, Nasen 45° schräg, 5 mm Haftrand, Wandmodus Arachne). Flach liegend geht die Stützstruktur schlecht ab, und der Slicer lässt die 0,4 mm dünnen Bajonett-Nasen weg.
 
 ## 4. Zusammenbau (Vorbereitung plus 8 Schritte)
@@ -118,9 +119,9 @@ Zapfen der Auflage in die Säule stecken und mit 2 × M3 × 12 von hinten sicher
 ### Schritt 8: Füße
 ![Schritt 8](bilder/schritt_7_fuesse.png)
 
-Vier TPU-Füße mit dem Pilzkopf in die Löcher im Boden drücken.
+Vier TPU-Füße (Ø20) in die flachen Taschen unter dem Boden legen und je mit einer Schraube M3 × 12 (Senkkopf, selbstschneidend) in den Dom schrauben. Die Schraube schneidet sich ins Kernloch Ø2,6, nicht überdrehen: der Senkkopf soll bündig im Fuß sitzen. Der TPU-Fuß gibt etwas nach, deshalb mit Gefühl anziehen.
 
-**Was klemmt oder clipst:** Display-Deckel, Klima-Deckel, Turm-Inlay, Front-Inlay, Druckplatte (Bajonett mit Rast), TPU-Füße. Die USB-C-Platine ist geschoben und wird von der Schale gesperrt.
+**Was klemmt oder clipst:** Display-Deckel, Klima-Deckel, Turm-Inlay, Front-Inlay, Druckplatte (Bajonett mit Rast). Die TPU-Füße sind verschraubt. Die USB-C-Platine ist geschoben und wird von der Schale gesperrt.
 
 ## 5. Optional: Raumklima-Sensor SHT31
 
