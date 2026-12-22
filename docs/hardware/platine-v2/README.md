@@ -14,6 +14,10 @@ Die Platine v2 sitzt im neuen ovalen Sockel des Ständers v2 (siehe [`../gehaeus
 
 ![Bestückungsplan](out/platine_v2_bestueckung.png)
 
+![Explosionszeichnung der Platine v2](../../images/explosion/platine_v2_explosion.png)
+
+Explosionszeichnung (aus dem CAD-Modell, Stand 21.12.2026): welches Bauteil wohin gehört. Quellen und Skripte: [`explosion/`](explosion/) (`stl.zip` entpacken, dann `gen_explosion_render.py` mit Blender und `gen_explosion_label.py` mit Python ausführen).
+
 Ansicht von der Bauteilseite. Gelb ist die Massefläche (GND), die farbigen Bahnen sind die übrigen Netze (Kupfer unten). Die hellblau gestrichelten Linien liegen auf der Bauteilseite: 3V3 zum Mikrofon und eine kurze Masse-Brücke von L/R zu GND am Mikrofon.
 
 ## KiCad-Projekt
