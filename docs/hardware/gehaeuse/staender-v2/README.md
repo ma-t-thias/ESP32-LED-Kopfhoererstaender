@@ -53,7 +53,9 @@ Der Sockel allein, auseinandergezogen:
 | 1 | FSR402-LT, Ø 18,25 mm | Kopfhörer-Sensor in der Auflage |
 | 1 | INMP441 (Stiftleiste nach unten) | Mikrofon auf der Platine v2 |
 | 1 | Moosgummi-Ring Ø 10/7 × 1,5 | Schalldichtung am Mikrofon |
-| 1 | WS2812B-Streifen 144 LED/m, 12 mm breit | auf die LED-Rippe, LEDs nach außen (Raster 6,94 mm) |
+| 1 | WS2812B-Streifen 144 LED/m, 12 mm breit, 1 m | wird geteilt: Stück 1 auf die LED-Rippe (LEDs nach außen, Raster 6,94 mm), Stück 2 in die Säule |
+| 1 | JST-SM-Steckerpaar, 3-polig (Stecker + Buchse) | Verbindung Ring ↔ Säule unter dem Sockeldeck (Maße 9,5 × 4,5 × 6 mm je Hälfte angenommen) |
+| 1 | Silikon-Litze ca. AWG 24 bis 26, rot / grün / schwarz, dazu Schrumpfschlauch | 3 Litzen je Steckerseite (5 V, Daten, GND) |
 | 1 | ARGB-Verlängerungskabel 5 V, 3-polig | Buchse im Halter an der Rückwand, zum ARGB-Header des Mainboards (optional) |
 | 1 | 10er-Dupont-Kabel | Platine zu ESP |
 | 1 | FSR-Verlängerung, ca. 30 cm | FSR zu J5 auf der Platine |
@@ -101,7 +103,14 @@ Im Bild oben schwebt das Turm-Inlay nur zur besseren Sicht über dem Turm. Einge
 
 Front-Streifen von unten in die Nut schieben (8 Klemmnoppen). Seiten-Inlays von innen einsetzen. Säule mit 2 × M3 × 8 **von innen** durch das Sockeldeck am Säulenfuß verschrauben. Erst danach den Klima-Deckel hinten links von unten einklipsen, auch ohne Sensor ([Abschnitt 5](#5-optional-raumklima-sensor-sht31)). Vorher wäre er dem Schraubendreher im Weg.
 
-**LED-Streifen in der Säule:** Auf der Rippe im Sockel steht der Streifen hochkant (LEDs nach außen), in der Säule liegt er quer mit den LEDs nach vorne zum Frontfenster. Ein durchgehender Streifen lässt sich nicht um diese Drehung biegen. Trenne ihn deshalb am Rippenende hinten, klebe ein zweites Stück in die Lichtkammer der Säule und verbinde beide mit drei Litzen (5 V, Daten, GND) durch den Schlitz im Sockeldeck (14,6 × 7,8 mm). Die Daten laufen in Pfeilrichtung des Streifens, zuerst durch den Ring, dann nach oben in die Säule. Das ist aus den CAD-Maßen abgeleitet und noch nicht am Aufbau erprobt.
+**LED-Streifen teilen und verbinden:** Auf der Rippe im Sockel steht der Streifen hochkant (LEDs nach außen), in der Säule liegt er quer mit den LEDs nach vorne zum Frontfenster. Ein durchgehender Streifen lässt sich nicht um diese Drehung biegen, deshalb wird er in zwei Stücke geteilt.
+1. **Schneiden** nur auf der Schnittmarke zwischen zwei LEDs (drei Kupferpads 5 V, DATA, GND), nie durch eine LED.
+2. **Stück 1 (Ring):** 69 LEDs auf die Rippe kleben, Eingang an der Platine. Am Ende (Rippenende hinten) drei Litzen an 5 V, DATA und GND löten und an die Buchse des JST-SM-Paares anschließen.
+3. **Stück 2 (Säule):** auf die Mittelwand der Lichtkammer kleben. Wie viele LEDs hier sitzen, zählst du am gedruckten Teil ab: Das CAD zeigt 26, Firmware und Blender-Szene rechnen vorläufig mit 24. Drei Litzen vom unteren Streifenende durch den Schlitz im Sockeldeck (14,6 × 7,8 mm) nach unten führen und an den Stecker des JST-SM-Paares anschließen.
+4. **Datenrichtung:** DATA läuft in Pfeilrichtung des Streifens, zuerst durch den Ring (Ausgang am Rippenende), dann über den Stecker in den Eingang des Säulenstücks und nach oben.
+5. **Stecker:** Das verbundene Paar liegt unter dem Deck (z ca. 14,5 bis 26,5). Seine Gehäuse (9,5 × 4,5 mm) passen durch den Schlitz mit etwa 1 mm Luft zur Kante. Zum Abnehmen der Säule ziehst du den Stecker durch den Schlitz und trennst ihn. Litzen mit Heißkleber oder Klebeband entlasten und die Lötstellen mit Schrumpfschlauch isolieren.
+
+Die Stecker- und Litzenmaße sind **Annahmen** aus dem CAD (Stand v58, Vorschaukörper) und noch nicht am Aufbau erprobt.
 
 ### Schritt 5: Verkabeln
 10er-Dupont durch den Turm-Durchgang (32 × 10 mm) zum ESP. Für den PC-Sync klipst du die Buchse eines ARGB-Verlängerungskabels von unten in den Halter hinten rechts, bevor der Boden kommt. Die Buchsenmaße 10,2 × 5 × 14 mm sind angenommen, bitte vorher nachmessen. Innen geht das Kabel zu J4 auf der Platine v2. J4 ist eine Stiftleiste, belegt sind nur Daten und GND, 5 V bleibt frei. Ohne PC-Sync verschließt die `ARGB_Blende_v1` die Öffnung von außen. Die FSR-Verlängerung (ca. 30 cm) wird jetzt an J5 auf der Platine gesteckt und durch die Säule nach oben geführt. Fädle sie **von unten nach oben** durch den Schlitz im Deck (10 × 5,6 mm) und die Kabelkammer, mit dem freien Ende voraus. Der Tunnel in der Säule oben ist nur 8 × 2,5 mm hoch und der Kanal in der Auflage 3 mm breit, eine Dupont-Buchse passt dort nicht durch. Setze die Buchse für den FSR deshalb erst oben auf (Litzen crimpen oder Buchse aufstecken und mit Schrumpfschlauch sichern). Danach ist J5 nicht mehr erreichbar, also vorher testen. Verdrahtung: [Schaltplan](../../schaltung.html).
@@ -193,6 +202,7 @@ Koordinaten: z nach oben, vorne (Displayseite) = +Y, USB-C hinten.
 - Klima-Sensor: Federzungen und Einfluss der Eigenwärme sind noch nicht erprobt.
 - Echte Maße der ARGB-Buchse nachmessen, dann die Parameter `Buchse_*` anpassen.
 - Das Einfädeln des FSR-Kabels von unten und das Trennen des LED-Streifens am Rippenende sind aus den CAD-Maßen abgeleitet und beim ersten Aufbau zu prüfen.
+- LED-Anzahl im Säulenstück am gedruckten Teil abzählen (CAD 26, Firmware und Blender 24), dann Firmware, Blender (`COLUMN_COUNT`) und CAD angleichen. Maße und Lage des JST-SM-Paares nachmessen.
 - Der Abstand zwischen Leuchtring-Oberkante und den Augenfenstern beträgt mit dem 10-mm-Ring etwa 3 mm statt 1,7 mm. Nach dem Probedruck entscheiden, ob die Augen tiefer sitzen sollen.
 - Höhe des eingelöteten INMP441 messen, danach ggf. Mikro-Kragen anpassen.
 - Der Deckel enthält in der alten `entwurf-1/DRUCKLISTE.txt` noch den Vermerk „ICS-43434-Halter“. Das ist überholt: Das Mikrofon ist der INMP441 auf der Platine v2.
