@@ -80,3 +80,6 @@ python tools/blender/encode_video.py out/montage montage.mp4 --captions
 - `encode_video.py` braucht ffmpeg (im PATH oder `pip install imageio-ffmpeg`) und für `--captions` Pillow.
 - Die Teile-Gruppen und ihre Reihenfolge stehen in `GROUPS` in `video_montage.py`; neue oder umbenannte STLs dort und in `PARTS` von `build_staender_blend.py` eintragen.
 - Die Büro-Deko (Texte der Haftnotizen, Tasse, Poster) steht im Abschnitt „Buero“ am Anfang beider Skripte.
+
+## Platine v2 aus KiCad
+`kicad_pcb_export.py` erzeugt `stl/PCB2_Platine.stl`, `PCB2_C1_Elko.stl` (C1, C4) und `PCB2_Bauteile.stl` direkt aus `Platine_v2.kicad_pcb` (kicad-cli GLB, Aufruf siehe Kopf des Skripts). `PCB2_J4_Stecker.stl` bleibt unverändert.
