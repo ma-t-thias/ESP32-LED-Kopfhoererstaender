@@ -2,7 +2,7 @@
 
 Aufruf im Repo-Hauptordner (pip install pillow):
   python docs/hardware/platine-v2/explosion/gen_explosion_label.py <Arbeitsordner> docs/images/explosion/platine_v2_explosion.png
-<Arbeitsordner> enthaelt rohbild.png und anker.json aus gen_explosion_render.py.
+<Arbeitsordner> enthaelt rohbild.png und anker.json aus gen_explosion_render.py (KiCad-Modelle).
 """
 import sys, os, json
 from PIL import Image, ImageDraw, ImageFont
@@ -12,27 +12,22 @@ img = Image.open(os.path.join(work, "rohbild.png")).convert("RGB")
 anker = json.load(open(os.path.join(work, "anker.json")))
 
 LEGENDE = [
-    ("01_Platine", "Platine v2 64 × 52 mm (nur einseitig bestückt)"),
-    ("02_U1_Fassung", "DIP-14-Fassung für U1"),
-    ("03_U1_IC", "U1 74AHCT125 (DIP-14), Pegelwandler"),
-    ("04_Widerstaende", "R1 330 Ω, R3 1 kΩ, R4 2 kΩ, R5 22 kΩ"),
-    ("05_Folienkondensatoren", "C2 / C3 100 nF"),
-    ("06_Dioden", "D1 1N5819, D2 TVS SA5.0A"),
-    ("07_F1", "F1 Polyfuse RGEF400 (4 A halten)"),
-    ("08_C1", "C1 1000 µF Elko (vor D1)"),
-    ("09_C4", "C4 1000 µF Elko, liegend (an VESP)"),
-    ("10_J1", "J1 USB-Eingang (Litze)"),
-    ("11_J5_FSR", "J5 FSR-Sensor"),
-    ("12_J6_Leisten", "J6 2 × Stiftleiste 1×3 für INMP441"),
-    ("13_INMP441", "INMP441-Mikrofonmodul"),
-    ("14_J4_ARGB", "J4 ARGB-Stiftleiste 90°"),
-    ("15_J4_Stecker", "ARGB-Stecker vom Mainboard"),
-    ("16_J7", "J7 Stiftleiste 1×10, 90° (zum ESP)"),
-    ("17_J7_Dupont", "Dupont-Buchsenleiste zum ESP"),
-    ("18_J8", "J8 Stiftleiste 1×4 (SHT31, optional)"),
-    ("19_J8_Dupont", "Dupont-Stecker zum SHT31-Modul"),
-    ("20_J9", "J9 SDA / SCL (Pads, optional)"),
-    ("21_LED", "Anschluss LED-Streifen (5 V, GND, Daten)"),
+    ("Platine", "Platine v2 64 × 52 mm"),
+    ("U1", "U1 74AHCT125 (DIP-14), Pegelwandler"),
+    ("R", "R1 330 Ω, R3 1 kΩ, R4 2 kΩ, R5 22 kΩ"),
+    ("C2C3", "C2 / C3 100 nF"),
+    ("D", "D1 1N5819, D2 TVS SA5.0A"),
+    ("F1", "F1 Polyfuse RGEF400 (4 A halten)"),
+    ("C1", "C1 1000 µF Elko (vor D1)"),
+    ("C4", "C4 1000 µF Elko (an VESP)"),
+    ("J1", "J1 USB-Eingang (Litze)"),
+    ("J5", "J5 FSR-Sensor"),
+    ("J6", "J6 Mikrofonmodul INMP441"),
+    ("J4", "J4 ARGB-Anschluss (4-polig)"),
+    ("J7", "J7 Stiftleiste 1×10 zum ESP"),
+    ("J8", "J8 SHT31-Anschluss (optional)"),
+    ("J9", "J9 SDA / SCL (optional)"),
+    ("J_LED", "J_LED Anschluss LED-Streifen"),
 ]
 BLUE = (0, 112, 224)
 def font(size, bold=False):
@@ -50,7 +45,7 @@ IX, IY = 40, 150              # Rohbild links, unter dem Titel
 canvas.paste(img, (IX, IY))
 d = ImageDraw.Draw(canvas)
 d.text((40, 30), "Platine v2 · Explosionszeichnung", font=font(46, True), fill=(20, 20, 20))
-d.text((40, 92), "Bauteile, Stiftleisten und Stecker, Stand 21.12.2026 (aus dem CAD-Modell)", font=font(24), fill=(110, 110, 110))
+d.text((40, 92), "3D-Modelle aus dem KiCad-Projekt (Platine_v2.kicad_pcb), Stand 21.12.2026", font=font(24), fill=(110, 110, 110))
 
 num = {k: i for i, (k, _) in enumerate(LEGENDE, 1)}
 pts = {k: (IX + v[0], IY + v[1]) for k, v in anker.items()}
