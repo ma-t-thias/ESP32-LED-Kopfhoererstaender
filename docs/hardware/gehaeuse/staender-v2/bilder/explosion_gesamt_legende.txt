@@ -1,4 +1,4 @@
-Explosionsansicht Staender v2, Stand Gesamtansicht v57 (22.12.2026), Variante B "Rauten"
+Explosionsansicht Staender v2, Stand Gesamtansicht v60 (22.12.2026), Variante B "Rauten"
 Nr | Teil | Druckdatei bzw. Herkunft
 1 | Druckplatte FSR v2 | Druckplatte_FSR_v2.stl
 2 | Kopfhoerer-Auflage v7 | Auflage_v7.stl
@@ -13,10 +13,10 @@ Nr | Teil | Druckdatei bzw. Herkunft
 11 | Sockel-Schale v30 | Sockel_oval_v30.stl
 12 | Augen-Inlay links v6 | Inlay_Augen_links_v6.stl
 13 | Augen-Inlay rechts v5 | Inlay_Augen_rechts_v6.stl
-14 | Leuchtring v7 (10 mm) | Inlay_Leuchtring_v7.stl
+14 | Leuchtring v7 (10 mm) | Inlay_Leuchtring_v8.stl
 15 | USB-C-Platine | Kaufteil USB-C-Buchsenplatine 20 x 14
 16 | Platine v2 (64 x 52) | Platine v2 (64 x 52, mit Bauteilen, Elko, INMP441, ARGB-Stecker)
-17 | Bodenplatte v15 | Boden_v15.stl
+17 | Bodenplatte v15 | Boden_v16.stl
 18 | TPU-Fuss v3 (4x) | TPU_Fuss_v3_4x.stl (4 Stueck, Bild zeigt 1), dazu 4 Schrauben M3x12
 19 | Blende ARGB-Oeffnung (optional) | ARGB_Blende_v1.stl
 20 | Klima-Deckel v8 | Klima_Deckel_v8.stl
