@@ -41,7 +41,7 @@ Schaltplan, Breadboard-Belegung und Bauteilliste: [`docs/hardware/schaltung.html
   <img src="docs/hardware/gehaeuse/staender-v2/bilder/explosion_gesamt.png" alt="Explosionszeichnung des Ständers v2 mit 20 nummerierten Teilen" width="700">
 </p>
 
-Der Ständer v2 (eigene Neukonstruktion) mit allen 20 Teilen: Kopfhörer-Auflage mit FSR-Druckplatte, Säule mit Inlays, Sockel mit Display-Turm, USB-C-Platine, Platine v2, Boden, TPU-Füße, Klima-Deckel und optionale ARGB-Blende. Ausführliche Anleitung mit Teileliste, Schrauben, Vorbereitung und 8 Montageschritten und Maßen: [`docs/hardware/gehaeuse/staender-v2/`](docs/hardware/gehaeuse/staender-v2/README.md). Maßzeichnung im Browser: [`blueprint.html`](docs/hardware/gehaeuse/staender-v2/blueprint.html). Der ältere Ständer nach FaisLeFr (CC BY-NC) ist in [`docs/hardware/gehaeuse/`](docs/hardware/gehaeuse/) beschrieben.
+Der Ständer v2 (eigene Neukonstruktion) mit allen 20 Teilen: Kopfhörer-Auflage mit FSR-Druckplatte, Säule mit Inlays, Sockel mit Display-Turm, USB-C-Platine, Platine v2, Boden, TPU-Füße (verschraubt), Klima-Deckel und optionale ARGB-Blende. Ausführliche Anleitung mit Teileliste, Schrauben, Vorbereitung und 8 Montageschritten und Maßen: [`docs/hardware/gehaeuse/staender-v2/`](docs/hardware/gehaeuse/staender-v2/README.md). Maßzeichnung im Browser: [`blueprint.html`](docs/hardware/gehaeuse/staender-v2/blueprint.html). Der ältere Ständer nach FaisLeFr (CC BY-NC) ist in [`docs/hardware/gehaeuse/`](docs/hardware/gehaeuse/) beschrieben.
 
 <p align="center">
   <img src="docs/images/explosion/platine_explosion.png" alt="Explosionszeichnung der Sockel-Platine mit 16 nummerierten Bauteilen, Stiftleisten und Steckern" width="800">

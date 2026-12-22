@@ -3,7 +3,7 @@
 
 Die Ansichten (bilder/ansicht_*.png) sind exakt orthografisch, 4,0 px/mm, Bildmitte = Welt (0, 12, 137,5).
 Das Skript legt Masslinien darueber. Aufruf (im Repo-Hauptordner): python3 docs/hardware/gehaeuse/staender-v2/gen_blueprint.py
-Die Masse stammen aus der Baugruppe Staender_v39_Gesamt_B (Stand 17.12.2026); die Ansichten rendert gen_bilder.py.
+Die Masse stammen aus der Baugruppe Staender_v57_Gesamt_B (Stand 22.12.2026) und den STL-Dateien in stl/; die Ansichten rendert gen_bilder.py.
 """
 import os
 
@@ -133,7 +133,12 @@ unten.vdim(-19, 21, 29, "40", off=60, side=1)
 unten.leader(29, 21, 120, 60, "4 Dome M2,5, Kernloch Ø2,2")
 unten.rect(-4.5, 4.5, -61.15, -53.75)
 unten.leader(0, -58, -150, -70, "USB-C-Buchse")
-unten.leader(-55, 48, -150, 70, "4 TPU-Füße Ø12")
+for fx_, fy_ in ((-55, 48), (55, 48), (-55, -28), (55, -28)):
+    unten.circle(fx_, fy_, 10, "hid")
+    unten.circle(fx_, fy_, 4.5, "dome")
+unten.hdim(-55, 55, 48, "110", off=-45, side=-1)
+unten.vdim(-28, 48, -55, "76", off=-60, side=1)
+unten.leader(-55, 48, -150, 70, "4 TPU-Füße Ø20, je 1 Schraube M3 × 12")
 
 VIEWS = [vorne, seite, oben, unten]
 TITLES = ["Vorderansicht (Blick auf das Display)", "Seitenansicht (von rechts)", "Draufsicht", "Untersicht (Blick auf den Boden)"]
@@ -176,7 +181,7 @@ th{{background:rgba(255,255,255,.1)}}
 <body>
 <main>
 <h1>Blueprint · Kopfhörerständer v2</h1>
-<p class="sub">Maßzeichnung der Baugruppe Staender_v39_Gesamt_B, Stand 17.12.2026 (Sockel v27, Boden v12, Leuchtring v7, Auflage v7, Säule v4 B „Rauten“). Alle Maße in mm. Gelb = Maße, gestrichelt = verdeckte Teile. Anleitung zum Aufbau: <a style="color:#ffe27a" href="README.md">README.md</a>.</p>
+<p class="sub">Maßzeichnung der Baugruppe Staender_v57_Gesamt_B, Stand 22.12.2026 (Sockel v30, Boden v15, Fuß v3, Leuchtring v7, Auflage v7, Säule v5 B „Rauten“, Augen v6, Klima-Deckel v8, Platine v2). Alle Maße in mm. Gelb = Maße, gestrichelt = verdeckte Teile. Anleitung zum Aufbau: <a style="color:#ffe27a" href="README.md">README.md</a>.</p>
 '''
 for v, t in zip(VIEWS, TITLES):
     html += f'''<section class="sheet">
@@ -188,14 +193,15 @@ html += '''<section class="block">
 <h2>Wichtige Maße</h2>
 <table>
 <tr><th>Teil</th><th>B × T × H (mm)</th><th>Hinweis</th></tr>
-<tr><td>Baugruppe</td><td>184 × 156 × 283</td><td>x −92…92, y −66…90, z −4…279 (z −4 = Unterkante TPU-Fuß, 0 = Unterseite Boden)</td></tr>
-<tr><td>Sockel-Schale v27</td><td>180 × 152 × 66,9</td><td>z 3…69,9, Deckoberseite z 28, Display-Turm bis z 69,9 (mit Deckel 71,8), Tasche unter dem Turm 46 breit bis z 13,3</td></tr>
-<tr><td>Boden v12</td><td>183 × 155 × 17,6</td><td>4 Dome M2,5 für die Platine v2, LED-Rippe bis z 13,0 (Klebefläche 12,3), vorne durchgehend, Lücke nur hinten an der USB-Buchse; dort die USB-Führung bis z 17,6</td></tr>
+<tr><td>Baugruppe</td><td>184 × 156 × 283</td><td>x −92…92, y −66…90, z −4…279 (z −4 = Unterkante TPU-Fuß, 0 = Unterseite Boden); die Füße stehen 4 mm unter dem Boden</td></tr>
+<tr><td>Sockel-Schale v30</td><td>180 × 152 × 66,9</td><td>z 3…69,9, Deckoberseite z 28, Display-Turm bis z 69,9 (mit Deckel 71,8), Tasche unter dem Turm 46 breit bis z 13,3</td></tr>
+<tr><td>Boden v15</td><td>183 × 155 × 17,6</td><td>4 Dome M2,5 für die Platine v2, 4 Fuß-Dome Ø9 bis z 9 (Kernloch Ø2,6) mit je einer Tasche Ø20,4 × 0,6 an der Unterseite (x ±55, y 48 / −28), LED-Rippe bis z 13,0 (Klebefläche 12,3), vorne durchgehend, Lücke nur hinten an der USB-Buchse; dort die USB-Führung bis z 17,6</td></tr>
 <tr><td>Leuchtring v7</td><td>184 × 156 × 11,2</td><td>sichtbar 10 (z 1,7…11,7), dazu innen die Lichtfalz-Lippe 1,0 × 1,2 bis z 12,9</td></tr>
-<tr><td>Säule v4 B „Rauten“</td><td>46 × 82,6 × 205</td><td>gebogen, z 28…233, Front-Streifen 19 breit</td></tr>
+<tr><td>Säule v5 B „Rauten“</td><td>46 × 82,6 × 205</td><td>gebogen, z 28…233, Front-Streifen 19 breit. Innen: LED-Streifen 12,05 × 3,2 (Platine 1,7 + LED 1,5) auf der Mittelwand, 26 LEDs im Raster 6,94 mm, 3 Litzen durch den Deckschlitz 14,6 × 7,8 (Vorschau in der Gesamtansicht)</td></tr>
+<tr><td>TPU-Fuß v3 (4×)</td><td>Ø20 × 4,6</td><td>Mittelloch Ø3,4 mit Senkung Ø6 × 1,8, Schraube M3 × 12 Senkkopf, selbstschneidend, z −4…0,6; Kante unten R 1,5</td></tr>
 <tr><td>Auflage v7</td><td>50 × 63 × 66</td><td>z 213…279, Außenkanten R 2</td></tr>
 <tr><td>Druckplatte FSR v2</td><td>Ø19 × 2,85</td><td>über die 2 Nasen 20,6 breit, oben gewölbt, Dreh-Schlitz 12 × 2 × 1</td></tr>
-<tr><td>Platine v2</td><td>64 × 52 × 1,6</td><td>Oberseite z 8,5, Lochabstand 58 × 40</td></tr>
+<tr><td>Platine v2</td><td>64 × 52 × 1,6</td><td>Oberseite z 8,5, Lochabstand 58 × 40; Elkos C1/C4 8,2 × 16,7, Polyfuse F1, J4/J8/J9 in einer Spalte (x 21,5)</td></tr>
 <tr><td>ESP32-C6-Touch-LCD-1.9</td><td>x −15,2…14,5, y 48,6…76, z 13…65,1</td><td>hochkant im Turm, Display-Glas x ±14,4, y 61,4…82,1, z 16,8…66,4</td></tr>
 <tr><td>Mikrofon INMP441</td><td>Ø14 (Modul)</td><td>Mitte x 17,04 / y 22,69, Oberkante z 12,2, 4 Schalllöcher Ø2,0 auf Lochkreis R 2,4</td></tr>
 <tr><td>USB-C-Buchse</td><td>x ±4,5, y −61,15…−53,75, z 16,25…19,45</td><td>Durchbruch in der Schale 13 × 7,2, Mitte z 17,85</td></tr>
