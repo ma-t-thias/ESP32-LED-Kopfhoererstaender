@@ -1,8 +1,8 @@
-# Ständer v2 – Druckdateien (Stand Sockel v30 / Boden v15 / Fuß v3 / Leuchtring v7 / Gesamtansicht v57, 22.12.2026)
+# Ständer v2 – Druckdateien (Stand Sockel v30 / Boden v16 / Fuß v3 / Leuchtring v8 / Gesamtansicht v60, 22.12.2026)
 
 Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugruppen `Staender_v39_Gesamt_A` und `Staender_v39_Gesamt_B`. Die SolidCraft-Quellen (`.sc`) und die ausführliche `DRUCKLISTE.txt` liegen auf Matthias' PC unter `ESP32-Umbau\Passprobe\Sensoren\`.
 
-> **Nicht probegedruckt:** Sockel v30, Leuchtring v7, Boden v15, Fuß v3, Augen v6, Turm-Inlay v3, Deckel v2, Säule v5 und die ARGB-Blende sind noch ungedruckt.
+> **Nicht probegedruckt:** Sockel v30, Leuchtring v8, Boden v16, Fuß v3, Augen v6, Turm-Inlay v3, Deckel v2, Säule v5 und die ARGB-Blende sind noch ungedruckt.
 
 **Druckeinstellungen:** PLA 0,2 mm Schicht, 3 Wände, 20 % Füllung · Fluor-PLA 100 % konzentrisch, 0,4-mm-Düse · TPU (Shore 95A) 100 %
 
@@ -13,7 +13,7 @@ Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugr
 | Datei | Teil | Material | Stück | Hinweis |
 |---|---|---|---|---|
 | `Sockel_oval_v30.stl` | Sockel-Schale | PLA schwarz | 1 | aufrecht, so wie die STL liegt, **mit Stützen** (normal, nur ab Druckbett). Nicht auf die Oberseite drehen: der schräge Display-Turm läge zuerst auf. Die Stützen sitzen unter dem Deck und der Wand, die sichtbare Oberseite bleibt sauber. Änderungen ab v9 siehe unten |
-| `Boden_v14.stl` | Bodenplatte | PLA schwarz | 1 | flach, ohne Stützen; USB-C-Führung hinten. Nur zusammen mit Sockel ab v24; 4 Dome für Platine v2 (M2,5 selbstschneidend). LED-Rippe 13 mm hoch (Klebefläche 12,3 mm), Kanalboden unter dem LED-Streifen nur 0,7 mm (3–4 Schichten), Ringauflage bei z 1,7, Anschlag 1,3 mm mit 0,4-mm-Fase. LED-Rippe vorne durchgehend |
+| `Boden_v16.stl` | Bodenplatte | PLA schwarz | 1 | flach, ohne Stützen; USB-C-Führung hinten. Nur zusammen mit Sockel ab v24; 4 Dome für Platine v2 (M2,5 selbstschneidend). LED-Rippe 13 mm hoch (Klebefläche 12,3 mm), Kanalboden unter dem LED-Streifen nur 0,7 mm (3–4 Schichten), Ringauflage bei z 1,7, Anschlag 1,3 mm mit 0,4-mm-Fase. LED-Rippe vorne durchgehend |
 | `Auflage_v7.stl` | Kopfhörer-Auflage | PLA schwarz | 1 | auf der Rückseite liegend, ohne Stützen. Bajonett mit Endanschlag und Rastung, Außenkanten R 2, Sattel innen R 2, FSR-Kanal mit Bogen (R 4 / R 7) statt 90°-Knick |
 | `Druckplatte_FSR_v2.stl` | Druckplatte für den FSR | PLA schwarz | 1 | **stehend** drucken (auf dem Rand, Nasen 45° schräg, 5 mm Haftrand, Wandmodus Arachne), sonst geht die Stützstruktur schlecht ab und die 0,4 mm dünnen Nasen fehlen. Dreh-Schlitz 12 × 2 × 1 mm oben. Quer einsetzen (Nasen in die Schlitze vorn/hinten), mit Münze im Uhrzeigersinn bis zum Klick drehen, dann passt die Wölbung zur Auflage |
 | `ESP32_Lid_hochkant_v2.stl` | Deckel Display-Gehäuse | PLA schwarz | 1 | hochkant-Variante **ohne** Mikro-Rahmen, USB-Öffnung 12,5 × 7,5 ganz durch. Die STL liegt in Einbaulage (20° geneigt): im Slicer flach auf die Oberseite legen |
@@ -21,7 +21,7 @@ Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugr
 | `Klima_Deckel_v8.stl` | Deckel der Sensor-Kammer, trägt das SHT31-Modul | PLA schwarz | 1 | auch ohne Sensor einsetzen (hält LED-Licht von den Schlitzen fern). Platte aufs Bett, Federzungen nach oben, ohne Stützen. Für Module mit 10,4 × 12,6 mm Platine, andere Maße bis etwa 11,8 × 12,8 mm über `Klima_Modul_*` im CAD |
 | `Inlay_Saeule_v3.stl` | Säulen-Streifen vorne | Fluor-PLA | 1 | Flansch + 8 Klemmnoppen, von unten in die Nut schieben |
 | `Inlay_Turm_hinten_v3.stl` | Lichtschlitz hinter dem Display-Turm | Fluor-PLA | 1 | Flansch aufs Bett, ohne Stützen. Von innen an der Säulenseite einhaken, an der Turmseite hochdrücken, bis es klickt. Nur zu Sockel ab v24 |
-| `Inlay_Leuchtring_v7.stl` | Leuchtring 10 mm | Fluor-PLA | 1 | flach, Lippe nach oben, **mit Stützen** unter der oberen Wand (sie ragt 3,3 mm frei nach innen); von der offenen Innenseite her entfernen. C-Profil, Lichtkanal innen 6,5 mm, Wände 1,75 mm, Lichtfalz-Lippe 1,0 × 1,2 mm mit 0,5-mm-Fase. Passt zu Sockel ab v22 und Boden ab v10 |
+| `Inlay_Leuchtring_v8.stl` | Leuchtring 10 mm | Fluor-PLA | 1 | flach, Lippe nach oben, **mit Stützen** unter der oberen Wand (sie ragt 3,3 mm frei nach innen); von der offenen Innenseite her entfernen. C-Profil, Lichtkanal innen 6,5 mm, Wände 1,75 mm, Lichtfalz-Lippe 1,0 × 1,2 mm mit 0,5-mm-Fase. Passt zu Sockel ab v22 und Boden ab v10 |
 | `Inlay_Augen_links_v6.stl` | Augen links (3 Fenster + Flansch) | Fluor-PLA | 1 | stehend wie eingebaut, ggf. Baumstützen. Schlitze 45°, nur zu Sockel ab v24 |
 | `Inlay_Augen_rechts_v6.stl` | Augen rechts | Fluor-PLA | 1 | wie links |
 | `TPU_Fuss_v3_4x.stl` | Fuß Ø20 × 4,6 mm | TPU | 4 | flach, Unterseite (runde Kante R 1,5) aufs Bett, ohne Stützen; die Datei enthält einen Fuß, **4× drucken**. Mittelloch Ø3,4 mit Senkung Ø6 × 1,8 für M3-Senkkopf. Der Fuß wird mit **1 Schraube M3 × 12, Senkkopf, selbstschneidend** (4 Stück insgesamt) in den Dom im Boden geschraubt, kein Einrasten mehr |
@@ -72,7 +72,12 @@ Die Seiten-Inlays passen unverändert zur Säule v5.
 
 Zusätzlich nötig: Moosgummi-Ring Ø10/Ø7 × 1,5 mm zwischen Mikrofon und Kragen. Schrauben und Elektronik stehen in `DRUCKLISTE.txt` auf Matthias' PC.
 
-Die STLs für die Blender-Simulation (Montagelage) liegen getrennt in `tools/blender/stl/`, Stand Gesamtansicht v57 B.
+Die STLs für die Blender-Simulation (Montagelage) liegen getrennt in `tools/blender/stl/`, Stand Gesamtansicht v60 B.
+
+## Gesamtansicht v60 (22.12.2026): Passnasen Boden / Leuchtring
+
+- **Boden v16 und Leuchtring v8 (neu):** Der Leuchtring lässt sich beim Oval schwer ausrichten. Der Boden hat jetzt links und rechts je eine Passnase auf der Ringauflage (2 mm breit, 0,8 mm hoch, 0,4-mm-Fase oben, Mitte x ±89,3, y 12; rechts 6 mm, links 10 mm lang). Im Leuchtring sind die passenden Nuten von unten (0,2 mm Spiel, 1,0 mm tief; unter dem Ringboden bleiben 0,75 mm). Durch die verschiedenen Längen passt der Ring nur in einer Lage. Beide Teile bleiben ohne zusätzliche Stützen druckbar. Parameter `Pass_x`, `Pass_B`, `Pass_H`, `Pass_Spiel`, `Pass_y`, `Pass_L_rechts`, `Pass_L_links`, `Pass_z0`. Noch nicht probegedruckt.
+- Gegenüber v57 sind außerdem die Platine aus dem KiCad-Modell (v59) und die geteilten LED-Streifen (v58) in der Gesamtansicht enthalten; das sind Vorschaukörper, keine Druckteile.
 
 ## Gesamtansicht v57 (22.12.2026): Schraubfüße Ø20, LED-Streifen in der Säule
 

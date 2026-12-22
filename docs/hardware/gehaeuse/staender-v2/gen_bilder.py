@@ -7,7 +7,7 @@ Danach gen_blueprint.py ausfuehren, wenn sich Masse geaendert haben. Bei neuem C
 import bpy, sys, os, math
 from mathutils import Vector, Matrix
 
-STAND = "v57 (22.12.2026)"
+STAND = "v60 (22.12.2026)"
 argv = sys.argv[sys.argv.index("--") + 1:]
 STL, OUT = os.path.abspath(argv[0]), os.path.abspath(argv[1])
 os.makedirs(OUT, exist_ok=True)
@@ -279,8 +279,8 @@ with open(os.path.join(OUT, "explosion_gesamt_legende.txt"), "w", encoding="utf-
              "ESP32_Lid": "ESP32_Lid_hochkant_v2.stl", "Display_Gehaeuse": "Kaufteil Waveshare ESP32-C6-Touch-LCD-1.9 (Display)",
              "ESP32_Modul": "Kaufteil ESP32-C6-Board (Teil des Displaymoduls)", "Inlay_Turm_hinten": "Inlay_Turm_hinten_v3.stl",
              "Sockel_oval": "Sockel_oval_v30.stl", "Inlay_Augen_links": "Inlay_Augen_links_v6.stl", "Inlay_Augen_rechts": "Inlay_Augen_rechts_v6.stl",
-             "Inlay_Leuchtring": "Inlay_Leuchtring_v7.stl", "USB_C_Platine": "Kaufteil USB-C-Buchsenplatine 20 x 14",
-             "PCB2_Platine": "Platine v2 (64 x 52, mit Bauteilen, Elko, INMP441, ARGB-Stecker)", "Boden_Diffusor": "Boden_v15.stl",
+             "Inlay_Leuchtring": "Inlay_Leuchtring_v8.stl", "USB_C_Platine": "Kaufteil USB-C-Buchsenplatine 20 x 14",
+             "PCB2_Platine": "Platine v2 (64 x 52, mit Bauteilen, Elko, INMP441, ARGB-Stecker)", "Boden_Diffusor": "Boden_v16.stl",
              "TPU_Fuss": "TPU_Fuss_v3_4x.stl (4 Stueck, Bild zeigt 1), dazu 4 Schrauben M3x12",
              "ARGB_Blende": "ARGB_Blende_v1.stl", "Klima_Deckel": "Klima_Deckel_v8.stl"}
     for i, k in leg:

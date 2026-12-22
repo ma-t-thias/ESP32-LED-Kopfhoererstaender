@@ -1,10 +1,10 @@
 # Ständer v2: Aufbau- und Zusammenbauanleitung
 
-Stand Sockel v30 / Boden v15 / Fuß v3 / Leuchtring v7 / Gesamtansicht v57 (22.12.2026). Eigene Neukonstruktion (CC BY-NC-SA 4.0, © 2026 Matthias Steis), ohne Teile aus dem Thingiverse-Original.
+Stand Sockel v30 / Boden v16 / Fuß v3 / Leuchtring v8 / Gesamtansicht v60 (22.12.2026). Eigene Neukonstruktion (CC BY-NC-SA 4.0, © 2026 Matthias Steis), ohne Teile aus dem Thingiverse-Original.
 
 > **Hinweis:** Der Ständer ist noch nicht komplett probegedruckt. Maße wie die der USB-C-Platine (20 × 14 × 1,6 mm) sind teils Annahmen und müssen beim ersten Aufbau nachgemessen werden. Aktuelle Druckdateien: [`stl/`](stl/README.md).
 
-Maße und gerenderte Ansichten gelten für v57. Nach einer CAD-Änderung lassen sie sich mit `gen_bilder.py` (Blender, aus `tools/blender/stl/`) und `gen_blueprint.py` neu erzeugen. Nur `turm_inlay_unten.png` und `klima_kammer.png` sind einzeln gerendert.
+Maße und gerenderte Ansichten gelten für v60. Nach einer CAD-Änderung lassen sie sich mit `gen_bilder.py` (Blender, aus `tools/blender/stl/`) und `gen_blueprint.py` neu erzeugen. Nur `turm_inlay_unten.png` und `klima_kammer.png` sind einzeln gerendert.
 
 Weitere Unterlagen:
 
@@ -29,10 +29,10 @@ Weitere Unterlagen:
 | 10 | Inlay Lichtschlitz hinter dem Display-Turm | `Inlay_Turm_hinten_v3.stl` |
 | 11 | Sockel-Schale v30 | `Sockel_oval_v30.stl` |
 | 12 / 13 | Augen-Inlay links / rechts | `Inlay_Augen_links_v6.stl`, `Inlay_Augen_rechts_v6.stl` |
-| 14 | Leuchtring 10 mm mit Lichtfalz-Lippe | `Inlay_Leuchtring_v7.stl` |
+| 14 | Leuchtring 10 mm mit Lichtfalz-Lippe | `Inlay_Leuchtring_v8.stl` |
 | 15 | USB-C-Platine 20 × 14 | Kaufteil |
 | 16 | Platine v2 (64 × 52) | [`platine-v2/`](../../platine-v2/), mit INMP441 und ARGB-Stecker |
-| 17 | Bodenplatte | `Boden_v15.stl` |
+| 17 | Bodenplatte | `Boden_v16.stl` |
 | 18 | TPU-Fuß Ø20 (4×), mit Schraube M3 × 12 (siehe Abschnitt 2) | `TPU_Fuss_v3_4x.stl` |
 | 19 | Blende für die ARGB-Öffnung (optional) | `ARGB_Blende_v1.stl` |
 | 20 | Deckel der Kammer für den Klimasensor SHT31 (immer einsetzen, Sensor optional, [Abschnitt 5](#5-optional-raumklima-sensor-sht31)) | `Klima_Deckel_v8.stl` |
@@ -92,7 +92,11 @@ Display mit ESP von oben in den Turm schieben, den Deckel `ESP32_Lid_hochkant_v2
 ### Schritt 3: Sockel-Inlays
 ![Schritt 3](bilder/schritt_5_inlays.png)
 
-Augen-Inlays von innen einsetzen. Das Turm-Inlay kommt ebenfalls von innen (unten): zuerst an der Säulenseite in den Haken unter dem Deck einhängen, dann an der Turmseite hochdrücken, bis beide Federzungen klicken. Zum Lösen die zwei Federzungen von innen zur Mitte drücken und das Inlay nach unten schwenken. Den Leuchtring legst du mit der Lippe nach oben auf die Ringauflage im Boden, innen hält ihn der 1,3 mm hohe Anschlag. Beim Aufsetzen der Schale (Schritt 6) greift der Falz unten an der Schalenwand über die Lippe, beide sind 0,5 mm gefast und führen sich so selbst. Die Inlays klemmen und werden nicht geklebt.
+Augen-Inlays von innen einsetzen. Das Turm-Inlay kommt ebenfalls von innen (unten): zuerst an der Säulenseite in den Haken unter dem Deck einhängen, dann an der Turmseite hochdrücken, bis beide Federzungen klicken. Zum Lösen die zwei Federzungen von innen zur Mitte drücken und das Inlay nach unten schwenken. Den Leuchtring legst du mit der Lippe nach oben auf die Ringauflage im Boden, innen hält ihn der 1,3 mm hohe Anschlag. Am Boden sitzen links und rechts je eine **Passnase** (2 × 0,8 mm, rechts 6 mm, links 10 mm lang) auf dem Auflageband, im Leuchtring sind die passenden Nuten von unten. Der Ring lässt sich dadurch nur in einer Lage auflegen (um 180° gedreht passt er nicht): Nasen und Nuten zur Deckung bringen, dann liegt er richtig. Beim Aufsetzen der Schale (Schritt 6) greift der Falz unten an der Schalenwand über die Lippe, beide sind 0,5 mm gefast und führen sich so selbst. Die Inlays klemmen und werden nicht geklebt.
+
+![Passnase im Schnitt](bilder/passnase_schnitt.png)
+
+*Schnitt bei y = 12 am rechten Ovalende (SolidCraft-Ansicht, Leuchtring hellgrau, Boden braun): Passnase mit 0,4-mm-Fase greift in die Nut unter dem Ringboden.*
 
 Im Bild oben schwebt das Turm-Inlay nur zur besseren Sicht über dem Turm. Eingebaut wird es von unten, so sieht es von innen aus (Haken an der Säulenseite, Federzungen links und rechts an der Turmseite):
 
@@ -178,7 +182,8 @@ Alle Maße in mm. Das vollständige Maßblatt mit Ansichten ist die [Maßzeichnu
 |---|---|
 | Baugruppe (B × T × H) | 184 × 156 × 283 |
 | Sockel v30 | 180 × 152, z 3 bis 69,9 (Display-Turm 3 mm höher als v9, mit Deckel bis 71,8), Deck bei z = 28 |
-| Leuchtring v7 | 10 hoch (z 1,7 bis 11,7), Lichtkanal innen 6,5, Wände oben/unten 1,75. Lippe oben innen 1,0 × 1,2 (bis z 12,9), Falz in der Schale 1,2 × 1,4, Spiel 0,2, Fasen 0,5. Ringnut bis z 12,0 |
+| Leuchtring v8 | 10 hoch (z 1,7 bis 11,7), Lichtkanal innen 6,5, Wände oben/unten 1,75. Lippe oben innen 1,0 × 1,2 (bis z 12,9), Falz in der Schale 1,2 × 1,4, Spiel 0,2, Fasen 0,5. Ringnut bis z 12,0. Passnuten unten links/rechts (Mitte x ±89,3, y 12; 2,4 × 6,4 bzw. 10,4 lang, 1,0 tief, 0,2 Spiel), unter dem Ringboden bleiben 0,75 |
+| Passnasen im Boden | 2 × 0,8 hoch auf der Ringauflage (z 1,7), Mitte x ±89,3 und y 12; rechts 6 mm, links 10 mm lang, 0,4-Fase oben. Parameter `Pass_*` |
 | LED-Rippe im Boden | Klebefläche z 0,7 bis 13,0 (12,3 hoch), Kanalboden 0,7 dick, Ringauflage z 1,7, Anschlag 1,3 hoch mit 0,4-Fase; vorne unter dem Display durchgehend, Tasche in der Schale 46 mm breit bis z 13,3 |
 | Augen-Fenster | 3 Schlitze je Seite, 45° (nach außen ansteigend), 3,6 breit, von innen nach außen 6 / 8 / 9,8 hoch |
 | Schlitze im Deck | LED-Streifen 14,6 × 7,8, FSR-Kabel 10 × 5,6, Ecken R 1,5 |
@@ -198,7 +203,7 @@ Koordinaten: z nach oben, vorne (Displayseite) = +Y, USB-C hinten.
 ## 8. Offene Punkte
 
 - Es gibt auch Variante A (glatt, `Saeule_v5_A_Glatt.stl` mit `Inlay_Seite_A_*`). Diese Anleitung beschreibt Variante B (Rauten).
-- Probedruck von Sockel v30, Leuchtring v7, Boden v14, Augen v6, Turm-Inlay v3, Deckel v2, Säule v5, ARGB-Blende, Auflage v7 und Druckplatte v2 steht noch aus.
+- Probedruck von Sockel v30, Leuchtring v8, Boden v16 (Passnasen), Augen v6, Turm-Inlay v3, Deckel v2, Säule v5, ARGB-Blende, Auflage v7 und Druckplatte v2 steht noch aus.
 - Klima-Sensor: Federzungen und Einfluss der Eigenwärme sind noch nicht erprobt.
 - Echte Maße der ARGB-Buchse nachmessen, dann die Parameter `Buchse_*` anpassen.
 - Das Einfädeln des FSR-Kabels von unten und das Trennen des LED-Streifens am Rippenende sind aus den CAD-Maßen abgeleitet und beim ersten Aufbau zu prüfen.
