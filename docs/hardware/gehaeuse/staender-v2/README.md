@@ -1,10 +1,10 @@
 # Ständer v2: Aufbau- und Zusammenbauanleitung
 
-Stand Sockel v30 / Boden v16 / Fuß v3 / Leuchtring v8 / Gesamtansicht v60 (22.12.2026). Eigene Neukonstruktion (CC BY-NC-SA 4.0, © 2026 Matthias Steis), ohne Teile aus dem Thingiverse-Original.
+Stand Sockel v30 / Boden v16 / Fuß v3 / Leuchtring v8 / Gesamtansicht v89 (24.12.2026). Eigene Neukonstruktion (CC BY-NC-SA 4.0, © 2026 Matthias Steis), ohne Teile aus dem Thingiverse-Original.
 
 > **Hinweis:** Der Ständer ist noch nicht komplett probegedruckt. Maße wie die der USB-C-Platine (20 × 14 × 1,6 mm) sind teils Annahmen und müssen beim ersten Aufbau nachgemessen werden. Aktuelle Druckdateien: [`stl/`](stl/README.md).
 
-Maße und gerenderte Ansichten gelten für v60. Nach einer CAD-Änderung lassen sie sich mit `gen_bilder.py` (Blender, aus `tools/blender/stl/`) und `gen_blueprint.py` neu erzeugen. Nur `turm_inlay_unten.png` und `klima_kammer.png` sind einzeln gerendert.
+Maße und gerenderte Ansichten gelten für v89. Nach einer CAD-Änderung lassen sie sich mit `gen_bilder.py` (Blender, aus `tools/blender/stl/`) und `gen_blueprint.py` neu erzeugen. Nur `turm_inlay_unten.png` und `klima_kammer.png` sind einzeln gerendert, `schnitt_kabelkanal.png` entsteht aus den STLs mit `gen_kanal_svg.py` (Schnitt als SVG, dann als PNG gerendert).
 
 Weitere Unterlagen:
 
@@ -18,11 +18,11 @@ Weitere Unterlagen:
 | Nr | Teil | Datei bzw. Herkunft |
 |---|---|---|
 | 1 | Druckplatte FSR v2 | `Druckplatte_FSR_v2.stl` |
-| 2 | Kopfhörer-Auflage v7 | `Auflage_v7.stl` |
+| 2 | Kopfhörer-Auflage v16 | `Auflage_v16.stl` |
 | 3 | Seiten-Inlay links (Rauten) | `Inlay_Seite_B_links.stl` |
 | 4 | Seiten-Inlay rechts (Rauten) | `Inlay_Seite_B_rechts.stl` |
 | 5 | Säulen-Streifen vorne | `Inlay_Saeule_v3.stl` |
-| 6 | Säule B (Rauten) | `Saeule_v5_B_Rauten.stl` |
+| 6 | Säule B (Rauten) v27 | `Saeule_v27_B_Rauten.stl` (Variante A: `Saeule_v27_A_Glatt.stl`) |
 | 7 | Deckel Display-Gehäuse (hochkant) | `ESP32_Lid_hochkant_v2.stl` (ohne Mikro-Rahmen) |
 | 8 | Display ESP32-C6-Touch-LCD-1.9 (Display mit ESP) | Kaufteil Waveshare |
 | 9 | ESP32-C6-Board | steckt im Displaymodul (Nr. 8) |
@@ -68,7 +68,7 @@ Teile bestellst du selbst. Preise und Bezugsquellen stehen bewusst nicht hier.
 - Tragende Teile (Schale, Säule, Boden, Auflage, Druckplatte): PLA, 0,2 mm, 3 Wände, 20 % Füllung.
 - Inlays (Diffusoren): Fluor-PLA, 100 % konzentrisch gefüllt. Nie für tragende Teile.
 - TPU-Füße: TPU, 100 % Füllung, flach mit der Unterseite aufs Bett.
-- Lage und Stützen pro Teil: [`stl/README.md`](stl/README.md). Die Auflage liegt auf dem Rücken, ohne Stützen. Die Druckplatte wird **stehend** gedruckt (auf dem Rand, Nasen 45° schräg, 5 mm Haftrand, Wandmodus Arachne). Flach liegend geht die Stützstruktur schlecht ab, und der Slicer lässt die 0,4 mm dünnen Bajonett-Nasen weg.
+- Lage und Stützen pro Teil: [`stl/README.md`](stl/README.md). Die Auflage liegt auf dem Rücken, Stützen im Kabelkanal beim ersten Druck prüfen (nicht probegedruckt). Die Druckplatte wird **stehend** gedruckt (auf dem Rand, Nasen 45° schräg, 5 mm Haftrand, Wandmodus Arachne). Flach liegend geht die Stützstruktur schlecht ab, und der Slicer lässt die 0,4 mm dünnen Bajonett-Nasen weg.
 
 ## 4. Zusammenbau (Vorbereitung plus 8 Schritte)
 
@@ -127,7 +127,15 @@ Prüfen, dass die USB-C-Platine am Anschlag sitzt. Dann die Schale gerade von ob
 ### Schritt 7: Auflage und FSR
 ![Schritt 7](bilder/schritt_6_auflage_fsr.png)
 
-Zapfen der Auflage in die Säule stecken und mit 2 × M3 × 12 von hinten sichern. FSR in die Tasche (Ø 19,4 × 5,25 mm) legen, das schon hochgeführte Kabel durch den Kabeltunnel (8 × 1,25 mm) und den Schacht im Zapfen führen. Der Tunnel läuft unten in einem Bogen (innen R 4, außen R 7) in den Schacht, damit die Folie mit den Kontakten nicht an einer Kante hängt. Druckplatte **quer** einsetzen (die Nasen in die Einführschlitze), dann mit einer Münze oder einem Schraubendreher im Schlitz oben etwa 90° im Uhrzeigersinn drehen, bis sie klickt. Danach liegt die Wölbung der Platte genau auf der Kontur der Auflage.
+Zapfen der Auflage in die Säule stecken und mit 2 × M3 × 12 von hinten sichern (die Löcher sitzen bei x ±15,5, damit die Schrauben nicht durch den Kabelkanal gehen). FSR in die Tasche (Ø 19,4 × 5,25 mm) legen, das schon hochgeführte Kabel durch den Kabelweg der Säule und den Schacht der Auflage führen. Der Weg ist bewusst breit und rund, damit die Folie mit den Kontakten und die Dupont-Buchse nicht an einer Kante hängen:
+
+![Schnitt durch den Kabelkanal](bilder/schnitt_kabelkanal.png)
+
+- **In der Säule:** 24 mm breit (x ±12; die Stütz-Blocker im Slicer sind mit ±12,2 etwas größer). Die Kanalbreite senkrecht zur Wand ist überall 5,57 mm (`Kanal_Breite_Schraege`): unten läuft die vordere Wand als Bogen R 6,97 konzentrisch um die Lippe R 1,4, oben als Rampe mit 39,7° parallel zur hinteren Schräge. Der Kopf der Rampe (y 18,3) ist mit R 2 verrundet. Nur direkt an der Halterkante weitet sich der Kanal auf etwa 8 mm.
+- **In der Auflage:** Der Schacht ist 24 mm breit und 4,0 mm tief (y 19,5 bis 23,5), Tunnel und Ausgang 12 mm breit (Grenze ist die FSR-Tasche). Der Zapfen ist unten mit 39,7° abgeschrägt (Einführhilfe für die Leitung).
+- **Beim Drucken:** Die Säule wird stehend gedruckt, im Kabelweg und in der Tasche der Auflage sitzen Stütz-Blocker, damit dort keine Stützen die Leitung behindern (Slicer-Projekt auf Matthias' PC).
+
+Druckplatte **quer** einsetzen (die Nasen in die Einführschlitze), dann mit einer Münze oder einem Schraubendreher im Schlitz oben etwa 90° im Uhrzeigersinn drehen, bis sie klickt. Danach liegt die Wölbung der Platte genau auf der Kontur der Auflage.
 
 ### Schritt 8: Füße
 ![Schritt 8](bilder/schritt_7_fuesse.png)
@@ -192,8 +200,8 @@ Alle Maße in mm. Das vollständige Maßblatt mit Ansichten ist die [Maßzeichnu
 | Umfassung der Säule | außen R 3 zum Deck, umlaufend, Ecken R 2; innen vorne R 1,7 |
 | Nische vor dem Display | 36 breit, bündig mit dem Display-Turm, Ecken R 1,2 |
 | Boden | 183 × 155 × 17,6 (LED-Rippe bis 13,0, USB-Führung bis 17,6) |
-| Säule B | 46 × 82,6 × 205 (z 28 bis 233) |
-| Auflage | 50 × 63 × 66 (z 213 bis 279), Radien 2 |
+| Säule B | 46 × 82,6 × 205 (z 28 bis 233). Kabelweg 24 breit, Kanalbreite 5,57 (Bogen R 6,97 / Rampe 39,7°), Schraublöcher x ±15,5 |
+| Auflage v16 | 50 × 63 × 66 (z 213 bis 279), Radien 2, Schacht 24 × 4,0, Tunnel 12 breit, Zapfen unten 39,7° abgeschrägt |
 | Platine v2 | 64 × 52 × 1,6, Dome M2,5 (Kernloch 2,2) |
 | Display-Glas | x ±14,4, y 61,4 bis 82,1 |
 | USB-C | x ±4,5, y −61,15 bis −53,75 (hinten); Platine z 14,0 bis 15,6, Durchbruch z 14,25 bis 21,45 |
@@ -202,8 +210,8 @@ Koordinaten: z nach oben, vorne (Displayseite) = +Y, USB-C hinten.
 
 ## 8. Offene Punkte
 
-- Es gibt auch Variante A (glatt, `Saeule_v5_A_Glatt.stl` mit `Inlay_Seite_A_*`). Diese Anleitung beschreibt Variante B (Rauten).
-- Probedruck von Sockel v30, Leuchtring v8, Boden v16 (Passnasen), Augen v6, Turm-Inlay v3, Deckel v2, Säule v5, ARGB-Blende, Auflage v7 und Druckplatte v2 steht noch aus.
+- Es gibt auch Variante A (glatt, `Saeule_v27_A_Glatt.stl` mit `Inlay_Seite_A_*`). Diese Anleitung beschreibt Variante B (Rauten).
+- Probedruck von Sockel v30, Leuchtring v8, Boden v16 (Passnasen), Augen v6, Turm-Inlay v3, Deckel v2, Säule v27, ARGB-Blende, Auflage v16 und Druckplatte v2 steht noch aus.
 - Klima-Sensor: Federzungen und Einfluss der Eigenwärme sind noch nicht erprobt.
 - Echte Maße der ARGB-Buchse nachmessen, dann die Parameter `Buchse_*` anpassen.
 - Das Einfädeln des FSR-Kabels von unten und das Trennen des LED-Streifens am Rippenende sind aus den CAD-Maßen abgeleitet und beim ersten Aufbau zu prüfen.
