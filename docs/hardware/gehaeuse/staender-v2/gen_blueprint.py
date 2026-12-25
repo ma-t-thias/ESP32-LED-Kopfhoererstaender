@@ -3,7 +3,7 @@
 
 Die Ansichten (bilder/ansicht_*.png) sind exakt orthografisch, 4,0 px/mm, Bildmitte = Welt (0, 12, 137,5).
 Das Skript legt Masslinien darueber. Aufruf (im Repo-Hauptordner): python3 docs/hardware/gehaeuse/staender-v2/gen_blueprint.py
-Die Masse stammen aus der Baugruppe Staender_v89_Gesamt_B (Stand 24.12.2026) und den STL-Dateien in stl/; die Ansichten rendert gen_bilder.py.
+Die Masse stammen aus der Baugruppe Staender_v93_Gesamt_B (Stand 25.12.2026) und den STL-Dateien in stl/; die Ansichten rendert gen_bilder.py.
 """
 import os
 
@@ -181,7 +181,7 @@ th{{background:rgba(255,255,255,.1)}}
 <body>
 <main>
 <h1>Blueprint · Kopfhörerständer v2</h1>
-<p class="sub">Maßzeichnung der Baugruppe Staender_v89_Gesamt_B, Stand 24.12.2026 (Sockel v30, Boden v16, Fuß v3, Leuchtring v8, Auflage v16, Säule v27 B „Rauten“, Augen v6, Klima-Deckel v8, Platine v2). Alle Maße in mm. Gelb = Maße, gestrichelt = verdeckte Teile. Anleitung zum Aufbau: <a style="color:#ffe27a" href="README.md">README.md</a>.</p>
+<p class="sub">Maßzeichnung der Baugruppe Staender_v93_Gesamt_B, Stand 25.12.2026 (Sockel v30, Boden v16, Fuß v3, Leuchtring v8, Auflage v16, Säule v31 B „Rauten“, Augen v6, Klima-Deckel v8, Platine v2). Alle Maße in mm. Gelb = Maße, gestrichelt = verdeckte Teile. Anleitung zum Aufbau: <a style="color:#ffe27a" href="README.md">README.md</a>.</p>
 '''
 for v, t in zip(VIEWS, TITLES):
     html += f'''<section class="sheet">
@@ -197,7 +197,7 @@ html += '''<section class="block">
 <tr><td>Sockel-Schale v30</td><td>180 × 152 × 66,9</td><td>z 3…69,9, Deckoberseite z 28, Display-Turm bis z 69,9 (mit Deckel 71,8), Tasche unter dem Turm 46 breit bis z 13,3</td></tr>
 <tr><td>Boden v16</td><td>183 × 155 × 17,6</td><td>2 Passnasen auf der Ringauflage (2 × 0,8, x ±89,3, y 12; rechts 6, links 10 lang), 4 Dome M2,5 für die Platine v2, 4 Fuß-Dome Ø9 bis z 9 (Kernloch Ø2,6) mit je einer Tasche Ø20,4 × 0,6 an der Unterseite (x ±55, y 48 / −28), LED-Rippe bis z 13,0 (Klebefläche 12,3), vorne durchgehend, Lücke nur hinten an der USB-Buchse; dort die USB-Führung bis z 17,6</td></tr>
 <tr><td>Leuchtring v8</td><td>184 × 156 × 11,2</td><td>unten 2 Passnuten (2,4 breit, 1,0 tief, 0,2 Spiel; rechts 6,4, links 10,4 lang), sichtbar 10 (z 1,7…11,7), dazu innen die Lichtfalz-Lippe 1,0 × 1,2 bis z 12,9</td></tr>
-<tr><td>Säule v27 B „Rauten“</td><td>46 × 82,6 × 205</td><td>gebogen, z 28…233, Front-Streifen 19 breit. Innen: LED-Streifen 12,05 × 3,2 (Platine 1,7 + LED 1,5) auf der Mittelwand, 26 LEDs im Raster 6,94 mm, 3 Litzen durch den Deckschlitz 14,6 × 7,8 (Vorschau in der Gesamtansicht)</td></tr>
+<tr><td>Säule v31 B „Rauten“</td><td>46 × 82,6 × 205</td><td>gebogen, z 28…233, Front-Streifen 19 breit. Innen: LED-Streifen 12,05 × 3,2 (Platine 1,7 + LED 1,5) auf der Mittelwand, 26 LEDs im Raster 6,94 mm, 3 Litzen durch den Deckschlitz 14,6 × 7,8 (Vorschau in der Gesamtansicht)</td></tr>
 <tr><td>TPU-Fuß v3 (4×)</td><td>Ø20 × 4,6</td><td>Mittelloch Ø3,4 mit Senkung Ø6 × 1,8, Schraube M3 × 12 Senkkopf, selbstschneidend, z −4…0,6; Kante unten R 1,5</td></tr>
 <tr><td>Auflage v16</td><td>50 × 63 × 66</td><td>z 213…279, Außenkanten R 2, Kabelkanal 24 breit</td></tr>
 <tr><td>Druckplatte FSR v2</td><td>Ø19 × 2,85</td><td>über die 2 Nasen 20,6 breit, oben gewölbt, Dreh-Schlitz 12 × 2 × 1</td></tr>

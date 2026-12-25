@@ -1,4 +1,4 @@
-"""Schnitt durch den Kabelkanal (x = 0,37 mm) als SVG aus den STL-Dateien Saeule v27 B und Auflage v16 (Ordner stl/).
+"""Schnitt durch den Kabelkanal (x = 0,37 mm) als SVG aus den STL-Dateien Saeule v31 B und Auflage v16 (Ordner stl/).
 Aufruf: python3 gen_kanal_svg.py stl bilder/schnitt_kabelkanal.svg  (danach z. B. mit Edge/Chrome headless als PNG rendern)."""
 import struct,sys,math
 STL=sys.argv[1]; OUT=sys.argv[2]
@@ -46,14 +46,14 @@ def path(loops):
     for l in loops:
         l=simplify(l); d+="M"+" L".join(P(*q) for q in l)+" Z "
     return d
-sa=slice_loops(STL+"/Saeule_v27_B_Rauten.stl"); au=slice_loops(STL+"/Auflage_v16.stl")
+sa=slice_loops(STL+"/Saeule_v31_B_Rauten.stl"); au=slice_loops(STL+"/Auflage_v16.stl")
 svg=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" font-family="Segoe UI, Arial, sans-serif">'%(W,H,W,H),
 '<rect width="100%" height="100%" fill="#fff"/>',
 '<path d="%s" fill="#5b5b60" fill-rule="evenodd" stroke="#222" stroke-width="1"/>'%path(sa),
 '<path d="%s" fill="#a9a9b0" fill-rule="evenodd" stroke="#222" stroke-width="1"/>'%path(au)]
 def txt(y,z,t,anchor="start",size=13,col="#b00020"): svg.append('<text x="%.1f" y="%.1f" font-size="%d" fill="%s" text-anchor="%s">%s</text>'%((y-Y0)*S,(Z1-z)*S,size,col,anchor,t))
 txt(34,228.0,"Schnitt x = 0 durch den Kabelkanal",size=15,col="#111")
-txt(34,226.0,"Säule v27 B (dunkel), Auflage v16 (hell)",size=13,col="#111")
+txt(34,226.0,"Säule v31 B (dunkel), Auflage v16 (hell)",size=13,col="#111")
 txt(34,224.0,"Maße in mm. Rechts = Display-Seite (+y).",size=12,col="#333")
 # Kanalbreite senkrecht: Bogen R6,97 um die Lippe (y 17,97 / z 206) und Rampe 39,7 Grad
 cy,cz,R=17.97,206.0,6.97
