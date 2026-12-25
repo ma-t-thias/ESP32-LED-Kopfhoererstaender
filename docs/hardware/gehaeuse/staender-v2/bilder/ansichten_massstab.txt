@@ -1,4 +1,4 @@
-Orthografische Ansichten, Stand Gesamtansicht v60 (22.12.2026). Massstab: 1600 px = 400 mm -> 4,0 px/mm (0,25 mm/px).
+Orthografische Ansichten, Stand Gesamtansicht v89 (24.12.2026). Massstab: 1600 px = 400 mm -> 4,0 px/mm (0,25 mm/px).
 Baugruppe (Bounding Box, mm): x -92.0..92.0, y -66.0..90.0, z -4.0..279.0
 Bildmitte = Mitte der Bounding Box. Vorne = +Y (Display-Seite).
 ansicht_vorne.png (1600 x 1300 px): Blick von vorne (Kamera bei +Y); Bild nach rechts = Welt -x, Bild nach oben = Welt +z; Bildmitte = Welt (0.00, 12.00, 137.50)

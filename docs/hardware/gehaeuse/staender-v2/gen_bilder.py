@@ -7,7 +7,7 @@ Danach gen_blueprint.py ausfuehren, wenn sich Masse geaendert haben. Bei neuem C
 import bpy, sys, os, math
 from mathutils import Vector, Matrix
 
-STAND = "v60 (22.12.2026)"
+STAND = "v89 (24.12.2026)"
 argv = sys.argv[sys.argv.index("--") + 1:]
 STL, OUT = os.path.abspath(argv[0]), os.path.abspath(argv[1])
 os.makedirs(OUT, exist_ok=True)
@@ -45,11 +45,11 @@ PCB = (0.10, 0.45, 0.20, 1)
 PARTS = {
     # name: (Datei, Farbe, Teilename)
     "Druckplatte": ("Druckplatte.stl", PLA, "Druckplatte FSR v2"),
-    "Auflage": ("Auflage.stl", PLA, "Kopfhoerer-Auflage v7"),
+    "Auflage": ("Auflage.stl", PLA, "Kopfhoerer-Auflage v16"),
     "Inlay_Seite_links": ("Inlay_Seite_links.stl", FLUOR, "Seiten-Inlay links (B Rauten)"),
     "Inlay_Seite_rechts": ("Inlay_Seite_rechts.stl", FLUOR, "Seiten-Inlay rechts (B Rauten)"),
     "Diffusor": ("Diffusor.stl", FLUOR, "Saeulen-Streifen vorne (Inlay_Saeule_v3)"),
-    "Saeule": ("Saeule.stl", PLA, "Saeule v5 B Rauten"),
+    "Saeule": ("Saeule.stl", PLA, "Saeule v27 B Rauten"),
     "ESP32_Lid": ("ESP32_Lid_hochkant_v2.stl", PLA, "Deckel Display-Gehaeuse (hochkant)"),
     "Display_Gehaeuse": ("Display_Gehaeuse.stl", (0.05, 0.05, 0.06, 1), "Display ESP32-C6-Touch-LCD-1.9 (Rahmen)"),
     "Display_LCD": ("Display_LCD.stl", (0.10, 0.15, 0.30, 1), "Display-Glas"),
@@ -57,8 +57,8 @@ PARTS = {
     "Inlay_Turm_hinten": ("Inlay_Turm_hinten.stl", FLUOR, "Inlay Lichtschlitz hinter Display-Turm"),
     "Sockel_oval": ("Sockel_oval.stl", PLA, "Sockel-Schale v30"),
     "Inlay_Augen_links": ("Inlay_Augen_links.stl", FLUOR, "Augen-Inlay links v6"),
-    "Inlay_Augen_rechts": ("Inlay_Augen_rechts.stl", FLUOR, "Augen-Inlay rechts v5"),
-    "Inlay_Leuchtring": ("Inlay_Leuchtring.stl", FLUOR, "Leuchtring v7 (10 mm)"),
+    "Inlay_Augen_rechts": ("Inlay_Augen_rechts.stl", FLUOR, "Augen-Inlay rechts v6"),
+    "Inlay_Leuchtring": ("Inlay_Leuchtring.stl", FLUOR, "Leuchtring v8 (10 mm)"),
     "USB_C_Buchse": ("USB_C_Buchse_v2.stl", (0.75, 0.75, 0.78, 1), "USB-C-Buchse"),
     "USB_C_Platine": ("USB_C_Platine_v2.stl", PCB, "USB-C-Platine"),
     "PCB2_Platine": ("PCB2_Platine.stl", PCB, "Platine v2 (64 x 52)"),
@@ -67,7 +67,7 @@ PARTS = {
     "PCB2_J4_Stecker": ("PCB2_J4_Stecker.stl", (0.9, 0.9, 0.9, 1), "ARGB-Stecker J4"),
     "Klima_Deckel": ("Klima_Deckel.stl", PLA, "Klima-Deckel v8"),
     "SHT31_Modul": ("SHT31_Modul.stl", (0.35, 0.15, 0.50, 1), "SHT31-Modul (optional)"),
-    "Boden_Diffusor": ("Boden_Diffusor.stl", PLA, "Bodenplatte v15"),
+    "Boden_Diffusor": ("Boden_Diffusor.stl", PLA, "Bodenplatte v16"),
     "TPU_Fuss": ("TPU_Fuss.stl", TPU, "TPU-Fuss v3 (4x)"),
     "Schraube": ("Schraube_M3x12.stl", (0.75, 0.77, 0.78, 1), "Schraube M3x12 Senkkopf, selbstschneidend (4x)"),
     "ARGB_Blende": ("ARGB_Blende.stl", PLA, "Blende ARGB-Oeffnung (optional)"),
@@ -274,8 +274,8 @@ render("explosion_gesamt")
 with open(os.path.join(OUT, "explosion_gesamt_legende.txt"), "w", encoding="utf-8") as fh:
     fh.write(f"Explosionsansicht Staender v2, Stand Gesamtansicht {STAND}, Variante B \"Rauten\"\n")
     fh.write("Nr | Teil | Druckdatei bzw. Herkunft\n")
-    files = {"Druckplatte": "Druckplatte_FSR_v2.stl", "Auflage": "Auflage_v7.stl", "Inlay_Seite_links": "Inlay_Seite_B_links.stl",
-             "Inlay_Seite_rechts": "Inlay_Seite_B_rechts.stl", "Diffusor": "Inlay_Saeule_v3.stl", "Saeule": "Saeule_v5_B_Rauten.stl",
+    files = {"Druckplatte": "Druckplatte_FSR_v2.stl", "Auflage": "Auflage_v16.stl", "Inlay_Seite_links": "Inlay_Seite_B_links.stl",
+             "Inlay_Seite_rechts": "Inlay_Seite_B_rechts.stl", "Diffusor": "Inlay_Saeule_v3.stl", "Saeule": "Saeule_v27_B_Rauten.stl",
              "ESP32_Lid": "ESP32_Lid_hochkant_v2.stl", "Display_Gehaeuse": "Kaufteil Waveshare ESP32-C6-Touch-LCD-1.9 (Display)",
              "ESP32_Modul": "Kaufteil ESP32-C6-Board (Teil des Displaymoduls)", "Inlay_Turm_hinten": "Inlay_Turm_hinten_v3.stl",
              "Sockel_oval": "Sockel_oval_v30.stl", "Inlay_Augen_links": "Inlay_Augen_links_v6.stl", "Inlay_Augen_rechts": "Inlay_Augen_rechts_v6.stl",

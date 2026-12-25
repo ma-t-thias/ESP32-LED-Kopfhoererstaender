@@ -1,8 +1,8 @@
-# Ständer v2 – Druckdateien (Stand Sockel v30 / Boden v16 / Fuß v3 / Leuchtring v8 / Gesamtansicht v60, 22.12.2026)
+# Ständer v2 – Druckdateien (Stand Sockel v30 / Boden v16 / Fuß v3 / Leuchtring v8 / Gesamtansicht v89, 24.12.2026)
 
-Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugruppen `Staender_v39_Gesamt_A` und `Staender_v39_Gesamt_B`. Die SolidCraft-Quellen (`.sc`) und die ausführliche `DRUCKLISTE.txt` liegen auf Matthias' PC unter `ESP32-Umbau\Passprobe\Sensoren\`.
+Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugruppen `Staender_v89_Gesamt_A` und `Staender_v89_Gesamt_B`. Die SolidCraft-Quellen (`.sc`) und die ausführliche `DRUCKLISTE.txt` liegen auf Matthias' PC unter `ESP32-Umbau\Passprobe\Sensoren\`.
 
-> **Nicht probegedruckt:** Sockel v30, Leuchtring v8, Boden v16, Fuß v3, Augen v6, Turm-Inlay v3, Deckel v2, Säule v5 und die ARGB-Blende sind noch ungedruckt.
+> **Nicht probegedruckt:** Sockel v30, Leuchtring v8, Boden v16, Fuß v3, Augen v6, Turm-Inlay v3, Deckel v2, Säule v27, Auflage v16 und die ARGB-Blende sind noch ungedruckt.
 
 **Druckeinstellungen:** PLA 0,2 mm Schicht, 3 Wände, 20 % Füllung · Fluor-PLA 100 % konzentrisch, 0,4-mm-Düse · TPU (Shore 95A) 100 %
 
@@ -14,7 +14,7 @@ Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugr
 |---|---|---|---|---|
 | `Sockel_oval_v30.stl` | Sockel-Schale | PLA schwarz | 1 | aufrecht, so wie die STL liegt, **mit Stützen** (normal, nur ab Druckbett). Nicht auf die Oberseite drehen: der schräge Display-Turm läge zuerst auf. Die Stützen sitzen unter dem Deck und der Wand, die sichtbare Oberseite bleibt sauber. Änderungen ab v9 siehe unten |
 | `Boden_v16.stl` | Bodenplatte | PLA schwarz | 1 | flach, ohne Stützen; USB-C-Führung hinten. Nur zusammen mit Sockel ab v24; 4 Dome für Platine v2 (M2,5 selbstschneidend). LED-Rippe 13 mm hoch (Klebefläche 12,3 mm), Kanalboden unter dem LED-Streifen nur 0,7 mm (3–4 Schichten), Ringauflage bei z 1,7, Anschlag 1,3 mm mit 0,4-mm-Fase. LED-Rippe vorne durchgehend |
-| `Auflage_v7.stl` | Kopfhörer-Auflage | PLA schwarz | 1 | auf der Rückseite liegend, ohne Stützen. Bajonett mit Endanschlag und Rastung, Außenkanten R 2, Sattel innen R 2, FSR-Kanal mit Bogen (R 4 / R 7) statt 90°-Knick |
+| `Auflage_v16.stl` | Kopfhörer-Auflage | PLA schwarz | 1 | auf der Rückseite liegend. Bajonett mit Endanschlag und Rastung, Außenkanten R 2, Sattel innen R 2. Kabelkanal 24 mm breit (Schacht 4,0 mm tief, Tunnel 12 mm), Zapfen unten mit 39,7° abgeschrägt, Schraublöcher x ±15,5. Der Kanal ist ab v8 neu gestaltet (siehe unten); beim ersten Druck Stützen im Kanal prüfen |
 | `Druckplatte_FSR_v2.stl` | Druckplatte für den FSR | PLA schwarz | 1 | **stehend** drucken (auf dem Rand, Nasen 45° schräg, 5 mm Haftrand, Wandmodus Arachne), sonst geht die Stützstruktur schlecht ab und die 0,4 mm dünnen Nasen fehlen. Dreh-Schlitz 12 × 2 × 1 mm oben. Quer einsetzen (Nasen in die Schlitze vorn/hinten), mit Münze im Uhrzeigersinn bis zum Klick drehen, dann passt die Wölbung zur Auflage |
 | `ESP32_Lid_hochkant_v2.stl` | Deckel Display-Gehäuse | PLA schwarz | 1 | hochkant-Variante **ohne** Mikro-Rahmen, USB-Öffnung 12,5 × 7,5 ganz durch. Die STL liegt in Einbaulage (20° geneigt): im Slicer flach auf die Oberseite legen |
 | `ARGB_Blende_v1.stl` | Blende für die ARGB-Öffnung | PLA schwarz | 1 | **optional**, nur wenn keine ARGB-Buchse eingesetzt wird. Auf der Seite liegend drucken (eine Schmalseite aufs Bett), damit die Federzungen in Schichtrichtung federn; ohne Stützen |
@@ -30,7 +30,7 @@ Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugr
 
 | Datei | Teil | Material | Stück | Hinweis |
 |---|---|---|---|---|
-| `Saeule_v5_A_Glatt.stl` | Säule | PLA schwarz | 1 | auf der Seite liegend, ohne Stützen |
+| `Saeule_v27_A_Glatt.stl` | Säule | PLA schwarz | 1 | **stehend** drucken (Auflage-Ende unten, siehe unten), Stützblocker im Kabelweg |
 | `Inlay_Seite_A_links.stl` | Seiten-Inlay links | Fluor-PLA | 1 | Außenfläche aufs Bett |
 | `Inlay_Seite_A_rechts.stl` | Seiten-Inlay rechts | Fluor-PLA | 1 | wie links |
 
@@ -38,11 +38,11 @@ Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugr
 
 | Datei | Teil | Material | Stück | Hinweis |
 |---|---|---|---|---|
-| `Saeule_v5_B_Rauten.stl` | Säule | PLA schwarz | 1 | auf der Seite liegend, ohne Stützen |
+| `Saeule_v27_B_Rauten.stl` | Säule | PLA schwarz | 1 | **stehend** drucken (Auflage-Ende unten, siehe unten), Stützblocker im Kabelweg. Liegend ist die Rauten-Innenseite schlecht |
 | `Inlay_Seite_B_links.stl` | Seiten-Inlay links | Fluor-PLA | 1 | Platte aufs Bett, Stopfen nach oben |
 | `Inlay_Seite_B_rechts.stl` | Seiten-Inlay rechts | Fluor-PLA | 1 | wie links |
 
-Die Seiten-Inlays passen unverändert zur Säule v5.
+Die Seiten-Inlays passen unverändert zur Säule v27.
 
 ## Was sich seit Sockel v9 geändert hat
 
@@ -72,7 +72,20 @@ Die Seiten-Inlays passen unverändert zur Säule v5.
 
 Zusätzlich nötig: Moosgummi-Ring Ø10/Ø7 × 1,5 mm zwischen Mikrofon und Kragen. Schrauben und Elektronik stehen in `DRUCKLISTE.txt` auf Matthias' PC.
 
-Die STLs für die Blender-Simulation (Montagelage) liegen getrennt in `tools/blender/stl/`, Stand Gesamtansicht v60 B.
+Die STLs für die Blender-Simulation (Montagelage) liegen getrennt in `tools/blender/stl/`, Stand Gesamtansicht v89 B.
+
+## Gesamtansicht v89 (24.12.2026): Kabelkanal in Säule und Auflage
+
+Seit v60 haben sich nur Säule (v6 bis v27) und Auflage (v8 bis v16) geändert. Sockel v30, Boden v16, Leuchtring v8, Fuß v3, Augen v6, Klima-Deckel v8 und die Inlays sind unverändert. Die Säulen- und Auflage-Versionen dazwischen wurden nicht einzeln veröffentlicht.
+
+- **Kabelweg 24 mm breit (Säule v7, Auflage v11):** Rampe, Schlitz in der Kammerplatte und Kabelweg unter dem Zapfen sind 24 statt 8 mm breit (`Kw_Rampe_B`). Auflage: Schacht und Schräge 24 mm, Tunnel und Ausgang 12 mm (Grenze ist die FSR-Tasche Ø 19,4).
+- **Schraublöcher x ±15,5 (Säule v8–v9, Auflage v12):** Die Löcher sitzen weiter außen, damit sie nicht durch den breiten Kanal gehen. Die alten Löcher bei x ±10 in der Säule sind ganz entfernt, die Frontwand ist wieder plan.
+- **Verrundungen (Säule v9–v23):** Alle Übergänge im Kabelweg sind gerundet: Lippe R 1,4, Kammerdecke hinten R 2 (die Stufe dahinter ist mit einem Füllkörper geschlossen), Kammer-Innenecke vorne R 2,5, Boden des Kanals. Kleinste Mikroflächen (Artefakte) sind entfernt, es gibt keine Fläche unter 6 mm² im Kanalbereich.
+- **Schräge statt Boden (Säule v24–v25):** Vom Bogen R 1,4 läuft eine gerade Schräge tangential bis zur Kante an der Halter-Schnittstelle (39,7°). Der Hohlraum unter dem Auflage-Kanal bleibt 9,04 mm² groß.
+- **Konstante Kanalbreite (Säule v26–v27):** Die vordere Kanalwand läuft parallel zur hinteren Schräge, Abstand senkrecht überall 5,57 mm (`Kanal_Breite_Schraege` = Abstand Schlitzwand zu Lippe, `Schraege_Winkel` 39,73°). Unten ersetzt ein Bogen R 6,97 konzentrisch zur Lippe die Schlitzwand-Rundung, der Rampenkopf ist R 2. Nur an der Halterkante bleibt eine Aufweitung auf etwa 8 mm.
+- **Auflage v14–v16:** Der Zapfen ist unten mit 39,7° schräg angeschnitten, damit sich die Leitung leichter einführen lässt. Bajonett, Sattel und Außenkanten unverändert.
+- **Druck der Säule stehend:** Die Säule steht auf dem Auflage-Ende (Standfläche etwa 845 mm², Brim 5 mm, Stützen normal snug, Z-Naht hinten, Außenwand 100 mm/s). Im Kabelweg (x ±12,2) und in der oberen Tasche für die Auflage sitzen Stütz-Blocker, damit dort keine Stützen die Leitung behindern. Slicer-Projekte (3MF) liegen nur auf Matthias' PC.
+- **Volumen:** Säule B 85 720 mm³, Säule A 82 326 mm³.
 
 ## Gesamtansicht v60 (22.12.2026): Passnasen Boden / Leuchtring
 
