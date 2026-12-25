@@ -6,7 +6,7 @@ Der Ständer als 3D-Szene in Blender. Jede der 144 LEDs ist ein eigenes Leuchtob
 
 ## Szene bauen
 
-Die Teile werden in SolidCraft in Montageposition als STL exportiert, mit festen Dateinamen (siehe `PARTS` in `build_staender_blend.py`), in einen Ordner `stl/`. Die STL-Dateien (Stand Sockel v30 / Boden v16 / Fuß v3 / Leuchtring v8 / Säule v27 / Auflage v16 / Gesamtansicht v89 B „Rauten“, Platine v2 mit Elko 8,2 × 16,7, F1 RGEF400 und INMP441-Modul wie im KiCad-Projekt, Klima-Deckel v8 mit SHT31-Modul und Stiftleiste, Schraubfüße mit M3×12) liegen im Repo unter `tools/blender/stl/`, damit die Szene auf jedem PC ohne SolidCraft gebaut werden kann. Die `.blend` wird lokal erzeugt und nicht eingecheckt.
+Die Teile werden in SolidCraft in Montageposition als STL exportiert, mit festen Dateinamen (siehe `PARTS` in `build_staender_blend.py`), in einen Ordner `stl/`. Die STL-Dateien (Stand Sockel v30 / Boden v16 / Fuß v3 / Leuchtring v8 / Säule v31 / Auflage v16 / Gesamtansicht v93 B „Rauten“, Platine v2 mit Elko 8,2 × 16,7, F1 RGEF400 und INMP441-Modul wie im KiCad-Projekt, Klima-Deckel v8 mit SHT31-Modul und Stiftleiste, Schraubfüße mit M3×12) liegen im Repo unter `tools/blender/stl/`, damit die Szene auf jedem PC ohne SolidCraft gebaut werden kann. Die `.blend` wird lokal erzeugt und nicht eingecheckt.
 
 ```
 blender --background --python tools/blender/build_staender_blend.py -- --stl-dir <Ordner mit STLs> --out Staender_v8.blend [--render Vorschau.png] [--demo]

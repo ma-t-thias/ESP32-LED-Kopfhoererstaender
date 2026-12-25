@@ -1,5 +1,5 @@
 """
-build_staender_blend.py - baut die Blender-Szene des LED-Kopfhoererstaenders (Stand Sockel v30 / Boden v16 / Saeule v27 / Auflage v16 / Gesamtansicht v89)
+build_staender_blend.py - baut die Blender-Szene des LED-Kopfhoererstaenders (Stand Sockel v30 / Boden v16 / Saeule v31 / Auflage v16 / Gesamtansicht v93)
 
 Aufruf (Blender 4.2+ / 5.x):
     blender --background --python build_staender_blend.py -- [--stl-dir DIR] [--out FILE.blend] [--render FILE.png] [--demo]

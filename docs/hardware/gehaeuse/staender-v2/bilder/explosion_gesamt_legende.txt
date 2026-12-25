@@ -1,11 +1,11 @@
-Explosionsansicht Staender v2, Stand Gesamtansicht v89 (24.12.2026), Variante B "Rauten"
+Explosionsansicht Staender v2, Stand Gesamtansicht v93 (25.12.2026), Variante B "Rauten"
 Nr | Teil | Druckdatei bzw. Herkunft
 1 | Druckplatte FSR v2 | Druckplatte_FSR_v2.stl
 2 | Kopfhoerer-Auflage v16 | Auflage_v16.stl
 3 | Seiten-Inlay links (B Rauten) | Inlay_Seite_B_links.stl
 4 | Seiten-Inlay rechts (B Rauten) | Inlay_Seite_B_rechts.stl
 5 | Saeulen-Streifen vorne (Inlay_Saeule_v3) | Inlay_Saeule_v3.stl
-6 | Saeule v27 B Rauten | Saeule_v27_B_Rauten.stl
+6 | Saeule v31 B Rauten | Saeule_v31_B_Rauten.stl
 7 | Deckel Display-Gehaeuse (hochkant) | ESP32_Lid_hochkant_v2.stl
 8 | Display ESP32-C6-Touch-LCD-1.9 (Rahmen) | Kaufteil Waveshare ESP32-C6-Touch-LCD-1.9 (Display)
 9 | ESP32-C6-Board | Kaufteil ESP32-C6-Board (Teil des Displaymoduls)

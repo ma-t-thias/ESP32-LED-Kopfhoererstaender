@@ -1,8 +1,8 @@
-# Ständer v2 – Druckdateien (Stand Sockel v30 / Boden v16 / Fuß v3 / Leuchtring v8 / Gesamtansicht v89, 24.12.2026)
+# Ständer v2 – Druckdateien (Stand Sockel v30 / Boden v16 / Fuß v3 / Leuchtring v8 / Gesamtansicht v93, 25.12.2026)
 
-Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugruppen `Staender_v89_Gesamt_A` und `Staender_v89_Gesamt_B`. Die SolidCraft-Quellen (`.sc`) und die ausführliche `DRUCKLISTE.txt` liegen auf Matthias' PC unter `ESP32-Umbau\Passprobe\Sensoren\`.
+Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugruppen `Staender_v93_Gesamt_A` und `Staender_v93_Gesamt_B`. Die SolidCraft-Quellen (`.sc`) und die ausführliche `DRUCKLISTE.txt` liegen auf Matthias' PC unter `ESP32-Umbau\Passprobe\Sensoren\`.
 
-> **Nicht probegedruckt:** Sockel v30, Leuchtring v8, Boden v16, Fuß v3, Augen v6, Turm-Inlay v3, Deckel v2, Säule v27, Auflage v16 und die ARGB-Blende sind noch ungedruckt.
+> **Nicht probegedruckt:** Sockel v30, Leuchtring v8, Boden v16, Fuß v3, Augen v6, Turm-Inlay v3, Deckel v2, Säule v31, Auflage v16 und die ARGB-Blende sind noch ungedruckt.
 
 **Druckeinstellungen:** PLA 0,2 mm Schicht, 3 Wände, 20 % Füllung · Fluor-PLA 100 % konzentrisch, 0,4-mm-Düse · TPU (Shore 95A) 100 %
 
@@ -30,7 +30,7 @@ Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugr
 
 | Datei | Teil | Material | Stück | Hinweis |
 |---|---|---|---|---|
-| `Saeule_v27_A_Glatt.stl` | Säule | PLA schwarz | 1 | **stehend** drucken (Auflage-Ende unten, siehe unten), Stützblocker im Kabelweg |
+| `Saeule_v31_A_Glatt.stl` | Säule | PLA schwarz | 1 | **stehend** drucken (Auflage-Ende unten, siehe unten), Stützblocker im Kabelweg |
 | `Inlay_Seite_A_links.stl` | Seiten-Inlay links | Fluor-PLA | 1 | Außenfläche aufs Bett |
 | `Inlay_Seite_A_rechts.stl` | Seiten-Inlay rechts | Fluor-PLA | 1 | wie links |
 
@@ -38,11 +38,11 @@ Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugr
 
 | Datei | Teil | Material | Stück | Hinweis |
 |---|---|---|---|---|
-| `Saeule_v27_B_Rauten.stl` | Säule | PLA schwarz | 1 | **stehend** drucken (Auflage-Ende unten, siehe unten), Stützblocker im Kabelweg. Liegend ist die Rauten-Innenseite schlecht |
+| `Saeule_v31_B_Rauten.stl` | Säule | PLA schwarz | 1 | **stehend** drucken (Auflage-Ende unten, siehe unten), Stützblocker im Kabelweg. Liegend ist die Rauten-Innenseite schlecht |
 | `Inlay_Seite_B_links.stl` | Seiten-Inlay links | Fluor-PLA | 1 | Platte aufs Bett, Stopfen nach oben |
 | `Inlay_Seite_B_rechts.stl` | Seiten-Inlay rechts | Fluor-PLA | 1 | wie links |
 
-Die Seiten-Inlays passen unverändert zur Säule v27.
+Die Seiten-Inlays passen unverändert zur Säule v31.
 
 ## Was sich seit Sockel v9 geändert hat
 
@@ -72,7 +72,15 @@ Die Seiten-Inlays passen unverändert zur Säule v27.
 
 Zusätzlich nötig: Moosgummi-Ring Ø10/Ø7 × 1,5 mm zwischen Mikrofon und Kragen. Schrauben und Elektronik stehen in `DRUCKLISTE.txt` auf Matthias' PC.
 
-Die STLs für die Blender-Simulation (Montagelage) liegen getrennt in `tools/blender/stl/`, Stand Gesamtansicht v89 B.
+Die STLs für die Blender-Simulation (Montagelage) liegen getrennt in `tools/blender/stl/`, Stand Gesamtansicht v93 B.
+
+## Gesamtansicht v93 (25.12.2026): massive Fuß-Einsätze der Säule
+
+Gegenüber v89 hat sich nur die Säule geändert (v27 → v31). Alle anderen Teile, Slicer-Einstellungen und Stütz-Blocker sind unverändert.
+
+- **Fuß-Einsätze massiv (Säule v28–v31):** Die zwei Einschmelz-Einsätze am Säulenfuß (Löcher Ø 4,2 bei x ±12) waren nur 4,4 mm tief mit offenem Spalt davor und dahinter. Jetzt gehen sie von der Rückwand bis zur Vorderwand durch (x +7,5…+21,5 und −21,5…−7,5). Die Mitte (x ±7,5) bleibt für den Kanal frei. Die Füllungen sind auf die Wandmitte begrenzt (Zylinder um die Säulenwölbung), sie ragen nirgends über die Außenfläche.
+- **Druck (stehend, Fuß oben):** Die Brücken über den Spalten entfallen, der Fuß ist massiv (etwa 0,6 cm³ mehr Material).
+- **Volumen:** Säule B 86 303 mm³, Säule A 82 909 mm³ (v89: 85 720 bzw. 82 326 mm³, +583 mm³).
 
 ## Gesamtansicht v89 (24.12.2026): Kabelkanal in Säule und Auflage
 

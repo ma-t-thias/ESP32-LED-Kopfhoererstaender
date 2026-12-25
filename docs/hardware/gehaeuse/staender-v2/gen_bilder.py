@@ -7,7 +7,7 @@ Danach gen_blueprint.py ausfuehren, wenn sich Masse geaendert haben. Bei neuem C
 import bpy, sys, os, math
 from mathutils import Vector, Matrix
 
-STAND = "v89 (24.12.2026)"
+STAND = "v93 (25.12.2026)"
 argv = sys.argv[sys.argv.index("--") + 1:]
 STL, OUT = os.path.abspath(argv[0]), os.path.abspath(argv[1])
 os.makedirs(OUT, exist_ok=True)
@@ -49,7 +49,7 @@ PARTS = {
     "Inlay_Seite_links": ("Inlay_Seite_links.stl", FLUOR, "Seiten-Inlay links (B Rauten)"),
     "Inlay_Seite_rechts": ("Inlay_Seite_rechts.stl", FLUOR, "Seiten-Inlay rechts (B Rauten)"),
     "Diffusor": ("Diffusor.stl", FLUOR, "Saeulen-Streifen vorne (Inlay_Saeule_v3)"),
-    "Saeule": ("Saeule.stl", PLA, "Saeule v27 B Rauten"),
+    "Saeule": ("Saeule.stl", PLA, "Saeule v31 B Rauten"),
     "ESP32_Lid": ("ESP32_Lid_hochkant_v2.stl", PLA, "Deckel Display-Gehaeuse (hochkant)"),
     "Display_Gehaeuse": ("Display_Gehaeuse.stl", (0.05, 0.05, 0.06, 1), "Display ESP32-C6-Touch-LCD-1.9 (Rahmen)"),
     "Display_LCD": ("Display_LCD.stl", (0.10, 0.15, 0.30, 1), "Display-Glas"),
@@ -275,7 +275,7 @@ with open(os.path.join(OUT, "explosion_gesamt_legende.txt"), "w", encoding="utf-
     fh.write(f"Explosionsansicht Staender v2, Stand Gesamtansicht {STAND}, Variante B \"Rauten\"\n")
     fh.write("Nr | Teil | Druckdatei bzw. Herkunft\n")
     files = {"Druckplatte": "Druckplatte_FSR_v2.stl", "Auflage": "Auflage_v16.stl", "Inlay_Seite_links": "Inlay_Seite_B_links.stl",
-             "Inlay_Seite_rechts": "Inlay_Seite_B_rechts.stl", "Diffusor": "Inlay_Saeule_v3.stl", "Saeule": "Saeule_v27_B_Rauten.stl",
+             "Inlay_Seite_rechts": "Inlay_Seite_B_rechts.stl", "Diffusor": "Inlay_Saeule_v3.stl", "Saeule": "Saeule_v31_B_Rauten.stl",
              "ESP32_Lid": "ESP32_Lid_hochkant_v2.stl", "Display_Gehaeuse": "Kaufteil Waveshare ESP32-C6-Touch-LCD-1.9 (Display)",
              "ESP32_Modul": "Kaufteil ESP32-C6-Board (Teil des Displaymoduls)", "Inlay_Turm_hinten": "Inlay_Turm_hinten_v3.stl",
              "Sockel_oval": "Sockel_oval_v30.stl", "Inlay_Augen_links": "Inlay_Augen_links_v6.stl", "Inlay_Augen_rechts": "Inlay_Augen_rechts_v6.stl",

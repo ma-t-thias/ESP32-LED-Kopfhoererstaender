@@ -1,10 +1,10 @@
 # Ständer v2: Aufbau- und Zusammenbauanleitung
 
-Stand Sockel v30 / Boden v16 / Fuß v3 / Leuchtring v8 / Gesamtansicht v89 (24.12.2026). Eigene Neukonstruktion (CC BY-NC-SA 4.0, © 2026 Matthias Steis), ohne Teile aus dem Thingiverse-Original.
+Stand Sockel v30 / Boden v16 / Fuß v3 / Leuchtring v8 / Gesamtansicht v93 (25.12.2026). Eigene Neukonstruktion (CC BY-NC-SA 4.0, © 2026 Matthias Steis), ohne Teile aus dem Thingiverse-Original.
 
 > **Hinweis:** Der Ständer ist noch nicht komplett probegedruckt. Maße wie die der USB-C-Platine (20 × 14 × 1,6 mm) sind teils Annahmen und müssen beim ersten Aufbau nachgemessen werden. Aktuelle Druckdateien: [`stl/`](stl/README.md).
 
-Maße und gerenderte Ansichten gelten für v89. Nach einer CAD-Änderung lassen sie sich mit `gen_bilder.py` (Blender, aus `tools/blender/stl/`) und `gen_blueprint.py` neu erzeugen. Nur `turm_inlay_unten.png` und `klima_kammer.png` sind einzeln gerendert, `schnitt_kabelkanal.png` entsteht aus den STLs mit `gen_kanal_svg.py` (Schnitt als SVG, dann als PNG gerendert).
+Maße und gerenderte Ansichten gelten für v93. Nach einer CAD-Änderung lassen sie sich mit `gen_bilder.py` (Blender, aus `tools/blender/stl/`) und `gen_blueprint.py` neu erzeugen. Nur `turm_inlay_unten.png` und `klima_kammer.png` sind einzeln gerendert, `schnitt_kabelkanal.png` entsteht aus den STLs mit `gen_kanal_svg.py` (Schnitt als SVG, dann als PNG gerendert).
 
 Weitere Unterlagen:
 
@@ -22,7 +22,7 @@ Weitere Unterlagen:
 | 3 | Seiten-Inlay links (Rauten) | `Inlay_Seite_B_links.stl` |
 | 4 | Seiten-Inlay rechts (Rauten) | `Inlay_Seite_B_rechts.stl` |
 | 5 | Säulen-Streifen vorne | `Inlay_Saeule_v3.stl` |
-| 6 | Säule B (Rauten) v27 | `Saeule_v27_B_Rauten.stl` (Variante A: `Saeule_v27_A_Glatt.stl`) |
+| 6 | Säule B (Rauten) v31 | `Saeule_v31_B_Rauten.stl` (Variante A: `Saeule_v31_A_Glatt.stl`) |
 | 7 | Deckel Display-Gehäuse (hochkant) | `ESP32_Lid_hochkant_v2.stl` (ohne Mikro-Rahmen) |
 | 8 | Display ESP32-C6-Touch-LCD-1.9 (Display mit ESP) | Kaufteil Waveshare |
 | 9 | ESP32-C6-Board | steckt im Displaymodul (Nr. 8) |
@@ -75,7 +75,7 @@ Teile bestellst du selbst. Preise und Bezugsquellen stehen bewusst nicht hier.
 Die Reihenfolge ist wichtig: **Die Säule wird verschraubt, solange der Boden noch offen ist**, weil die Schrauben von innen kommen. Das Montage-Video aus `tools/blender/video_montage.py` zeigt eine vereinfachte Reihenfolge, zum Bauen gilt diese Anleitung.
 
 ### Schritt 0: Einschmelzmuttern setzen
-Je 4 Muttern M3 in den Sockel für den Boden und 2 Muttern für den Säulenfuß mit dem Lötkolben einschmelzen. Gerade ansetzen, nicht kippen.
+Je 4 Muttern M3 in den Sockel für den Boden und 2 Muttern für den Säulenfuß mit dem Lötkolben einschmelzen. Die Säule hat dafür am Fuß zwei massive Einsätze (Löcher Ø 4,2 bei x ±12), die von der Rück- bis zur Vorderwand durchgehen; nur in der Mitte (x ±7,5) bleibt der Kanal frei. Gerade ansetzen, nicht kippen.
 
 ### Schritt 1: Boden, Platine und USB-C
 ![Schritt 1](bilder/schritt_1_boden_platine.png)
@@ -210,8 +210,8 @@ Koordinaten: z nach oben, vorne (Displayseite) = +Y, USB-C hinten.
 
 ## 8. Offene Punkte
 
-- Es gibt auch Variante A (glatt, `Saeule_v27_A_Glatt.stl` mit `Inlay_Seite_A_*`). Diese Anleitung beschreibt Variante B (Rauten).
-- Probedruck von Sockel v30, Leuchtring v8, Boden v16 (Passnasen), Augen v6, Turm-Inlay v3, Deckel v2, Säule v27, ARGB-Blende, Auflage v16 und Druckplatte v2 steht noch aus.
+- Es gibt auch Variante A (glatt, `Saeule_v31_A_Glatt.stl` mit `Inlay_Seite_A_*`). Diese Anleitung beschreibt Variante B (Rauten).
+- Probedruck von Sockel v30, Leuchtring v8, Boden v16 (Passnasen), Augen v6, Turm-Inlay v3, Deckel v2, Säule v31, ARGB-Blende, Auflage v16 und Druckplatte v2 steht noch aus.
 - Klima-Sensor: Federzungen und Einfluss der Eigenwärme sind noch nicht erprobt.
 - Echte Maße der ARGB-Buchse nachmessen, dann die Parameter `Buchse_*` anpassen.
 - Das Einfädeln des FSR-Kabels von unten und das Trennen des LED-Streifens am Rippenende sind aus den CAD-Maßen abgeleitet und beim ersten Aufbau zu prüfen.
