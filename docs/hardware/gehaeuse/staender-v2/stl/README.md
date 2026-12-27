@@ -1,8 +1,8 @@
 # Ständer v2 – Druckdateien (Stand Sockel v30 / Boden v16 / Fuß v3 / Leuchtring v8 / Gesamtansicht v93, 25.12.2026)
 
-Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugruppen `Staender_v93_Gesamt_A` und `Staender_v93_Gesamt_B`. Die SolidCraft-Quellen (`.sc`) und die ausführliche `DRUCKLISTE.txt` liegen auf Matthias' PC unter `ESP32-Umbau\Passprobe\Sensoren\`.
+Hier liegen die aktuellen Druck-STLs des Ständers v2. Sie stammen aus den Baugruppen `Staender_v93_Gesamt_A` und `Staender_v93_Gesamt_B` (Ausnahme: Auflage v23 und Druckplatte v3 zur Passprobe, siehe unten). Die SolidCraft-Quellen (`.sc`) und die ausführliche `DRUCKLISTE.txt` liegen auf Matthias' PC unter `ESP32-Umbau\Passprobe\Sensoren\`.
 
-> **Nicht probegedruckt:** Sockel v30, Leuchtring v8, Boden v16, Fuß v3, Augen v6, Turm-Inlay v3, Deckel v2, Säule v31, Auflage v16 und die ARGB-Blende sind noch ungedruckt.
+> **Nicht probegedruckt:** Sockel v30, Leuchtring v8, Boden v16, Fuß v3, Augen v6, Turm-Inlay v3, Deckel v2, Säule v31, Auflage v16, Auflage v23, Druckplatte v3 und die ARGB-Blende sind noch ungedruckt.
 
 **Druckeinstellungen:** PLA 0,2 mm Schicht, 3 Wände, 20 % Füllung · Fluor-PLA 100 % konzentrisch, 0,4-mm-Düse · TPU (Shore 95A) 100 %
 
@@ -73,6 +73,21 @@ Die Seiten-Inlays passen unverändert zur Säule v31.
 Zusätzlich nötig: Moosgummi-Ring Ø10/Ø7 × 1,5 mm zwischen Mikrofon und Kragen. Schrauben und Elektronik stehen in `DRUCKLISTE.txt` auf Matthias' PC.
 
 Die STLs für die Blender-Simulation (Montagelage) liegen getrennt in `tools/blender/stl/`, Stand Gesamtansicht v93 B.
+
+## Auflage v23 + Druckplatte v3 (27.12.2026): zur Passprobe
+
+> **Nur zusammen verwenden** und erst als Passprobe drucken, beide sind noch ungedruckt. Nicht mit `Auflage_v16` oder `Druckplatte_FSR_v2` mischen. Der Stand v93 mit Auflage v16 und Druckplatte v2 bleibt gültig, Bilder und Maßzeichnung zeigen ihn weiterhin.
+
+| Datei | Teil | Material | Stück | Hinweis |
+|---|---|---|---|---|
+| `Auflage_v23.stl` | Kopfhörer-Auflage | PLA schwarz | 1 | auf eine Seitenfläche legen (50 mm hoch), **5 mm Haftrand** (die Standfläche ist klein), Stützen unter dem Zapfen. Am Leitungsfenster braucht der Wandstreifen in etwa 30 mm Druckhöhe eine Stütze, in der Slicer-Vorschau prüfen |
+| `Druckplatte_FSR_v3.stl` | Druckplatte für den FSR | PLA schwarz | 1 | **stehend** drucken wie v2 (auf dem Rand, Nasen 45° schräg, 5 mm Haftrand, Wandmodus Arachne) |
+
+- **Größere Bajonett-Nasen:** 1,2 mm radial und 0,8 mm dick (vorher 0,9 und 0,4 mm), 3 mm breit wie bisher.
+- **Nut:** Ø 21,9 × 1,4 mm (vorher Ø 21 × 0,8 mm). Die FSR-Tasche ist 0,4 mm tiefer, die Platte unten 0,4 mm dicker. Über der Nut bleiben an der dünnsten Stelle etwa 0,6 mm.
+- **Spiel eingerastet** (gerechnet mit 0,7 mm dickem FSR, angenommen, bitte nachmessen): Die Platte liegt auf dem Sensor. Über den Nasen sind 0,25 mm Luft, damit die Nut nicht auf den Sensor drückt. Unter den Nasen sind 0,35 mm Luft, damit die Kraft ganz auf den Sensor geht. Seitlich sind es 0,2 mm zwischen Platte und Bohrung. Weicht die Dicke ab, `FSR_Dicke` im CAD ändern.
+- **Rastung:** 0,15 mm Überstand wie bisher. Durch die dickeren Nasen kann der Klick strammer sein, dann `Rast_Ueberstand` im CAD auf 0,10 mm stellen.
+- **Andere Form als v16:** geschwungener Rücken und Leitungsfenster 10 × 13,4 mm in der Rückwand des Zapfens, Außenmaße 50 × 71,4 × 66 mm (v16: 50 × 63 × 66). Die Form ist für die Säule v32 gemacht, die noch nicht im Repo liegt. Auf Säule v31 passt v23 laut CAD ohne Überschneidung, Schraublöcher wie bei v16. Hinten steht dort die Säulenecke bis 1,45 mm vor, das ist nur ein optischer Absatz.
 
 ## Gesamtansicht v93 (25.12.2026): massive Fuß-Einsätze der Säule
 
