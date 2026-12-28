@@ -180,6 +180,8 @@ Der Sensor sitzt **im Sockel** hinten links, in einer eigenen Kammer mit fünf o
 
 **Bajonett der Druckplatte:** Nut Ø 21 × 0,8 mm, zwei Einführschlitze 3,4 × 1,4 mm, zwei Endanschläge (90°), zwei Rastnoppen mit 0,15 mm Überstand. Die Nasen sitzen 90° versetzt zur Wölbung der Platte, deshalb wird sie quer eingesetzt und beim Drehen richtig ausgerichtet. Der Dreh-Schlitz oben misst 12 × 2 × 1 mm. Fühlt sich der Klick zu lasch oder zu hart an, ändert man `Rast_Ueberstand` (0,1 bis 0,25 mm) in der Konstruktion.
 
+Diese Maße gelten für Auflage v16 mit Druckplatte v2. Zur Passprobe gibt es Auflage v23 mit Druckplatte v3 (größere Nasen, mehr Spiel), nur zusammen verwenden: [Maße und Drucklage](stl/README.md#auflage-v23--druckplatte-v3-27122026-zur-passprobe).
+
 ![Schnitt Bajonett](bilder/schnitt_bajonett_auflage.png)
 
 ## 7. Wichtige Maße
