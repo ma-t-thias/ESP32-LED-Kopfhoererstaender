@@ -12,6 +12,9 @@ Dateien
 - Elko_8x16.wrl (Elko 8,2 x 16,7 mm liegend, Koerper 1,0 mm vom Pad, Beinchen vom Pad zum Koerper),
   INMP441_Modul.wrl (rundes Mikrofonmodul auf zwei 1x3-Leisten), RGEF400.wrl (Polyfuse, Darstellungsmass 8,5 x 2,5 x 11,5 mm):
   3D-Modelle, muessen neben der .kicad_pcb liegen (Pfad ${KIPRJMOD}). Sie sind nur Darstellung, die Pads aendern sie nicht.
+- Elko_8x16.step, INMP441_Modul.step, RGEF400.step: dieselben Modelle als Volumenkoerper fuer den STEP-Export (KiCad kann .wrl
+  nicht nach STEP schreiben). Wird eine .wrl geaendert, die gleichnamige .step mit aendern.
+- skripte/export_step.py: schreibt ../out/platine_v2.step (Platine mit allen Bauteilen, z.B. fuer SolidCraft)
 - skripte/: Hilfsskripte, mit denen Schaltplan und Platine aus dem Generator-Stand erzeugt wurden (platine.json = Pads und Netze)
 
 Stand des Layouts (wie PR 88): J4 Pads x 21,5 (90-Grad-Stiftleiste liegt ganz auf der Platine, 3D-Modell gespiegelt),
