@@ -24,6 +24,8 @@ Ansicht von der Bauteilseite. Gelb ist die Massefläche (GND), die farbigen Bahn
 
 Zusätzlich zum Generator gibt es ein KiCad-Projekt in [`kicad/`](kicad/) (Schaltplan, Leiterplatte, 3D-Modelle, Prüfberichte). **Der Generator `gen_platine_v2.py` bleibt die Vorlage, bestellt wird mit den Gerbern aus `out/`.** Das KiCad-Projekt hat dieselben Pads, Bohrungen, Netze und denselben Umriss und ist zum Ansehen in 3D (Alt+3), für ERC/DRC und für spätere Änderungen von Hand gedacht. Es entspricht dem Layout von PR 88 (J4 x 21,5, R3 x 18,0, R4 x 15,46, J8/J9 x 21,5). Details in [`kicad/LIESMICH.txt`](kicad/LIESMICH.txt).
 
+**3D-Modell für CAD:** [`out/platine_v2.step`](out/platine_v2.step) enthält die Platine mit allen Bauteilen als Volumenkörper (SolidCraft: *Insert STEP*). Ursprung ist wie im CAD-Aufbau die Mitte des Sockels, die Unterseite liegt bei z 0. Mit z +6,99 mm liegt die Oberseite wie im Aufbau bei z 8,5. Nach einer Änderung an der KiCad-Platine neu erzeugen mit `python docs/hardware/platine-v2/kicad/skripte/export_step.py`. Die IC-Fassung ist nicht enthalten, der IC sitzt im Modell direkt auf der Platine.
+
 ## Maße und Einbau
 
 - Größe **64 × 52 mm**, Ecken mit 2 mm gerundet. Koordinaten wie im SolidCraft-Modell: Ursprung = Mitte des Sockels, +y zeigt zum Display.
